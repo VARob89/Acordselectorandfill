@@ -3,276 +3,275 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ACORD Form Fill and Selector &amp; Copy Board</title>
+<title>ACORD Form & Staging Desk</title>
 <style>
-  :root {
-    --bg: #14110d;
-    --bg-raised: #1c1811;
-    --bg-card: #1f1a13;
-    --ink: #f2ede1;
-    --ink-dim: #a89f8c;
-    --ink-faint: #756c5b;
-    --line: #35301f;
-    --accent: #c99a3e;
-    --accent-ink: #14110d;
-    --good: #6fae7a;
-    --warn: #d18a4a;
-    --danger: #c96a4e;
-    --radius: 14px;
-    box-sizing: border-box;
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-  }
-  :root:not([data-theme="light"]) { color-scheme: dark; }
-  @media (prefers-color-scheme: light) {
-    :root:not([data-theme="dark"]) {
-      --bg: #f5f1e7; --bg-raised: #ffffff; --bg-card: #ffffff; --ink: #201b10; --ink-dim: #6b6350; --ink-faint: #948c78; --line: #ded5bd; --accent: #a5761f; --accent-ink: #fffaf0; --good: #3e7a4c; --warn: #a35f22; --danger: #a5432a;
-    }
-  }
-  :root[data-theme="light"] {
+:root {
+  --bg: #14110d;
+  --bg-raised: #1c1811;
+  --bg-card: #1f1a13;
+  --ink: #f2ede1;
+  --ink-dim: #a89f8c;
+  --ink-faint: #756c5b;
+  --line: #35301f;
+  --accent: #c99a3e;
+  --accent-ink: #14110d;
+  --good: #6fae7a;
+  --warn: #d18a4a;
+  --danger: #c96a4e;
+  --radius: 14px;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+:root:not([data-theme="light"]) { color-scheme: dark; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
     --bg: #f5f1e7; --bg-raised: #ffffff; --bg-card: #ffffff; --ink: #201b10; --ink-dim: #6b6350; --ink-faint: #948c78; --line: #ded5bd; --accent: #a5761f; --accent-ink: #fffaf0; --good: #3e7a4c; --warn: #a35f22; --danger: #a5432a;
   }
-  html, body { height: 100%; }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    min-height: 100%;
-  }
-  .wrap { max-width: 600px; margin: 0 auto; padding: 28px 20px 64px; }
-  header.page { margin-bottom: 24px; }
-  .eyebrow { font-size: 13px; color: var(--accent); font-weight: 600; letter-spacing: 0.02em; margin: 0 0 6px; }
-  h1 { font-size: 28px; line-height: 1.15; margin: 0 0 8px; font-weight: 700; letter-spacing: -0.01em; }
-  .sub { color: var(--ink-dim); font-size: 15px; line-height: 1.5; margin: 0; }
-  .mode-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 0; }
-  .mode-btn {
-    all: unset;
-    cursor: pointer;
-    font-size: 12.5px;
-    font-weight: 600;
-    padding: 7px 12px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    background: var(--bg-raised);
-    color: var(--ink-dim);
-  }
-  .mode-btn.active {
-    border-color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 16%, var(--bg-raised));
-    color: var(--accent);
-  }
-  .step { margin-bottom: 22px; animation: rise 0.35s ease both; }
-  @media (prefers-reduced-motion: reduce) { .step { animation: none; } }
-  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-  .step-label { font-size: 13px; color: var(--ink-faint); margin: 0 0 10px; display: flex; align-items: baseline; gap: 8px; }
-  .step-num {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: var(--line);
-    color: var(--ink-dim);
-    font-size: 11px;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-  .options { display: grid; gap: 8px; }
-  .options.cols-2 { grid-template-columns: 1fr 1fr; }
-  @media (max-width: 480px) { .options.cols-2 { grid-template-columns: 1fr; } }
-  button.opt {
-    all: unset;
-    box-sizing: border-box;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding: 13px 14px;
-    border-radius: var(--radius);
-    border: 1px solid var(--line);
-    background: var(--bg-raised);
-    color: var(--ink);
-    transition: border-color 0.15s ease, background 0.15s ease;
-  }
-  button.opt:hover { border-color: var(--ink-faint); }
-  button.opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  button.opt .t { font-size: 15px; font-weight: 600; }
-  button.opt .d { font-size: 12.5px; color: var(--ink-dim); }
-  button.opt.selected { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--bg-raised)); }
-  button.opt.selected .t { color: var(--accent); }
-  .result { margin-top: 26px; border-radius: 18px; border: 1px solid var(--line); background: var(--bg-card); padding: 22px; }
-  .result-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
-  .form-label { font-size: 12.5px; color: var(--ink-faint); margin: 0 0 4px; }
-  .form-name { font-size: 25px; font-weight: 700; color: var(--accent); margin: 0; line-height: 1.2; }
-  .form-title { font-size: 14px; color: var(--ink-dim); margin: 2px 0 0; }
-  .handled-by { font-size: 12.5px; color: var(--ink-faint); font-style: italic; margin: 8px 0 0; line-height: 1.5; }
-  .badge { flex-shrink: 0; font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; white-space: nowrap; margin-top: 3px; }
-  .badge.high { background: color-mix(in srgb, var(--good) 20%, transparent); color: var(--good); }
-  .badge.medium { background: color-mix(in srgb, var(--warn) 20%, transparent); color: var(--warn); }
-  .badge.low { background: color-mix(in srgb, var(--danger) 20%, transparent); color: var(--danger); }
-  .flag {
-    margin-top: 16px;
-    padding: 12px 14px;
-    border-radius: 10px;
-    background: color-mix(in srgb, var(--warn) 14%, transparent);
-    border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent);
-    font-size: 13.5px;
-    line-height: 1.5;
-    color: var(--ink);
-  }
-  .flag b { color: var(--warn); }
-  .note { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
-  .note h3 { font-size: 11.5px; letter-spacing: 0.01em; color: var(--ink-faint); margin: 0 0 8px; font-weight: 600; }
-  .note p { font-size: 14.5px; line-height: 1.55; margin: 0; color: var(--ink); }
-  ul.directives { margin: 14px 0 0; padding: 0; list-style: none; }
-  ul.directives li { font-size: 14px; line-height: 1.5; padding-left: 18px; position: relative; margin-bottom: 6px; color: var(--ink); }
-  ul.directives li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-  .reset-row { margin-top: 18px; text-align: center; }
-  .reset { all: unset; cursor: pointer; font-size: 13px; color: var(--ink-faint); padding: 8px 12px; border-radius: 8px; }
-  .reset:hover { color: var(--ink-dim); }
-  .disclaimer {
-    margin: 16px 0 14px;
-    padding: 12px 14px;
-    border-radius: 10px;
-    background: var(--bg-raised);
-    border: 1px dashed var(--line);
-    font-size: 12px;
-    line-height: 1.55;
-    color: var(--ink-faint);
-  }
-  .rule-panel {
-    margin: 0 0 24px;
-    padding: 14px 16px;
-    border-radius: 12px;
-    background: var(--bg-raised);
-    border: 1px solid var(--line);
-    border-left: 3px solid var(--accent);
-  }
-  .rule-panel h2 { font-size: 11.5px; letter-spacing: 0.01em; color: var(--ink-faint); margin: 0 0 10px; font-weight: 600; }
-  .rule-panel ul { margin: 0; padding: 0; list-style: none; }
-  .rule-panel li { font-size: 13px; line-height: 1.55; color: var(--ink-dim); padding-left: 16px; position: relative; margin-bottom: 10px; }
-  .rule-panel li:last-child { margin-bottom: 0; }
-  .rule-panel li::before { content: ""; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
-  .rule-panel b { color: var(--ink); }
-
-  .cb-card { margin-top: 24px; border: 1px solid var(--line); border-radius: 18px; padding: 20px; background: var(--bg-card); }
-  .cb-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
-  .cb-card h3 { margin: 0; font-size: 19px; color: var(--accent); }
-  .cb-sub { font-size: 13px; color: var(--ink-dim); margin: 0 0 14px; line-height: 1.5; }
-  .form-picker { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
-  .fp-btn {
-    all: unset;
-    cursor: pointer;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 6px 11px;
-    border-radius: 8px;
-    border: 1px solid var(--line);
-    background: var(--bg-raised);
-    color: var(--ink-dim);
-  }
-  .fp-btn.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--bg-raised)); color: var(--accent); }
-  .ingest-box { border: 1px dashed var(--line); border-radius: 12px; padding: 12px 14px; background: var(--bg-raised); margin-bottom: 16px; }
-  .ingest-box label.hdr { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
-  .ingest-box textarea {
-    width: 100%;
-    min-height: 76px;
-    padding: 9px 11px;
-    border-radius: 10px;
-    border: 1px solid var(--line);
-    background: var(--bg-card);
-    color: var(--ink);
-    font-size: 12.5px;
-    line-height: 1.45;
-    resize: vertical;
-  }
-  .ingest-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
-  .cb-field { margin-bottom: 12px; }
-  .cb-field label { display: block; font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 5px; }
-  .cb-field input, .cb-field select, .cb-field textarea {
-    width: 100%;
-    padding: 9px 11px;
-    border-radius: 10px;
-    border: 1px solid var(--line);
-    background: var(--bg-raised);
-    color: var(--ink);
-    font-size: 14px;
-  }
-  .cb-field input::placeholder { color: var(--ink-faint); }
-  .cb-btn {
-    width: 100%;
-    padding: 12px 14px;
-    margin-top: 8px;
-    background: var(--accent);
-    color: var(--accent-ink);
-    border: none;
-    border-radius: 10px;
-    font-weight: 700;
-    font-size: 14px;
-    cursor: pointer;
-  }
-  .cb-sec-btn {
-    padding: 7px 11px;
-    border-radius: 8px;
-    border: 1px solid var(--line);
-    background: var(--bg-card);
-    color: var(--ink);
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .cb-sec-btn:hover, .cb-copy-btn:hover { border-color: var(--accent); }
-  .cb-copy-btn {
-    margin-top: 8px;
-    padding: 7px 12px;
-    border-radius: 8px;
-    border: 1px solid var(--line);
-    background: var(--bg-raised);
-    color: var(--ink);
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .cb-out-box { background: var(--bg-raised); border: 1px solid var(--line); color: var(--ink); padding: 11px 12px; border-radius: 10px; font-size: 13.5px; line-height: 1.5; }
-  .cb-warn { color: var(--danger); margin-top: 16px; font-size: 13px; line-height: 1.5; }
-  .status-msg { font-size: 12px; color: var(--good); margin-top: 6px; min-height: 16px; }
+}
+:root[data-theme="light"] {
+  --bg: #f5f1e7; --bg-raised: #ffffff; --bg-card: #ffffff; --ink: #201b10; --ink-dim: #6b6350; --ink-faint: #948c78; --line: #ded5bd; --accent: #a5761f; --accent-ink: #fffaf0; --good: #3e7a4c; --warn: #a35f22; --danger: #a5432a;
+}
+html, body { height: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100%;
+}
+.wrap { max-width: 600px; margin: 0 auto; padding: 28px 20px 64px; }
+header.page { margin-bottom: 24px; }
+.eyebrow { font-size: 13px; color: var(--accent); font-weight: 600; letter-spacing: 0.02em; margin: 0 0 6px; }
+h1 { font-size: 28px; line-height: 1.15; margin: 0 0 8px; font-weight: 700; letter-spacing: -0.01em; }
+.sub { color: var(--ink-dim); font-size: 15px; line-height: 1.5; margin: 0; }
+.mode-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 0; }
+.mode-btn {
+  all: unset;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  color: var(--ink-dim);
+}
+.mode-btn.active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, var(--bg-raised));
+  color: var(--accent);
+}
+.step { margin-bottom: 22px; animation: rise 0.35s ease both; }
+@media (prefers-reduced-motion: reduce) { .step { animation: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.step-label { font-size: 13px; color: var(--ink-faint); margin: 0 0 10px; display: flex; align-items: baseline; gap: 8px; }
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--line);
+  color: var(--ink-dim);
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.options { display: grid; gap: 8px; }
+.options.cols-2 { grid-template-columns: 1fr 1fr; }
+@media (max-width: 480px) { .options.cols-2 { grid-template-columns: 1fr; } }
+button.opt {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 13px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  color: var(--ink);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+button.opt:hover { border-color: var(--ink-faint); }
+button.opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.opt .t { font-size: 15px; font-weight: 600; }
+button.opt .d { font-size: 12.5px; color: var(--ink-dim); }
+button.opt.selected { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--bg-raised)); }
+button.opt.selected .t { color: var(--accent); }
+.result { margin-top: 26px; border-radius: 18px; border: 1px solid var(--line); background: var(--bg-card); padding: 22px; }
+.result-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.form-label { font-size: 12.5px; color: var(--ink-faint); margin: 0 0 4px; }
+.form-name { font-size: 25px; font-weight: 700; color: var(--accent); margin: 0; line-height: 1.2; }
+.form-title { font-size: 14px; color: var(--ink-dim); margin: 2px 0 0; }
+.handled-by { font-size: 12.5px; color: var(--ink-faint); font-style: italic; margin: 8px 0 0; line-height: 1.5; }
+.badge { flex-shrink: 0; font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; white-space: nowrap; margin-top: 3px; }
+.badge.high { background: color-mix(in srgb, var(--good) 20%, transparent); color: var(--good); }
+.badge.medium { background: color-mix(in srgb, var(--warn) 20%, transparent); color: var(--warn); }
+.badge.low { background: color-mix(in srgb, var(--danger) 20%, transparent); color: var(--danger); }
+.flag {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--warn) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.flag b { color: var(--warn); }
+.note { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.note h3 { font-size: 11.5px; letter-spacing: 0.01em; color: var(--ink-faint); margin: 0 0 8px; font-weight: 600; }
+.note p { font-size: 14.5px; line-height: 1.55; margin: 0; color: var(--ink); }
+ul.directives { margin: 14px 0 0; padding: 0; list-style: none; }
+ul.directives li { font-size: 14px; line-height: 1.5; padding-left: 18px; position: relative; margin-bottom: 6px; color: var(--ink); }
+ul.directives li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.reset-row { margin-top: 18px; text-align: center; }
+.reset { all: unset; cursor: pointer; font-size: 13px; color: var(--ink-faint); padding: 8px 12px; border-radius: 8px; }
+.reset:hover { color: var(--ink-dim); }
+.disclaimer {
+  margin: 16px 0 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--bg-raised);
+  border: 1px dashed var(--line);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-faint);
+}
+.rule-panel {
+  margin: 0 0 24px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+}
+.rule-panel h2 { font-size: 11.5px; letter-spacing: 0.01em; color: var(--ink-faint); margin: 0 0 10px; font-weight: 600; }
+.rule-panel ul { margin: 0; padding: 0; list-style: none; }
+.rule-panel li { font-size: 13px; line-height: 1.55; color: var(--ink-dim); padding-left: 16px; position: relative; margin-bottom: 10px; }
+.rule-panel li:last-child { margin-bottom: 0; }
+.rule-panel li::before { content: ""; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.rule-panel b { color: var(--ink); }
+.cb-card { margin-top: 24px; border: 1px solid var(--line); border-radius: 18px; padding: 20px; background: var(--bg-card); }
+.cb-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.cb-card h3 { margin: 0; font-size: 19px; color: var(--accent); }
+.cb-sub { font-size: 13px; color: var(--ink-dim); margin: 0 0 14px; line-height: 1.5; }
+.form-picker { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.fp-btn {
+  all: unset;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  color: var(--ink-dim);
+}
+.fp-btn.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--bg-raised)); color: var(--accent); }
+.ingest-box { border: 1px dashed var(--line); border-radius: 12px; padding: 12px 14px; background: var(--bg-raised); margin-bottom: 16px; }
+.ingest-box label.hdr { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+.ingest-box textarea {
+  width: 100%;
+  min-height: 76px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg-card);
+  color: var(--ink);
+  font-size: 12.5px;
+  line-height: 1.45;
+  resize: vertical;
+}
+.ingest-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+.cb-field { margin-bottom: 12px; }
+.cb-field label { display: block; font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 5px; }
+.cb-field input, .cb-field select, .cb-field textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  color: var(--ink);
+  font-size: 14px;
+}
+.cb-field input::placeholder { color: var(--ink-faint); }
+.cb-btn {
+  width: 100%;
+  padding: 12px 14px;
+  margin-top: 8px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+.cb-sec-btn {
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg-card);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cb-sec-btn:hover, .cb-copy-btn:hover { border-color: var(--accent); }
+.cb-copy-btn {
+  margin-top: 8px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cb-out-box { background: var(--bg-raised); border: 1px solid var(--line); color: var(--ink); padding: 11px 12px; border-radius: 10px; font-size: 13.5px; line-height: 1.5; }
+.cb-warn { color: var(--danger); margin-top: 16px; font-size: 13px; line-height: 1.5; }
+.status-msg { font-size: 12px; color: var(--good); margin-top: 6px; min-height: 16px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="page">
-    <p class="eyebrow">Personal &amp; Commercial Lines · AMS-Agnostic Staging</p>
-    <h1>ACORD Form Fill and Selector</h1>
-    <p class="sub">Find the right form, avoid common E&amp;O traps, and stage clean copy-ready blocks for your form or agency system—without copying copyrighted ACORD form templates.</p>
+    <p class="eyebrow">Personal &amp; Commercial Lines AMS-Agnostic Staging</p>
+    <h1>ACORD Form &amp; Staging Desk</h1>
+    <p class="sub">Pick the right form, spot E&amp;O traps early, and stage clean copy-ready blocks for your form or agency system without copying copyrighted ACORD templates.</p>
     <div class="mode-bar" role="tablist" aria-label="Workflow mode">
       <button type="button" id="modeProof" class="mode-btn active" onclick="setWorkflowMode('proof')">Proof of Coverage</button>
-      <button type="button" id="modeNB" class="mode-btn" onclick="setWorkflowMode('new_business')">New Business (125 / 126 / 127 / 130)</button>
+      <button type="button" id="modeNB" class="mode-btn" onclick="setWorkflowMode('new_business')">New Business (125/126/127/130)</button>
     </div>
   </header>
 
   <div class="disclaimer">
-    This tool is a staging and reference guide for issuing ACORD Forms (including Proof of Coverage) and preparing commercial new business submissions (ACORD 125 master application paired with line sections 126, 127, and 130). It does not reproduce or distribute ACORD forms, is not state-specific, and reflects guidelines in effect as of 09-2026. Always verify carrier form usage, binding/issuing authority, and policy/application details before submitting or issuing. This tool does not store or share any policy information uploaded for form issuance.
+    This staging and reference tool supports issuing ACORD forms (including proof of coverage) and preparing commercial new business submissions (ACORD 125 paired with line sections 126, 127, and 130). It does not reproduce or distribute ACORD forms, is not state-specific, and reflects guidelines in effect as of 09-2026. Always verify carrier form usage, binding/issuing authority, and policy or application details before submitting or issuing. Nothing uploaded is stored or shared by this tool.
   </div>
 
   <div class="rule-panel">
     <h2>Practice notes - every form, every line</h2>
     <ul>
-      <li><b>Only what&apos;s in the policy.</b> Never write anything onto a binder, certificate, or evidence form - including cancellation notice language, &quot;100% replacement cost,&quot; or &quot;guaranteed replacement cost&quot; - that isn&apos;t actually granted by the policy or a carrier-issued endorsement. If it&apos;s not approved in the policy, it doesn&apos;t go on the form.</li>
+      <li><b>Only what's in the policy.</b> Never write anything onto a binder, certificate, or evidence form - including cancellation notice language, "100% replacement cost," or "guaranteed replacement cost" - that isn't actually granted by the policy or a carrier-issued endorsement. If it's not approved in the policy, it doesn't go on the form.</li>
       <li><b>AI / WOS boxes.</b> Only check the Additional Insured or Waiver of Subrogation boxes on a certificate when the holder is individually scheduled on the policy or endorsement. If their status comes only from a blanket AI/WOS endorsement, leave those boxes unchecked.</li>
-      <li><b>Replacement Cost Estimator requests.</b> If a lender asks for the RCE itself, or asks to confirm the property is insured to 100% of replacement cost, don&apos;t disclose the estimator. Respond that the building is insured to 100% of replacement cost as calculated by the carrier - the RCE is the carrier&apos;s proprietary information.</li>
-      <li><b>Listing endorsements.</b> When a certificate or evidence form calls for endorsements to be listed, list only the exact form name, number, and edition date. Don&apos;t paraphrase or add wording that isn&apos;t specifically printed on the policy without underwriter approval.</li>
-      <li><b>Multi-line certificates and client privacy.</b> A single ACORD 25 can show GL, Auto, Umbrella/Excess, and Workers&apos; Comp together. If the request doesn&apos;t say which lines the client wants shown, confirm with the client before issuing - don&apos;t disclose coverage lines they didn&apos;t ask to have shared.</li>
+      <li><b>Replacement Cost Estimator requests.</b> If a lender asks for the RCE itself, or asks to confirm the property is insured to 100% of replacement cost, don't disclose the estimator. Respond that the building is insured to 100% of replacement cost as calculated by the carrier - the RCE is the carrier's proprietary information.</li>
+      <li><b>Listing endorsements.</b> When a certificate or evidence form calls for endorsements to be listed, list only the exact form name, number, and edition date. Don't paraphrase or add wording that isn't specifically printed on the policy without underwriter approval.</li>
+      <li><b>Multi-line certificates and client privacy.</b> A single ACORD 25 can show GL, Auto, Umbrella/Excess, and Workers' Comp together. If the request doesn't say which lines the client wants shown, confirm with the client before issuing - don't disclose coverage lines they didn't ask to have shared.</li>
     </ul>
   </div>
 
   <div id="nbBanner" class="rule-panel" style="display:none; border-left-color: var(--warn);">
-    <h2>New Business Staging — ACORD 125 + Line Sections (126 / 127 / 130)</h2>
+    <h2>New Business Staging - ACORD 125 + Line Sections (126/127/130)</h2>
     <ul>
-      <li><b>Master + line pairing:</b> Start with <b>ACORD 125</b> for applicant identity, operations, locations, prior carriers, and loss history, then pair line-specific sections—<b>126</b> (GL), <b>127</b> (Business Auto), or <b>130</b> (Workers&apos; Comp)—for each line requested.</li>
+      <li><b>Master + line pairing:</b> Start with <b>ACORD 125</b> for applicant identity, operations, locations, prior carriers, and loss history, then pair line-specific sections - <b>126</b> (GL), <b>127</b> (Business Auto), or <b>130</b> (Workers' Comp) - for each line requested.</li>
       <li><b>E&amp;O &amp; completeness check:</b> Make sure operations descriptions are specific (not just a broad category word), loss summaries align with loss runs, and background/exposure questions are answered accurately rather than left blank.</li>
     </ul>
   </div>
@@ -287,7 +286,7 @@
 
   <div id="stagingBoard" class="cb-card">
     <div class="cb-top">
-      <h3 id="boardHeading">Copy Staging Board — ACORD 28</h3>
+      <h3 id="boardHeading">Copy Staging Board - ACORD 28</h3>
     </div>
     <p id="boardSubtitle" class="cb-sub">Stage clean text blocks to copy into your form or agency management system. Never guess coinsurance, valuation, AI/WOS status, or endorsement wording.</p>
 
@@ -303,7 +302,7 @@
       <button type="button" class="fp-btn active" data-board="125" onclick="selectBoard('125')">ACORD 125 (Master App)</button>
       <button type="button" class="fp-btn" data-board="126" onclick="selectBoard('126')">ACORD 126 (GL Section)</button>
       <button type="button" class="fp-btn" data-board="127" onclick="selectBoard('127')">ACORD 127 (Business Auto)</button>
-      <button type="button" class="fp-btn" data-board="130" onclick="selectBoard('130')">ACORD 130 (Workers&apos; Comp)</button>
+      <button type="button" class="fp-btn" data-board="130" onclick="selectBoard('130')">ACORD 130 (Workers' Comp)</button>
     </div>
 
     <div class="ingest-box">
@@ -324,12 +323,10 @@
       <label for="inInsured">Named Insured / Applicant Legal Name</label>
       <input id="inInsured" placeholder="123 Main Street Condominium Trust">
     </div>
-
     <div class="cb-field">
       <label for="inPolicyNum">Policy / Quote / Submission Reference # (optional)</label>
       <input id="inPolicyNum" placeholder="ACP-9843210">
     </div>
-
     <div class="cb-field">
       <label for="inDates">Effective / Expiration (or Proposed Effective) Dates</label>
       <input id="inDates" placeholder="10/01/2026 to 10/01/2027">
@@ -340,7 +337,6 @@
         <label for="inUnits">Number of Units (if applicable)</label>
         <input id="inUnits" placeholder="28">
       </div>
-
       <div class="cb-field">
         <label for="inUse">Occupancy / Use / Type</label>
         <select id="inUse">
@@ -354,17 +350,14 @@
           <option>Industrial Building</option>
         </select>
       </div>
-
       <div class="cb-field">
         <label for="inAddress">Property / Risk Address</label>
         <input id="inAddress" placeholder="123 Main Street Boston MA 02116">
       </div>
-
       <div class="cb-field">
         <label for="inBldg">Building / Dwelling Limit</label>
-        <input id="inBldg" placeholder="12500000">
+        <input id="inBldg" placeholder="1250000">
       </div>
-
       <div class="cb-field">
         <label for="inVal">Valuation</label>
         <select id="inVal">
@@ -372,17 +365,14 @@
           <option>Actual Cash Value</option>
         </select>
       </div>
-
       <div class="cb-field">
         <label for="inCoins">Coinsurance % - Leave blank if not stated on Dec</label>
         <input id="inCoins" placeholder="90">
       </div>
-
       <div class="cb-field">
         <label for="inBPP">Contents / BPP / Personal Property Limit (leave blank if N/A)</label>
         <input id="inBPP" placeholder="250000">
       </div>
-
       <div class="cb-field">
         <label for="inBI">Business Income (Commercial Property / ACORD 28)</label>
         <select id="inBI">
@@ -392,12 +382,10 @@
           <option>N/A</option>
         </select>
       </div>
-
       <div class="cb-field">
         <label for="inDed">Deductible</label>
         <input id="inDed" placeholder="10000">
       </div>
-
       <div class="cb-field">
         <label for="inCauses">Causes of Loss (use exact policy wording, e.g., Special Form)</label>
         <select id="inCauses">
@@ -407,7 +395,6 @@
           <option>Per Policy</option>
         </select>
       </div>
-
       <div class="cb-field">
         <label for="inTerr">Terrorism (Commercial Property / ACORD 28)</label>
         <select id="inTerr">
@@ -416,7 +403,6 @@
           <option value="excluded">Excluded - Verified on endorsement</option>
         </select>
       </div>
-
       <div class="cb-field">
         <label for="inFungi">Fungi / Mold (Commercial Property / ACORD 28)</label>
         <select id="inFungi">
@@ -434,7 +420,7 @@
       </div>
       <div class="cb-field">
         <label for="inLimitsSummary">Key Limits / Deductibles (from policy/dec only)</label>
-        <input id="inLimitsSummary" placeholder="Each Occurrence: $1,000,000 / General Aggregate: $2,000,000">
+        <input id="inLimitsSummary" placeholder="Each Occurrence: 1,000,000 / General Aggregate: 2,000,000">
       </div>
       <div class="cb-field">
         <label for="inSchedStatus">Individually Scheduled AI / WOS / Endorsements (exact form # &amp; edition if scheduled)</label>
@@ -468,14 +454,14 @@
       </div>
       <div class="cb-field">
         <label for="inLossPrior">Prior Carrier &amp; Loss Run Summary</label>
-        <input id="inLossPrior" placeholder="Prior Carrier: ... · 5-yr loss runs attached / 0 losses">
+        <input id="inLossPrior" placeholder="Prior Carrier: 5-yr loss runs attached / 0 losses">
       </div>
     </div>
 
     <div id="nb126Fields" style="display:none;">
       <div class="cb-field">
         <label for="inGlLimits">Requested GL Limits / Deductible / Trigger</label>
-        <input id="inGlLimits" placeholder="$1M/$2M Occurrence · $0 or $1,000 Deductible">
+        <input id="inGlLimits" placeholder="1M/2M Occurrence or 1,000 Deductible">
       </div>
       <div class="cb-field">
         <label for="inGlExposure">Class Code / Exposure Basis (Gross Sales / Payroll / Area)</label>
@@ -509,17 +495,14 @@
       <label for="inLender">Holder / Mortgagee / Lienholder / Contact Name</label>
       <input id="inLender" placeholder="First National Bank">
     </div>
-
     <div class="cb-field">
       <label for="inLenderAddr">Holder / Mortgagee / Lienholder / Contact Address</label>
       <input id="inLenderAddr" placeholder="456 Lender Way Worcester, MA 01608">
     </div>
-
     <div class="cb-field">
       <label for="inLoan">Loan # / Account # - Leave blank if not provided</label>
       <input id="inLoan" placeholder="">
     </div>
-
     <div class="cb-field">
       <label for="inUnitOwner">Specific Unit / Remarks / Underwriting Note? (optional)</label>
       <input id="inUnitOwner" placeholder="Unit owner, location note, or UW note">
@@ -531,20 +514,19 @@
 
   <div id="copyBoardOutput" class="cb-card" style="display:none;">
     <h3 id="outTitle">Copy Board - ACORD 28</h3>
-
-    <p><strong>Block 1 — Insured &amp; Identity / Description:</strong></p>
+    <p><strong>Block 1 - Insured &amp; Identity / Description:</strong></p>
     <div id="outProperty" class="cb-out-box" style="white-space:pre-line;"></div>
     <button type="button" class="cb-copy-btn" onclick="copyText('outProperty')">Copy Block 1</button>
 
-    <p style="margin-top:16px;"><strong>Block 2 — Coverage / Exposure / Terms:</strong></p>
+    <p style="margin-top:16px;"><strong>Block 2 - Coverage / Exposure / Terms:</strong></p>
     <div id="outCoverage" class="cb-out-box" style="white-space:pre-line;"></div>
     <button type="button" class="cb-copy-btn" onclick="copyText('outCoverage')">Copy Block 2</button>
 
-    <p style="margin-top:16px;"><strong>Block 3 — Holder / Mortgagee / Interest / Loss History:</strong></p>
+    <p style="margin-top:16px;"><strong>Block 3 - Holder / Mortgagee / Interest / Loss History:</strong></p>
     <div id="outLender" class="cb-out-box" style="white-space:pre-line;"></div>
     <button type="button" class="cb-copy-btn" onclick="copyText('outLender')">Copy Block 3</button>
 
-    <p style="margin-top:16px;"><strong>Block 4 — Remarks / Follow-Up:</strong></p>
+    <p style="margin-top:16px;"><strong>Block 4 - Remarks / Follow-Up:</strong></p>
     <div id="outRemarks" class="cb-out-box" style="white-space:pre-line;"></div>
     <button type="button" class="cb-copy-btn" onclick="copyText('outRemarks')">Copy Block 4</button>
 
@@ -952,7 +934,7 @@ const resultMap = {
     directives: [
       "Single vehicle: make sure comp/collision deductibles are visible on what you send",
       "Multiple vehicles: on the ACORD 27, in the property description area, state 'See attached ACORD 101 for a complete schedule of covered vehicles including years, makes, models, VINs, and physical damage deductibles,' then list each vehicle's full details on the 101",
-      "If the lienholder needs both liability and physical damage on the same document, that may call for the details written into the Description section, or individual documents per vehicle - confirm what they actually need before choosing",
+      "If the lienholder needs both liability and physical damage on the same document, that may call for an ACORD 25 with the physical damage details written into the Description section, or individual ACORD 23 forms per vehicle - confirm what they actually need before choosing",
       "Confirm this is a lienholder request, not a liability-proof request"
     ],
     flag: null
@@ -1181,49 +1163,49 @@ const resultMap = {
 
 const boardMeta = {
   "25": {
-    heading: "Copy Staging Board — ACORD 25 (Liability)",
+    heading: "Copy Staging Board - ACORD 25 (Liability)",
     sub: "Stage liability lines, limits, and scheduled endorsements. Only check AI/WOS boxes for individually scheduled parties, and confirm client privacy on multi-line policies.",
-    warn: "DO NOT PASTE: Do NOT check AI/WOS boxes for blanket-only endorsements. Do NOT paraphrase endorsement wording—list exact form # and edition date if scheduled. Do NOT show unrequested lines without client approval."
+    warn: "DO NOT PASTE: Do NOT check AI/WOS boxes for blanket-only endorsements. Do NOT paraphrase endorsement wording - list exact form # and edition date if scheduled. Do NOT show unrequested lines without client approval."
   },
   "27": {
-    heading: "Copy Staging Board — ACORD 27 (Personal / Lender Property)",
+    heading: "Copy Staging Board - ACORD 27 (Personal / Lender Property)",
     sub: "Stage first-party property evidence details for a mortgagee/lender or eligible property interest. Verify exact policy limits, deductibles, and mortgagee wording.",
     warn: "DO NOT PASTE: Do NOT use ACORD 27 for liability-only requests or commercial property where ACORD 24/28 applies. Do NOT add coverage terms or notice wording not granted by the policy."
   },
   "28": {
-    heading: "Copy Staging Board — ACORD 28 (Commercial Property)",
+    heading: "Copy Staging Board - ACORD 28 (Commercial Property)",
     sub: "Fill from Dec Page & verified endorsements. Do not guess Coinsurance, Valuation, Terrorism, or Fungi/Mold sublimits.",
-    warn: "DO NOT PASTE: Do NOT paste the RCE—RCE is carrier proprietary. Do NOT paste 'All Risk'—use exact policy wording (e.g., Special Form). Do NOT state Terrorism or Fungi limits unless verified on endorsement."
+    warn: "DO NOT PASTE: Do NOT paste the RCE - RCE is carrier proprietary. Do NOT paste 'All Risk' - use exact policy wording (e.g., Special Form). Do NOT state Terrorism or Fungi limits unless verified on endorsement."
   },
   "75": {
-    heading: "Copy Staging Board — ACORD 75 (Binder)",
+    heading: "Copy Staging Board - ACORD 75 (Binder)",
     sub: "Stage temporary coverage details only when coverage is pending and binding authority is confirmed. Set a follow-up before expiration.",
     warn: "DO NOT PASTE: Do NOT issue a binder if binding authority is absent (e.g., FAIR Plan, NFIP, or pool WC). Avoid vague 'all risk' wording or RMV registration effective-date traps."
   },
   "general": {
-    heading: "Copy Staging Board — General / Other Form",
+    heading: "Copy Staging Board - General / Other Form",
     sub: "Stage clean, verified facts from the policy or dec page for non-standard forms, declarations requests, or manual review.",
     warn: "DO NOT PASTE: Never guess missing numbers, form numbers, or policy rights. Confirm exact requester needs and carrier/agency authority first."
   },
   "125": {
-    heading: "New Business Board — ACORD 125 (Commercial Application)",
+    heading: "New Business Board - ACORD 125 (Commercial Application)",
     sub: "Stage master commercial submission details: applicant legal identity, specific operations description, paired line sections, and loss/prior carrier notes.",
     warn: "DO NOT PASTE: Do NOT write a vague one-word operations label without describing actual work. Do NOT leave background/disclosure questions blank or guess loss numbers against loss runs."
   },
   "126": {
-    heading: "New Business Board — ACORD 126 (General Liability Section)",
+    heading: "New Business Board - ACORD 126 (General Liability Section)",
     sub: "Stage GL underwriting details to pair behind ACORD 125: requested limits, deductibles, class codes, and exposure basis.",
     warn: "DO NOT PASTE: Do NOT submit ACORD 126 without matching ACORD 125 applicant details or without confirming exposure basis and subcontract/AI requirements."
   },
   "127": {
-    heading: "New Business Board — ACORD 127 (Business Auto Section)",
+    heading: "New Business Board - ACORD 127 (Business Auto Section)",
     sub: "Stage Business Auto details to pair behind ACORD 125: liability/physical damage limits, hired & non-owned auto, fleet/driver counts, and radius.",
-    warn: "DO NOT PASTE: Do NOT guess vehicle garaging, VINs, driver records, or physical damage deductibles—verify exact schedule and carrier eligibility."
+    warn: "DO NOT PASTE: Do NOT guess vehicle garaging, VINs, driver records, or physical damage deductibles - verify exact schedule and carrier eligibility."
   },
   "130": {
-    heading: "New Business Board — ACORD 130 (Workers' Compensation)",
+    heading: "New Business Board - ACORD 130 (Workers' Compensation)",
     sub: "Stage Workers' Compensation details to pair behind ACORD 125: states, statutory limits, E-Mod, class codes/payroll, and officer inclusions/exclusions.",
-    warn: "DO NOT PASTE: Do NOT guess E-Mod, class payroll splits, or owner/officer inclusion/exclusion elections—confirm state bureau/NCCI data and applicant elections."
+    warn: "DO NOT PASTE: Do NOT guess E-Mod, class payroll splits, or owner/officer inclusion/exclusion elections - confirm state bureau/NCCI data and applicant elections."
   }
 };
 
@@ -1319,8 +1301,12 @@ function render() {
 
   const mc = needsMarketCheck(state.coverage, state.bound);
   if (mc) {
-    const label = state.coverage === "workcomp" ? "Standard market, or a state fund / assigned risk pool?" : "Does the agency have binding authority here?";
-    addStep(stepsEl, stepNum++, label, getMarketOptions(state.coverage), state.marketType, null, (k) => { state.marketType = k; render(); });
+    const label = state.coverage === "workcomp"
+      ? "Standard market, or a state fund / assigned risk pool?"
+      : "Does the agency have binding authority here?";
+    addStep(stepsEl, stepNum++, label, getMarketOptions(state.coverage), state.marketType, null, (k) => {
+      state.marketType = k; render();
+    });
     if (!state.marketType) { renderResult(); return; }
     const isNoAuthority = state.marketType === noAuthorityKey[state.coverage];
     if (isNoAuthority) { renderResult(); return; }
@@ -1329,7 +1315,9 @@ function render() {
     renderResult(); return;
   }
 
-  addStep(stepsEl, stepNum++, "Who's asking, and why?", getRequesterOptions(state.coverage), state.requester, null, (k) => { state.requester = k; render(); });
+  addStep(stepsEl, stepNum++, "Who's asking, and why?", getRequesterOptions(state.coverage), state.requester, null, (k) => {
+    state.requester = k; render();
+  });
   renderResult();
 }
 
@@ -1343,11 +1331,9 @@ function renderResult() {
     return;
   }
   if (resetRow) resetRow.style.display = "block";
-
   if (state.workflowMode === "proof" && r.board && boardMeta[r.board] && state.activeBoard !== r.board) {
     selectBoard(r.board, false);
   }
-
   const card = el("div", "result");
   const head = el("div", "result-head");
   const left = el("div");
@@ -1371,7 +1357,6 @@ function renderResult() {
     r.directives.forEach((d) => ul.appendChild(el("li", null, d)));
     note.appendChild(ul);
   }
-
   if (r.board && boardMeta[r.board]) {
     const btn = el("button", "cb-copy-btn", "Jump to Staging Board Below");
     btn.style.marginTop = "14px";
@@ -1381,7 +1366,6 @@ function renderResult() {
     };
     note.appendChild(btn);
   }
-
   card.appendChild(note);
   resultEl.appendChild(card);
 }
@@ -1403,7 +1387,6 @@ function setWorkflowMode(mode) {
   document.getElementById("nbBanner").style.display = mode === "new_business" ? "block" : "none";
   document.getElementById("proofPicker").style.display = mode === "proof" ? "flex" : "none";
   document.getElementById("nbPicker").style.display = mode === "new_business" ? "flex" : "none";
-
   if (mode === "new_business") {
     selectBoard("125", false);
   } else {
@@ -1416,11 +1399,9 @@ function selectBoard(boardKey, shouldScroll) {
   const meta = boardMeta[boardKey] || boardMeta["general"];
   document.getElementById("boardHeading").textContent = meta.heading;
   document.getElementById("boardSubtitle").textContent = meta.sub;
-
   document.querySelectorAll(".fp-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.getAttribute("data-board") === boardKey);
   });
-
   document.getElementById("propFields").style.display = (boardKey === "28" || boardKey === "27") ? "block" : "none";
   document.getElementById("liabFields").style.display = (boardKey === "25") ? "block" : "none";
   document.getElementById("binderFields").style.display = (boardKey === "75") ? "block" : "none";
@@ -1428,7 +1409,6 @@ function selectBoard(boardKey, shouldScroll) {
   document.getElementById("nb126Fields").style.display = (boardKey === "126") ? "block" : "none";
   document.getElementById("nb127Fields").style.display = (boardKey === "127") ? "block" : "none";
   document.getElementById("nb130Fields").style.display = (boardKey === "130") ? "block" : "none";
-
   if (shouldScroll) {
     document.getElementById("stagingBoard").scrollIntoView({ behavior: "smooth" });
   }
@@ -1467,7 +1447,6 @@ async function handleFileUpload(event) {
   const file = inputEl.files && inputEl.files[0];
   const status = document.getElementById("ingestStatus");
   if (!file) return;
-
   const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
   if (isPdf) {
     if (status) status.textContent = "Reading PDF '" + file.name + "'...";
@@ -1481,12 +1460,11 @@ async function handleFileUpload(event) {
       document.getElementById("decPaste").value = pdfText;
       parsePastedText("Loaded PDF '" + file.name + "'");
     } catch (err) {
-      if (status) status.textContent = "Could not parse PDF '" + file.name + "'—paste text or fill fields manually.";
+      if (status) status.textContent = "Could not parse PDF '" + file.name + "' - paste text or fill fields manually.";
     }
     inputEl.value = "";
     return;
   }
-
   const reader = new FileReader();
   reader.onload = function(e) {
     const content = String(e.target.result || "");
@@ -1500,9 +1478,29 @@ async function handleFileUpload(event) {
 function extractMatch(text, patterns) {
   for (let i = 0; i < patterns.length; i++) {
     const m = text.match(patterns[i]);
-    if (m && m[1]) return m[1].trim();
+    if (m && m[1]) return m[1].replace(/\s+/g, " ").trim();
   }
   return "";
+}
+
+function setFieldValue(id, val) {
+  const elNode = document.getElementById(id);
+  if (!elNode || !val) return false;
+  if (elNode.tagName === "SELECT") {
+    const clean = String(val).toLowerCase();
+    const match = Array.from(elNode.options).find((opt) =>
+      opt.value.toLowerCase() === clean ||
+      opt.text.toLowerCase().includes(clean) ||
+      clean.includes(opt.text.toLowerCase())
+    );
+    if (match) {
+      elNode.value = match.value;
+      return true;
+    }
+    return false;
+  }
+  elNode.value = String(val).trim();
+  return true;
 }
 
 function parsePastedText(prefixLabel) {
@@ -1513,50 +1511,107 @@ function parsePastedText(prefixLabel) {
     return;
   }
 
-  const insured = extractMatch(raw, [
-    /(?:named\s+insured|insured\s+name|applicant\s+name)\s*[:\-]\s*([^\n\r]+)/i
+  const normalized = raw.replace(/\r\n/g, "\n").replace(/[ \t]+/g, " ");
+
+  const insured = extractMatch(normalized, [
+    /full\s+named\s+insured\s*[:\-]?\s*([A-Z0-9&.,'() -]{3,80}?)(?=\s+(?:named\s+insured\s+entity|policy\s+number|policy\s+period|location\s+1|issuing\s+company)\b|\n|$)/i,
+    /(?:named\s+insured|insured\s+name|applicant\s+name|policyholder'?s?\s+name)\s*[:\-]?\s*([A-Z0-9&.,'() -]{3,80}?)(?=\s+(?:policy\s*(?:no\.?|number|#)|policy\s+period|location\s+1|issuing\s+company)\b|\n|$)/i
   ]);
-  const policyNum = extractMatch(raw, [
-    /(?:policy\s*(?:no\.?|number|#)|quote\s*#|submission\s*#)\s*[:\-]?\s*([A-Z0-9\-]+)/i
+
+  const policyNum = extractMatch(normalized, [
+    /policy\s*(?:no\.?|number|#)\s*[:\-]?\s*([A-Z]{2,5}[0-9]{4,12}(?:-[0-9A-Z]+)?)/i,
+    /(?:quote\s*#|submission\s*#)\s*[:\-]?\s*([A-Z0-9-]{4,24})/i
   ]);
-  const dates = extractMatch(raw, [
-    /(?:policy\s*period|effective\s*date[s]?|proposed\s*effective)\s*[:\-]\s*([^\n\r]+)/i
+
+  const dates = extractMatch(normalized, [
+    /(?:policy\s*period|effective\s*date[s]?|proposed\s*effective)\s*[:\-]?\s*(\d{1,2}\/\d{1,2}\/\d{2,4}\s*(?:to|-)\s*\d{1,2}\/\d{1,2}\/\d{2,4})/i,
+    /(?:policy\s*period|effective\s*date[s]?|proposed\s*effective)\s*[:\-]?\s*([^\n\r]{6,40})/i
   ]);
-  const bldg = extractMatch(raw, [
+
+  const units = extractMatch(normalized, [
+    /#\s*units?\s*=?\s*(\d+)/i,
+    /(?:number\s+of\s+units|total\s+units)\s*[:\-]?\s*(\d+)/i
+  ]);
+
+  const useRaw = extractMatch(normalized, [
+    /business\s+of\s+named\s+insured\s+to\s+which\s+this\s+insurance\s+applies\s*[:\-]?\s*([A-Za-z &/()-]{3,60}?)(?=\s+(?:coverage:|location\s+\d+|policy\s+number)\b|\n|$)/i,
+    /(?:occupancy\s*\/\s*use\s*\/\s*type|occupancy)\s*[:\-]?\s*([A-Za-z &/()-]{3,60}?)(?=\n|$)/i
+  ]);
+
+  let mappedUse = "";
+  if (useRaw) {
+    const lowerUse = useRaw.toLowerCase();
+    if (lowerUse.includes("condo")) mappedUse = "Residential Condominium Building";
+    else if (lowerUse.includes("apartment")) mappedUse = "Apartment Building";
+    else if (lowerUse.includes("single family")) mappedUse = "Single Family Residential Home";
+    else if (lowerUse.includes("dwelling") || lowerUse.includes("rental")) mappedUse = "Dwelling / Rental Property";
+    else if (lowerUse.includes("mixed")) mappedUse = "Mixed Use Building";
+    else if (lowerUse.includes("retail")) mappedUse = "Retail Building";
+    else if (lowerUse.includes("office")) mappedUse = "Office Building";
+    else if (lowerUse.includes("industrial")) mappedUse = "Industrial Building";
+  }
+
+  const address = extractMatch(normalized, [
+    /location\s*1\s*[:\-]?\s*(\d+\s+[A-Za-z0-9 .#-]+?\s+(?:MA|CT|NH|NY|PA|RI)\s+\d{5}(?:-\d{4})?)/i,
+    /(?:property\s*\/\s*risk\s*address|premises\s*address|risk\s*address)\s*[:\-]?\s*([^\n\r]{8,90})/i
+  ]);
+
+  const bldg = extractMatch(normalized, [
+    /building\s+coverage\s*[:\-]?\s*\$?\s*([\d,]+)/i,
     /(?:building\s*(?:limit|coverage)|dwelling\s*(?:limit|coverage))\s*[:\-]?\s*\$?\s*([\d,]+)/i
   ]);
-  const bpp = extractMatch(raw, [
-    /(?:business\s*personal\s*property|bpp|personal\s*property|contents)\s*(?:limit)?\s*[:\-]?\s*\$?\s*([\d,]+)/i
+
+  const bpp = extractMatch(normalized, [
+    /(?:business\s*personal\s*property|bpp|personal\s*property|contents)\s*(?:limit|coverage)?\s*[:\-]?\s*\$?\s*([\d,]+)/i
   ]);
-  const ded = extractMatch(raw, [
-    /(?:deductible)\s*[:\-]?\s*\$?\s*([\d,]+)/i
+
+  const ded = extractMatch(normalized, [
+    /standard\s+deductible\s*[:\-]?\s*\$?\s*([\d,]+)/i,
+    /deductible\s*[:\-]?\s*\$?\s*([\d,]+)/i
   ]);
-  const coins = extractMatch(raw, [
+
+  const coins = extractMatch(normalized, [
     /(?:coinsurance)\s*[:\-]?\s*(\d{1,3})\s*%?/i
   ]);
-  const fein = extractMatch(raw, [
-    /(?:fein|ein|federal\s*id)\s*[:\-]?\s*([0-9\-]{9,12})/i
+
+  const fein = extractMatch(normalized, [
+    /(?:fein|ein|federal\s*id)\s*[:\-]?\s*([0-9-]{9,12})/i
+  ]);
+
+  const loc2 = extractMatch(normalized, [
+    /location\s*2\s*[:\-]?\s*(\d+\s+[A-Za-z0-9 .#-]+?\s+(?:MA|CT|NH|NY|PA|RI)\s+\d{5}(?:-\d{4})?)/i
   ]);
 
   let populated = 0;
-  if (insured) { document.getElementById("inInsured").value = insured; populated++; }
-  if (policyNum) { document.getElementById("inPolicyNum").value = policyNum; populated++; }
-  if (dates) { document.getElementById("inDates").value = dates; populated++; }
-  if (bldg) { document.getElementById("inBldg").value = bldg.replace(/,/g, ""); populated++; }
-  if (bpp) { document.getElementById("inBPP").value = bpp.replace(/,/g, ""); populated++; }
-  if (ded) { document.getElementById("inDed").value = ded.replace(/,/g, ""); populated++; }
-  if (coins) { document.getElementById("inCoins").value = coins; populated++; }
+  if (setFieldValue("inInsured", insured)) populated++;
+  if (setFieldValue("inPolicyNum", policyNum)) populated++;
+  if (setFieldValue("inDates", dates)) populated++;
+  if (setFieldValue("inUnits", units)) populated++;
+  if (setFieldValue("inUse", mappedUse)) populated++;
+  if (setFieldValue("inAddress", address)) populated++;
+  if (setFieldValue("inBldg", bldg ? bldg.replace(/,/g, "") : "")) populated++;
+  if (setFieldValue("inBPP", bpp ? bpp.replace(/,/g, "") : "")) populated++;
+  if (setFieldValue("inDed", ded ? ded.replace(/,/g, "") : "")) populated++;
+  if (setFieldValue("inCoins", coins)) populated++;
+
+  if (loc2 && document.getElementById("inUnitOwner")) {
+    const unitEl = document.getElementById("inUnitOwner");
+    const note = "Additional location on dec: " + loc2;
+    unitEl.value = unitEl.value.trim() ? unitEl.value.trim() + " | " + note : note;
+  }
+
   if (fein && document.getElementById("inEntityFein")) {
-    const cur = document.getElementById("inEntityFein").value.trim();
-    document.getElementById("inEntityFein").value = cur ? cur + " · FEIN: " + fein : "FEIN: " + fein;
+    const feinEl = document.getElementById("inEntityFein");
+    const cur = feinEl.value.trim();
+    feinEl.value = cur ? cur + " · FEIN: " + fein : "FEIN: " + fein;
     populated++;
   }
 
   const lead = (typeof prefixLabel === "string" && prefixLabel) ? prefixLabel + " — " : "";
   if (status) {
     status.textContent = populated > 0
-      ? lead + "Pre-filled " + populated + " field(s)—double-check every value against the source document."
-      : lead + "No standard labels matched automatically; review/paste directly into the fields below.";
+      ? lead + "Pre-filled " + populated + " field(s) - double-check every value against the source document."
+      : lead + "No standard labels matched automatically; review or paste directly into the fields below.";
   }
 }
 
@@ -1687,8 +1742,8 @@ function buildCopyBoard() {
   } else if (board === "27") {
     const coinsLine = coins ? " - " + coins + "% Coinsurance" : "";
     coverage = [
-      "Dwelling / Building Limit: " + (bldg ? "$" + bldg : "[Verify]") + " - " + val + coinsLine,
-      bpp ? "Personal Property / Contents Limit: $" + bpp + " - " + val : "Personal Property / Contents: [Confirm if applicable]",
+      "Dwelling / Building Limit: " + (bldg ? "$" + bldg + " - " + val + coinsLine : "[Verify]"),
+      bpp ? "Personal Property / Contents: $" + bpp + " - " + val + coinsLine : "Personal Property / Contents: [Confirm if applicable]",
       "Deductible: " + (ded ? "$" + ded : "[Verify]") + " - " + causes
     ].join("\n");
   } else if (board === "28") {
@@ -1720,7 +1775,7 @@ function buildCopyBoard() {
 
   const lenderLines = [];
   if (board === "125" && lossPrior) lenderLines.push("Prior Carrier / Loss History: " + lossPrior);
-  if (lender) lenderLines.push(lender + (board === "28" || board === "27" ? ", ISAOA" : ""));
+  if (lender) lenderLines.push(lender + ((board === "28" || board === "27") ? ", ISAOA" : ""));
   if (lenderAddr) lenderLines.push(lenderAddr);
   if (loan) lenderLines.push("Loan / Ref #: " + loan);
   if (board === "28" || board === "27") lenderLines.push("Interest: Lender Loss Payable (confirm exact interest)");
