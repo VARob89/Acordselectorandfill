@@ -42,7 +42,7 @@ body {
   -webkit-font-smoothing: antialiased;
   min-height: 100%;
 }
-.wrap { max-width: 600px; margin: 0 auto; padding: 28px 20px 64px; }
+.wrap { max-width: 620px; margin: 0 auto; padding: 28px 20px 64px; }
 header.page { margin-bottom: 24px; }
 .eyebrow { font-size: 13px; color: var(--accent); font-weight: 600; letter-spacing: 0.02em; margin: 0 0 6px; }
 h1 { font-size: 28px; line-height: 1.15; margin: 0 0 8px; font-weight: 700; letter-spacing: -0.01em; }
@@ -190,6 +190,18 @@ ul.directives li::before { content: ""; position: absolute; left: 0; top: 8px; w
   resize: vertical;
 }
 .ingest-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+.encrypt-callout {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--warn) 13%, var(--bg-card));
+  border: 1px solid color-mix(in srgb, var(--warn) 38%, transparent);
+  border-left: 3px solid var(--warn);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.encrypt-callout strong { color: var(--warn); }
 .cb-field { margin-bottom: 12px; }
 .cb-field label { display: block; font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 5px; }
 .cb-field input, .cb-field select, .cb-field textarea {
@@ -238,7 +250,7 @@ ul.directives li::before { content: ""; position: absolute; left: 0; top: 8px; w
 }
 .cb-out-box { background: var(--bg-raised); border: 1px solid var(--line); color: var(--ink); padding: 11px 12px; border-radius: 10px; font-size: 13.5px; line-height: 1.5; }
 .cb-warn { color: var(--danger); margin-top: 16px; font-size: 13px; line-height: 1.5; }
-.status-msg { font-size: 12px; color: var(--good); margin-top: 6px; min-height: 16px; }
+.status-msg { font-size: 12px; color: var(--good); margin-top: 8px; min-height: 16px; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -249,12 +261,12 @@ ul.directives li::before { content: ""; position: absolute; left: 0; top: 8px; w
     <p class="sub">Pick the right form, spot E&amp;O traps early, and prepare clean copy-ready blocks for your form or agency system without copying copyrighted ACORD templates.</p>
     <div class="mode-bar" role="tablist" aria-label="Workflow mode">
       <button type="button" id="modeProof" class="mode-btn active" onclick="setWorkflowMode('proof')">Proof of Coverage</button>
-      <button type="button" id="modeNB" class="mode-btn" onclick="setWorkflowMode('new_business')">New Business (125/126/127/130)</button>
+      <button type="button" id="modeNB" class="mode-btn" onclick="setWorkflowMode('new_business')">New Business / Remarketing (125–140)</button>
     </div>
   </header>
 
   <div class="disclaimer">
-    This reference and form-fill helper supports issuing ACORD forms (including proof of coverage) and preparing commercial new business submissions (ACORD 125 paired with line sections 126, 127, and 130). It does not reproduce or distribute ACORD forms, is not state-specific, and reflects guidelines in effect as of 09-2026. Always verify carrier form usage, binding/issuing authority, and policy or application details before submitting or issuing. Nothing uploaded is stored or shared by this tool.
+    This reference and form-fill helper supports issuing ACORD forms (including proof of coverage) and preparing commercial new business or remarketing submissions (ACORD 125 paired with line sections 126, 127, 130, 131, and 140). It does not reproduce or distribute ACORD forms, is not state-specific, and reflects guidelines in effect as of 09-2026. Always verify carrier form usage, binding/issuing authority, and policy or application details before submitting or issuing. Nothing uploaded is stored or shared by this tool.
   </div>
 
   <div class="rule-panel">
@@ -269,10 +281,11 @@ ul.directives li::before { content: ""; position: absolute; left: 0; top: 8px; w
   </div>
 
   <div id="nbBanner" class="rule-panel" style="display:none; border-left-color: var(--warn);">
-    <h2>New Business Fill - ACORD 125 + Line Sections (126/127/130)</h2>
+    <h2>New Business &amp; Remarketing Fill - ACORD 125 + Line Sections (126 / 127 / 130 / 131 / 140)</h2>
     <ul>
-      <li><b>Master + line pairing:</b> Start with <b>ACORD 125</b> for applicant identity, operations, locations, prior carriers, and loss history, then pair line-specific sections - <b>126</b> (GL), <b>127</b> (Business Auto), or <b>130</b> (Workers' Comp) - for each line requested.</li>
-      <li><b>E&amp;O &amp; completeness check:</b> Make sure operations descriptions are specific (not just a broad category word), loss summaries align with loss runs, and background/exposure questions are answered accurately rather than left blank.</li>
+      <li><b>Upload once, stage across all sections:</b> Upload or paste an expiring policy / dec page below to pre-fill shared insured details and line fields across <b>125, 126, 127, 130, 131, and 140</b> at once, then switch tabs to copy each form's blocks.</li>
+      <li><b>Master + line pairing:</b> Start with <b>ACORD 125</b> for applicant identity, operations, locations, prior carriers, and loss history, then pair line sections - <b>126</b> (GL), <b>127</b> (Business Auto), <b>130</b> (Workers' Comp), <b>131</b> (Umbrella/Excess), and <b>140</b> (Property).</li>
+      <li><b>E&amp;O &amp; completeness check:</b> Make sure operations descriptions are specific (not a vague category word), loss summaries align with loss runs, and background/exposure questions are answered accurately rather than left blank.</li>
     </ul>
   </div>
 
@@ -300,21 +313,25 @@ ul.directives li::before { content: ""; position: absolute; left: 0; top: 8px; w
 
     <div id="nbPicker" class="form-picker" style="display:none;" aria-label="Choose commercial new business form board">
       <button type="button" class="fp-btn active" data-board="125" onclick="selectBoard('125')">ACORD 125 (Master App)</button>
-      <button type="button" class="fp-btn" data-board="126" onclick="selectBoard('126')">ACORD 126 (GL Section)</button>
-      <button type="button" class="fp-btn" data-board="127" onclick="selectBoard('127')">ACORD 127 (Business Auto)</button>
-      <button type="button" class="fp-btn" data-board="130" onclick="selectBoard('130')">ACORD 130 (Workers' Comp)</button>
+      <button type="button" class="fp-btn" data-board="126" onclick="selectBoard('126')">ACORD 126 (GL)</button>
+      <button type="button" class="fp-btn" data-board="127" onclick="selectBoard('127')">ACORD 127 (Auto)</button>
+      <button type="button" class="fp-btn" data-board="130" onclick="selectBoard('130')">ACORD 130 (WC)</button>
+      <button type="button" class="fp-btn" data-board="131" onclick="selectBoard('131')">ACORD 131 (Umbrella)</button>
+      <button type="button" class="fp-btn" data-board="140" onclick="selectBoard('140')">ACORD 140 (Property)</button>
     </div>
 
     <div class="ingest-box">
-      <label class="hdr" for="decPaste">Optional: Paste Dec / Submission Text or Upload .PDF / .TXT to Pre-Fill Matching Fields</label>
-      <textarea id="decPaste" placeholder="Paste text from a declarations page, policy summary, loss run, or submission note here..."></textarea>
+      <label class="hdr" for="decPaste">Optional: Paste Expiring Policy / Dec / Submission Text or Upload .PDF / .TXT to Pre-Fill Fields</label>
+      <textarea id="decPaste" placeholder="Paste text from an expiring policy, declarations page, loss run, or submission note here..."></textarea>
       <div class="ingest-row">
         <button type="button" class="cb-sec-btn" onclick="parsePastedText()">Extract from Text</button>
         <label class="cb-sec-btn" style="display:inline-block;">
           Upload .PDF or .TXT
           <input type="file" id="decFile" accept=".pdf,.txt,application/pdf,text/plain" style="display:none;" onchange="handleFileUpload(event)">
         </label>
-        <span style="font-size:11.5px; color:var(--ink-faint);">Readable PDFs extract in-browser; scanned or encrypted/locked carrier PDFs may come back blank—try pasting text or exporting a plain text/document copy without altering carrier terms.</span>
+      </div>
+      <div class="encrypt-callout">
+        <strong>If no information pre-fills:</strong> Most carrier commercial PDFs are encrypted/locked or scanned images, which blocks browser text extraction. Export or save the file as a standard readable document/plain text copy first (or copy and paste the text directly above) without altering carrier wording.
       </div>
       <div id="ingestStatus" class="status-msg"></div>
     </div>
@@ -351,7 +368,7 @@ ul.directives li::before { content: ""; position: absolute; left: 0; top: 8px; w
         </select>
       </div>
       <div class="cb-field">
-        <label for="inAddress">Property / Risk Address</label>
+        <label for="inAddress">Property / Risk / Primary Location Address</label>
         <input id="inAddress" placeholder="123 Main Street Boston MA 02116">
       </div>
       <div class="cb-field">
@@ -374,7 +391,7 @@ ul.directives li::before { content: ""; position: absolute; left: 0; top: 8px; w
         <input id="inBPP" placeholder="250000">
       </div>
       <div class="cb-field">
-        <label for="inBI">Business Income (Commercial Property / ACORD 28)</label>
+        <label for="inBI">Business Income (Commercial Property / ACORD 28 &amp; 140)</label>
         <select id="inBI">
           <option>Actual Loss Sustained</option>
           <option>500000</option>
@@ -395,21 +412,37 @@ ul.directives li::before { content: ""; position: absolute; left: 0; top: 8px; w
           <option>Per Policy</option>
         </select>
       </div>
-      <div class="cb-field">
-        <label for="inTerr">Terrorism (Commercial Property / ACORD 28)</label>
-        <select id="inTerr">
-          <option value="verify">Not Found on Dec - Verify with carrier</option>
-          <option value="included">Included - Verified on endorsement</option>
-          <option value="excluded">Excluded - Verified on endorsement</option>
-        </select>
+      <div id="prop28OnlyFields">
+        <div class="cb-field">
+          <label for="inTerr">Terrorism (Commercial Property / ACORD 28)</label>
+          <select id="inTerr">
+            <option value="verify">Not Found on Dec - Verify with carrier</option>
+            <option value="included">Included - Verified on endorsement</option>
+            <option value="excluded">Excluded - Verified on endorsement</option>
+          </select>
+        </div>
+        <div class="cb-field">
+          <label for="inFungi">Fungi / Mold (Commercial Property / ACORD 28)</label>
+          <select id="inFungi">
+            <option value="verify">Not Found on Dec - Verify endorsement</option>
+            <option value="15000">Limited Coverage - 15000 Sublimit</option>
+            <option value="10000">Limited Coverage - 10000 Sublimit</option>
+          </select>
+        </div>
       </div>
-      <div class="cb-field">
-        <label for="inFungi">Fungi / Mold (Commercial Property / ACORD 28)</label>
-        <select id="inFungi">
-          <option value="verify">Not Found on Dec - Verify endorsement</option>
-          <option value="15000">Limited Coverage - 15000 Sublimit</option>
-          <option value="10000">Limited Coverage - 10000 Sublimit</option>
-        </select>
+      <div id="prop140OnlyFields" style="display:none;">
+        <div class="cb-field">
+          <label for="in140Cope">COPE Details (Construction / Year Built / Stories / Sq Ft / Roof / Protection Class)</label>
+          <input id="in140Cope" placeholder="Joisted Masonry · Built 1998 · 2 Stories · 12,000 sq ft · PC 3 · Sprinklered: No">
+        </div>
+        <div class="cb-field">
+          <label for="in140Updates">Building Updates (Wiring / Plumbing / Roof / Heating Years)</label>
+          <input id="in140Updates" placeholder="Roof: 2018 · Wiring: 2015 · Plumbing: 2015 · Heating: 2019">
+        </div>
+        <div class="cb-field">
+          <label for="in140Optional">Optional Coverages (Ordinance or Law / Equipment Breakdown / Peak Season / Spoilage)</label>
+          <input id="in140Optional" placeholder="Ord &amp; Law: Cov A Incl, B/C $100,000 · Equip Breakdown: Included">
+        </div>
       </div>
     </div>
 
@@ -441,58 +474,77 @@ ul.directives li::before { content: ""; position: absolute; left: 0; top: 8px; w
 
     <div id="nb125Fields" style="display:none;">
       <div class="cb-field">
-        <label for="inEntityFein">Entity Type / FEIN / DBA / Website</label>
-        <input id="inEntityFein" placeholder="LLC · FEIN: 00-0000000 · DBA: ...">
+        <label for="inEntityFein">Entity Type / FEIN / DBA / Website / Contact</label>
+        <input id="inEntityFein" placeholder="LLC · FEIN: 00-0000000 · DBA: ... · Contact: ...">
       </div>
       <div class="cb-field">
         <label for="inOpsDesc">Specific Operations Description (avoid vague single-word labels)</label>
         <input id="inOpsDesc" placeholder="Commercial HVAC installation and service (no roofing/underground)">
       </div>
       <div class="cb-field">
-        <label for="inLinesReq">Line Sections Paired With 125 (e.g., 126 GL, 127 Auto, 130 WC)</label>
-        <input id="inLinesReq" placeholder="ACORD 126 (GL) + ACORD 130 (WC)">
+        <label for="inLinesReq">Line Sections Paired With 125 (126 GL / 127 Auto / 130 WC / 131 Umbrella / 140 Property)</label>
+        <input id="inLinesReq" placeholder="ACORD 126 (GL) + ACORD 140 (Property) + ACORD 131 (Umbrella)">
       </div>
       <div class="cb-field">
-        <label for="inLossPrior">Prior Carrier &amp; Loss Run Summary</label>
-        <input id="inLossPrior" placeholder="Prior Carrier: 5-yr loss runs attached / 0 losses">
+        <label for="inLossPrior">Prior Carrier(s), Expiring Premium &amp; Loss Run Summary</label>
+        <input id="inLossPrior" placeholder="Expiring Carrier: ... · 5-yr loss runs attached / 0 losses">
       </div>
     </div>
 
     <div id="nb126Fields" style="display:none;">
       <div class="cb-field">
-        <label for="inGlLimits">Requested GL Limits / Deductible / Trigger</label>
-        <input id="inGlLimits" placeholder="1M/2M Occurrence or 1,000 Deductible">
+        <label for="inGlLimits">Requested GL Limits / Deductible / Trigger (Occurrence vs Claims-Made)</label>
+        <input id="inGlLimits" placeholder="1M/2M Occurrence · Products/Completed Ops: 2M · Med Exp: 5,000 · Ded: 1,000">
       </div>
       <div class="cb-field">
-        <label for="inGlExposure">Class Code / Exposure Basis (Gross Sales / Payroll / Area)</label>
-        <input id="inGlExposure" placeholder="Class: ... · Est. Sales/Payroll: $...">
+        <label for="inGlExposure">Class Code(s) &amp; Exposure Basis (Gross Sales / Payroll / Area / Subcontracted Costs)</label>
+        <input id="inGlExposure" placeholder="Class: ... · Est. Sales/Payroll: $... · Subcontracted Work: $0">
+      </div>
+      <div class="cb-field">
+        <label for="inGlEndorsements">Required Contract Endorsements / AI / WOS / Primary &amp; Noncontributory</label>
+        <input id="inGlEndorsements" placeholder="Blanket AI (ongoing/completed ops), WOS, Primary &amp; Noncontributory if required">
       </div>
     </div>
 
     <div id="nb127Fields" style="display:none;">
       <div class="cb-field">
-        <label for="inAutoLimits">Requested Auto Liability / Physical Damage / Hired &amp; Non-Owned</label>
-        <input id="inAutoLimits" placeholder="$1M CSL · Comp/Coll Deductibles: ... · HNO: Yes/No">
+        <label for="inAutoLimits">Requested Auto Liability / UM-UIM / Med Pay / Physical Damage / Hired &amp; Non-Owned</label>
+        <input id="inAutoLimits" placeholder="$1M CSL · Symbol 1 or 7/8/9 · Comp/Coll Ded: $1,000/$1,000 · HNO: Included">
       </div>
       <div class="cb-field">
-        <label for="inAutoFleet">Vehicle &amp; Driver Count / Radius / Garaging</label>
-        <input id="inAutoFleet" placeholder="4 vehicles · 4 drivers · Radius: local/intermediate">
+        <label for="inAutoFleet">Vehicle &amp; Driver Schedule Summary / Radius / Garaging Address</label>
+        <input id="inAutoFleet" placeholder="4 vehicles · 4 drivers (MVRs checked) · Radius: local/intermediate · Garaged at primary address">
       </div>
     </div>
 
     <div id="nb130Fields" style="display:none;">
       <div class="cb-field">
-        <label for="inWcStatesMod">WC States / Statutory Limits / Experience Mod (E-Mod)</label>
-        <input id="inWcStatesMod" placeholder="MA · Statutory Limits · E-Mod: 0.92 (verify NCCI/bureau)">
+        <label for="inWcStatesMod">WC States / Employers' Liability Limits / Experience Mod (E-Mod) &amp; Bureau ID</label>
+        <input id="inWcStatesMod" placeholder="MA · EL 500/500/500 · E-Mod: 0.92 (verify NCCI/bureau ID)">
       </div>
       <div class="cb-field">
-        <label for="inWcClassPayroll">Governing Class Code(s), Payroll &amp; Officers Included/Excluded</label>
-        <input id="inWcClassPayroll" placeholder="Class 5537: $450,000 · President: Included/Excluded">
+        <label for="inWcClassPayroll">Governing Class Code(s), Payroll &amp; Owners/Officers Included or Excluded</label>
+        <input id="inWcClassPayroll" placeholder="Class 5537: $450,000 · President: Included/Excluded (verify state election form)">
+      </div>
+    </div>
+
+    <div id="nb131Fields" style="display:none;">
+      <div class="cb-field">
+        <label for="inUmbLimits">Requested Umbrella / Excess Limit &amp; Self-Insured Retention (SIR)</label>
+        <input id="inUmbLimits" placeholder="$5,000,000 Each Occurrence / $5,000,000 Aggregate · SIR: $10,000">
+      </div>
+      <div class="cb-field">
+        <label for="inUmbUnderlying">Underlying Policies Schedule (GL / Auto / Employers' Liability Carriers, Policy #s &amp; Limits)</label>
+        <input id="inUmbUnderlying" placeholder="GL: 1M/2M/2M · Auto: 1M CSL · WC EL: 500/500/500 (confirm concurrent dates)">
+      </div>
+      <div class="cb-field">
+        <label for="inUmbExposures">Key Umbrella Underwriting Notes (Retro Date, Fleet/Heavy Units, Professional/Cyber/EPLI Exclusions)</label>
+        <input id="inUmbExposures" placeholder="Occurrence form · Confirm follow-form endorsements &amp; any underlying exclusions">
       </div>
     </div>
 
     <div class="cb-field">
-      <label for="inLender">Holder / Mortgagee / Lienholder / Contact Name</label>
+      <label for="inLender">Holder / Mortgagee / Lienholder / Loss Payee / Contact Name</label>
       <input id="inLender" placeholder="First National Bank">
     </div>
     <div class="cb-field">
@@ -504,8 +556,8 @@ ul.directives li::before { content: ""; position: absolute; left: 0; top: 8px; w
       <input id="inLoan" placeholder="">
     </div>
     <div class="cb-field">
-      <label for="inUnitOwner">Specific Unit / Remarks / Underwriting Note? (optional)</label>
-      <input id="inUnitOwner" placeholder="Unit owner, location note, or UW note">
+      <label for="inUnitOwner">Specific Unit / Additional Locations / Underwriting Remarks? (optional)</label>
+      <input id="inUnitOwner" placeholder="Unit owner, extra location, or UW note">
       <input id="inUnitNum" style="margin-top:6px;" placeholder="Unit # or Location # (if applicable)">
     </div>
 
@@ -514,19 +566,19 @@ ul.directives li::before { content: ""; position: absolute; left: 0; top: 8px; w
 
   <div id="copyBoardOutput" class="cb-card" style="display:none;">
     <h3 id="outTitle">Copy Board - ACORD 28</h3>
-    <p><strong>Block 1 - Insured &amp; Identity / Description:</strong></p>
+    <p><strong>Block 1 - Insured &amp; Identity / Location:</strong></p>
     <div id="outProperty" class="cb-out-box" style="white-space:pre-line;"></div>
     <button type="button" class="cb-copy-btn" onclick="copyText('outProperty')">Copy Block 1</button>
 
-    <p style="margin-top:16px;"><strong>Block 2 - Coverage / Exposure / Terms:</strong></p>
+    <p style="margin-top:16px;"><strong>Block 2 - Coverage / Limits / Exposure / COPE:</strong></p>
     <div id="outCoverage" class="cb-out-box" style="white-space:pre-line;"></div>
     <button type="button" class="cb-copy-btn" onclick="copyText('outCoverage')">Copy Block 2</button>
 
-    <p style="margin-top:16px;"><strong>Block 3 - Holder / Mortgagee / Interest / Loss History:</strong></p>
+    <p style="margin-top:16px;"><strong>Block 3 - Holder / Mortgagee / Loss Payee / Prior History:</strong></p>
     <div id="outLender" class="cb-out-box" style="white-space:pre-line;"></div>
     <button type="button" class="cb-copy-btn" onclick="copyText('outLender')">Copy Block 3</button>
 
-    <p style="margin-top:16px;"><strong>Block 4 - Remarks / Follow-Up:</strong></p>
+    <p style="margin-top:16px;"><strong>Block 4 - Remarks / Underwriting Notes:</strong></p>
     <div id="outRemarks" class="cb-out-box" style="white-space:pre-line;"></div>
     <button type="button" class="cb-copy-btn" onclick="copyText('outRemarks')">Copy Block 4</button>
 
@@ -1206,6 +1258,16 @@ const boardMeta = {
     heading: "New Business Board - ACORD 130 (Workers' Compensation)",
     sub: "Prepare Workers' Compensation details to pair behind ACORD 125: states, statutory limits, E-Mod, class codes/payroll, and officer inclusions/exclusions.",
     warn: "DO NOT PASTE: Do NOT guess E-Mod, class payroll splits, or owner/officer inclusion/exclusion elections - confirm state bureau/NCCI data and applicant elections."
+  },
+  "131": {
+    heading: "New Business Board - ACORD 131 (Umbrella / Excess Section)",
+    sub: "Prepare Umbrella/Excess details to pair behind ACORD 125: requested limit, SIR, concurrent underlying policy schedule (GL/Auto/WC EL), and key exclusions.",
+    warn: "DO NOT PASTE: Do NOT leave gaps between underlying policy limits/dates and umbrella attachment requirements. Verify retro date (if claims-made) and any follow-form restrictions."
+  },
+  "140": {
+    heading: "New Business Board - ACORD 140 (Property Section)",
+    sub: "Prepare Commercial Property submission details to pair behind ACORD 125: COPE underwriting info, Building/BPP/BI limits, valuation, coinsurance, causes of loss, deductible, and mortgagees.",
+    warn: "DO NOT PASTE: Do NOT guess construction type, year built, roof/wiring/plumbing updates, coinsurance %, or valuation. Verify exact limits and mortgagee/loss payee wording against expiring dec or loan docs."
   }
 };
 
@@ -1388,8 +1450,9 @@ function setWorkflowMode(mode) {
   document.getElementById("proofPicker").style.display = mode === "proof" ? "flex" : "none";
   document.getElementById("nbPicker").style.display = mode === "new_business" ? "flex" : "none";
   if (mode === "new_business") {
-    selectBoard("125", false);
+    selectBoard(["125", "126", "127", "130", "131", "140"].includes(state.activeBoard) ? state.activeBoard : "125", false);
   } else {
+    render();
     selectBoard(["25", "27", "28", "75", "general"].includes(state.activeBoard) ? state.activeBoard : "28", false);
   }
 }
@@ -1402,13 +1465,17 @@ function selectBoard(boardKey, shouldScroll) {
   document.querySelectorAll(".fp-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.getAttribute("data-board") === boardKey);
   });
-  document.getElementById("propFields").style.display = (boardKey === "28" || boardKey === "27") ? "block" : "none";
+  const isPropBoard = (boardKey === "28" || boardKey === "27" || boardKey === "140");
+  document.getElementById("propFields").style.display = isPropBoard ? "block" : "none";
+  document.getElementById("prop28OnlyFields").style.display = (boardKey === "28") ? "block" : "none";
+  document.getElementById("prop140OnlyFields").style.display = (boardKey === "140") ? "block" : "none";
   document.getElementById("liabFields").style.display = (boardKey === "25") ? "block" : "none";
   document.getElementById("binderFields").style.display = (boardKey === "75") ? "block" : "none";
   document.getElementById("nb125Fields").style.display = (boardKey === "125") ? "block" : "none";
   document.getElementById("nb126Fields").style.display = (boardKey === "126") ? "block" : "none";
   document.getElementById("nb127Fields").style.display = (boardKey === "127") ? "block" : "none";
   document.getElementById("nb130Fields").style.display = (boardKey === "130") ? "block" : "none";
+  document.getElementById("nb131Fields").style.display = (boardKey === "131") ? "block" : "none";
   if (shouldScroll) {
     document.getElementById("stagingBoard").scrollIntoView({ behavior: "smooth" });
   }
@@ -1453,14 +1520,14 @@ async function handleFileUpload(event) {
     try {
       const pdfText = await extractPdfText(file);
       if (!pdfText) {
-        if (status) status.textContent = "No selectable text found in '" + file.name + "' - it may be a scanned image or an encrypted/locked carrier PDF. Try pasting text directly or exporting a plain text/document copy without altering carrier terms.";
+        if (status) status.textContent = "No information pre-filled from '" + file.name + "' (encrypted/locked or scanned carrier PDF). See the note above to export a readable copy or paste text directly.";
         inputEl.value = "";
         return;
       }
       document.getElementById("decPaste").value = pdfText;
       parsePastedText("Loaded PDF '" + file.name + "'");
     } catch (err) {
-      if (status) status.textContent = "Could not read PDF '" + file.name + "' (it may be encrypted or locked) - try pasting text directly or exporting a readable copy without altering carrier terms.";
+      if (status) status.textContent = "No information pre-filled from '" + file.name + "' (encrypted/locked PDF). Export a readable copy or paste text directly above.";
     }
     inputEl.value = "";
     return;
@@ -1553,7 +1620,7 @@ function parsePastedText(prefixLabel) {
 
   const address = extractMatch(normalized, [
     /location\s*1\s*[:\-]?\s*(\d+\s+[A-Za-z0-9 .#-]+?\s+(?:MA|CT|NH|NY|PA|RI)\s+\d{5}(?:-\d{4})?)/i,
-    /(?:property\s*\/\s*risk\s*address|premises\s*address|risk\s*address)\s*[:\-]?\s*([^\n\r]{8,90})/i
+    /(?:property\s*\/\s*risk\s*address|premises\s*address|risk\s*address|mailing\s*address)\s*[:\-]?\s*([^\n\r]{8,90})/i
   ]);
 
   const bldg = extractMatch(normalized, [
@@ -1574,8 +1641,38 @@ function parsePastedText(prefixLabel) {
     /(?:coinsurance)\s*[:\-]?\s*(\d{1,3})\s*%?/i
   ]);
 
+  const valuationRaw = extractMatch(normalized, [
+    /\b(replacement\s+cost|actual\s+cash\s+value)\b/i
+  ]);
+
+  const causesRaw = extractMatch(normalized, [
+    /\b(special\s+form|broad\s+form|basic\s+form)\b/i
+  ]);
+
   const fein = extractMatch(normalized, [
     /(?:fein|ein|federal\s*id)\s*[:\-]?\s*([0-9-]{9,12})/i
+  ]);
+
+  const glOcc = extractMatch(normalized, [
+    /(?:each\s+occurrence|occurrence\s+limit)\s*[:\-]?\s*\$?\s*([\d,]+)/i
+  ]);
+  const glAgg = extractMatch(normalized, [
+    /(?:general\s+aggregate)\s*[:\-]?\s*\$?\s*([\d,]+)/i
+  ]);
+
+  const autoCsl = extractMatch(normalized, [
+    /(?:combined\s+single\s+limit|auto\s+liability|csl)\s*[:\-]?\s*\$?\s*([\d,]+)/i
+  ]);
+
+  const wcMod = extractMatch(normalized, [
+    /(?:experience\s*mod(?:ification)?|e-?mod)\s*[:\-]?\s*(\d+\.\d{2})/i
+  ]);
+
+  const umbOcc = extractMatch(normalized, [
+    /(?:umbrella|excess)\s*(?:each\s+occurrence|limit)\s*[:\-]?\s*\$?\s*([\d,]+)/i
+  ]);
+  const umbSir = extractMatch(normalized, [
+    /(?:self[- ]insured\s+retention|sir|retained\s+limit)\s*[:\-]?\s*\$?\s*([\d,]+)/i
   ]);
 
   const loc2 = extractMatch(normalized, [
@@ -1593,6 +1690,35 @@ function parsePastedText(prefixLabel) {
   if (setFieldValue("inBPP", bpp ? bpp.replace(/,/g, "") : "")) populated++;
   if (setFieldValue("inDed", ded ? ded.replace(/,/g, "") : "")) populated++;
   if (setFieldValue("inCoins", coins)) populated++;
+  if (setFieldValue("inVal", valuationRaw)) populated++;
+  if (setFieldValue("inCauses", causesRaw)) populated++;
+
+  if (useRaw && !getVal("inOpsDesc")) {
+    if (setFieldValue("inOpsDesc", useRaw)) populated++;
+  }
+
+  if (glOcc || glAgg) {
+    const glParts = [];
+    if (glOcc) glParts.push("Each Occurrence: $" + glOcc);
+    if (glAgg) glParts.push("General Aggregate: $" + glAgg);
+    if (setFieldValue("inGlLimits", glParts.join(" / "))) populated++;
+    if (!getVal("inLimitsSummary")) setFieldValue("inLimitsSummary", glParts.join(" / "));
+  }
+
+  if (autoCsl) {
+    if (setFieldValue("inAutoLimits", "Auto Liability CSL: $" + autoCsl)) populated++;
+  }
+
+  if (wcMod) {
+    if (setFieldValue("inWcStatesMod", "E-Mod: " + wcMod + " (confirm state & statutory EL limits)")) populated++;
+  }
+
+  if (umbOcc || umbSir) {
+    const umbParts = [];
+    if (umbOcc) umbParts.push("Umbrella Limit: $" + umbOcc);
+    if (umbSir) umbParts.push("SIR: $" + umbSir);
+    if (setFieldValue("inUmbLimits", umbParts.join(" · "))) populated++;
+  }
 
   if (loc2 && document.getElementById("inUnitOwner")) {
     const unitEl = document.getElementById("inUnitOwner");
@@ -1610,8 +1736,8 @@ function parsePastedText(prefixLabel) {
   const lead = (typeof prefixLabel === "string" && prefixLabel) ? prefixLabel + " — " : "";
   if (status) {
     status.textContent = populated > 0
-      ? lead + "Pre-filled " + populated + " field(s) - double-check every value against the source document."
-      : lead + "No standard labels matched automatically; if the source PDF is encrypted or locked, try pasting text or exporting a readable copy without altering carrier terms.";
+      ? lead + "Pre-filled " + populated + " field(s) across matching boards - double-check every value against the source document."
+      : lead + "No information pre-filled - check the encrypted/locked PDF note above and paste text or export a readable copy.";
   }
 }
 
@@ -1665,6 +1791,9 @@ function buildCopyBoard() {
   const causes = getVal("inCauses");
   const terr = getVal("inTerr");
   const fungi = getVal("inFungi");
+  const cope140 = getVal("in140Cope");
+  const updates140 = getVal("in140Updates");
+  const opt140 = getVal("in140Optional");
   const linesShown = getVal("inLinesShown");
   const limitsSummary = getVal("inLimitsSummary");
   const schedStatus = getVal("inSchedStatus");
@@ -1676,10 +1805,14 @@ function buildCopyBoard() {
   const lossPrior = getVal("inLossPrior");
   const glLimits = getVal("inGlLimits");
   const glExposure = getVal("inGlExposure");
+  const glEndorsements = getVal("inGlEndorsements");
   const autoLimits = getVal("inAutoLimits");
   const autoFleet = getVal("inAutoFleet");
   const wcStatesMod = getVal("inWcStatesMod");
   const wcClassPayroll = getVal("inWcClassPayroll");
+  const umbLimits = getVal("inUmbLimits");
+  const umbUnderlying = getVal("inUmbUnderlying");
+  const umbExposures = getVal("inUmbExposures");
   const lender = getVal("inLender");
   const lenderAddr = getVal("inLenderAddr");
   const loan = getVal("inLoan");
@@ -1700,10 +1833,10 @@ function buildCopyBoard() {
   if (entityFein && board === "125") block1Parts.push("Entity / FEIN: " + entityFein);
   if (polNum) block1Parts.push("Policy / Quote / Ref #: " + polNum);
   if (dates) block1Parts.push("Dates: " + dates);
-  if (address && (board === "125" || board === "126" || board === "127" || board === "130")) {
+  if (address && ["125", "126", "127", "130", "131"].includes(board)) {
     block1Parts.push("Primary Address: " + address);
-  } else if (board === "27" || board === "28") {
-    block1Parts.push("Description: " + propDesc);
+  } else if (board === "27" || board === "28" || board === "140") {
+    block1Parts.push("Premises / Description: " + propDesc);
   }
   const block1 = block1Parts.join("\n") || "Enter Named Insured and policy/submission details above.";
 
@@ -1711,12 +1844,13 @@ function buildCopyBoard() {
   if (board === "125") {
     coverage = [
       "Operations Description: " + (opsDesc || "[Describe actual business operations clearly]"),
-      "Line Sections Paired: " + (linesReq || "[Specify 126 GL / 127 Auto / 130 WC / etc.]")
+      "Line Sections Paired: " + (linesReq || "[Specify 126 GL / 127 Auto / 130 WC / 131 Umbrella / 140 Property]")
     ].join("\n");
   } else if (board === "126") {
     coverage = [
       "GL Limits / Deductible: " + (glLimits || "[Enter requested GL limits/deductible]"),
-      "Class / Exposure Basis: " + (glExposure || "[Enter class code & exposure basis]")
+      "Class / Exposure Basis: " + (glExposure || "[Enter class code & exposure basis]"),
+      "Contract / AI / WOS Requirements: " + (glEndorsements || "[Confirm contract endorsement needs]")
     ].join("\n");
   } else if (board === "127") {
     coverage = [
@@ -1725,8 +1859,25 @@ function buildCopyBoard() {
     ].join("\n");
   } else if (board === "130") {
     coverage = [
-      "States / Statutory / E-Mod: " + (wcStatesMod || "[Enter states, statutory status & E-Mod]"),
+      "States / Employers' Liability / E-Mod: " + (wcStatesMod || "[Enter states, EL limits & E-Mod]"),
       "Class Codes / Payroll / Officers: " + (wcClassPayroll || "[Enter class payroll & officer status]")
+    ].join("\n");
+  } else if (board === "131") {
+    coverage = [
+      "Umbrella / Excess Limit & SIR: " + (umbLimits || "[Enter requested umbrella limit & SIR]"),
+      "Underlying Policies Schedule: " + (umbUnderlying || "[Enter underlying GL/Auto/WC limits & carriers]"),
+      "Underwriting / Retro / Exclusions: " + (umbExposures || "[Verify retro date & follow-form scope]")
+    ].join("\n");
+  } else if (board === "140") {
+    const coinsText140 = coins ? " - " + coins + "% Coinsurance" : " - Coinsurance: [Verify on Dec]";
+    coverage = [
+      "COPE Details: " + (cope140 || "[Enter Construction, Year Built, Stories, Sq Ft, Protection Class & Sprinkler status]"),
+      "Building Updates: " + (updates140 || "[Enter Roof, Wiring, Plumbing & Heating update years]"),
+      "Building Limit: " + (bldg ? "$" + bldg + " - " + val + coinsText140 : "[Verify]"),
+      "Business Personal Property (BPP): " + (bpp ? "$" + bpp + " - " + val + coinsText140 : "[None / Verify on Dec]"),
+      "Business Income: " + bi,
+      "Deductible: " + (ded ? "$" + ded : "[Verify]") + " - Causes of Loss: " + causes,
+      "Optional Coverages: " + (opt140 || "[Verify Ordinance or Law / Equipment Breakdown / Spoilage]")
     ].join("\n");
   } else if (board === "25") {
     coverage = [
@@ -1775,10 +1926,10 @@ function buildCopyBoard() {
 
   const lenderLines = [];
   if (board === "125" && lossPrior) lenderLines.push("Prior Carrier / Loss History: " + lossPrior);
-  if (lender) lenderLines.push(lender + ((board === "28" || board === "27") ? ", ISAOA" : ""));
+  if (lender) lenderLines.push(lender + ((board === "28" || board === "27" || board === "140") ? ", ISAOA" : ""));
   if (lenderAddr) lenderLines.push(lenderAddr);
   if (loan) lenderLines.push("Loan / Ref #: " + loan);
-  if (board === "28" || board === "27") lenderLines.push("Interest: Lender Loss Payable (confirm exact interest)");
+  if (board === "28" || board === "27" || board === "140") lenderLines.push("Interest: Mortgagee / Lender Loss Payable (confirm exact interest)");
   const lenderBlock = lenderLines.join("\n") || "No holder/mortgagee/lienholder/loss note entered.";
 
   let remarks = "No additional remarks entered.";
