@@ -1433,34 +1433,88 @@ function extractMatch(text, patterns) {
 }
 
 function extractBOPLiabilityLimits(rawText) {
-  // Collapse line breaks/extra spaces from table wrapping
-  const t = rawText.replace(/\s+/g, ' ');
-
+  const t = rawText.replace(/\s+/g, " ");
   const grab = (patterns) => {
     for (const re of patterns) {
       const m = t.match(re);
       if (m && m[1]) return m[1].trim();
     }
-    return '';
+    return "";
   };
-
   return {
     generalAggregate: grab([
       /General\s+Aggregate(?:\s*\([^)]*\))?\s*(\$[\d,]+)/i,
-      /General\s+Aggregate\s*(\$[\d,]+)/i,
+      /General\s+Aggregate\s*(\$[\d,]+)/i
     ]),
     productsCompletedOps: grab([
-      /Products[\s\-–]+Completed\s+Operations\s*(\$[\d,]+)/i,
+      /Products[\s\-–]+Completed\s+Operations\s*(\$[\d,]+)/i
     ]),
     eachOccurrence: grab([
-      /Each\s+Occurrence\s*(\$[\d,]+)/i,
+      /Each\s+Occurrence\s*(\$[\d,]+)/i
     ]),
     personalAdvertisingInjury: grab([
-      /Personal\s+and\s+Advertising\s+Injury(?:\s+Occurrence)?\s*(\$[\d,]+)/i,
+      /Personal\s+and\s+Advertising\s+Injury(?:\s+Occurrence)?\s*(\$[\d,]+)/i
     ]),
     medicalExpenses: grab([
-      /Medical\s+Expenses(?:\s*\([^)]*\))?\s*(\$[\d,]+)/i,
-    ]),
+      /Medical\s+Expenses(?:\s*\([^)]*\))?\s*(\$[\d,]+)/i
+    ])
+  };
+}
+
+function extractMAAutoDetails(rawText) {
+  const t = rawText.replace(/\s+/g, " ");
+  const limitParts = [];
+
+  const biComp = t.match(/1\s+Bodily\s+Injury\s+To\s+Others[\s\S]{0,140}?\$?\s*([\d,]+)\s*(?:per\s+person)?\s*\$?\s*([\d,]+)\s*(?:per\s+accident)?/i);
+  if (biComp) limitParts.push("Part 1 BI: $" + biComp[1] + "/$" + biComp[2]);
+
+  const pip = t.match(/2\s+Personal\s+Injury\s+Protection[\s\S]{0,90}?\$?\s*([\d,]+)\s*(?:per\s+person)?/i);
+  if (pip) limitParts.push("Part 2 PIP: $" + pip[1]);
+
+  const um = t.match(/3\s+An\s+Uninsured\s+Auto[\s\S]{0,140}?\$?\s*([\d,]+)\s*(?:per\s+person)?\s*\$?\s*([\d,]+)\s*(?:per\s+accident)?/i);
+  if (um) limitParts.push("Part 3 UM: $" + um[1] + "/$" + um[2]);
+
+  const pd = t.match(/4\s+Damage\s+To\s+Someone\s+Else'?s?\s+Property[\s\S]{0,110}?\$?\s*([\d,]+)\s*(?:per\s+accident)?/i);
+  if (pd) limitParts.push("Part 4 PD: $" + pd[1]);
+
+  const optBi = t.match(/5\s+Optional\s+Bodily\s+Injury\s+To\s+Others[\s\S]{0,140}?\$?\s*([\d,]+)\s*(?:per\s+person)?\s*\$?\s*([\d,]+)\s*(?:per\s+accident)?/i);
+  if (optBi) limitParts.push("Part 5 Opt BI: $" + optBi[1] + "/$" + optBi[2]);
+
+  const medPay = t.match(/6\s+Medical\s+Payments[\s\S]{0,90}?\$?\s*([\d,]+)\s*(?:per\s+person)?/i);
+  if (medPay) limitParts.push("Part 6 Med Pay: $" + medPay[1]);
+
+  const coll = t.match(/7\s+Collision[\s\S]{0,140}?(Actual\s+Cash\s+Value|Stated\s+Amount)[\s\S]{0,50}?\$?\s*([\d,]+|NONE)/i);
+  if (coll) limitParts.push("Part 7 Coll: " + coll[1].replace(/\s+/g, " ") + " (Ded: " + (coll[2] === "NONE" ? "NONE" : "$" + coll[2]) + ")");
+
+  const comp = t.match(/9\s+Comprehensive[\s\S]{0,140}?(Actual\s+Cash\s+Value|Stated\s+Amount)[\s\S]{0,50}?\$?\s*([\d,]+|NONE)/i);
+  if (comp) limitParts.push("Part 9 Comp: " + comp[1].replace(/\s+/g, " ") + " (Ded: " + (comp[2] === "NONE" ? "NONE" : "$" + comp[2]) + ")");
+
+  const uim = t.match(/12\s+Bodily\s+Injury\s+Caused\s+By\s+An\s+Underinsured\s+Auto[\s\S]{0,140}?\$?\s*([\d,]+)\s*(?:per\s+person)?\s*\$?\s*([\d,]+)\s*(?:per\s+accident)?/i);
+  if (uim) limitParts.push("Part 12 UIM: $" + uim[1] + "/$" + uim[2]);
+
+  const vehicles = [];
+  const vehMatches = t.matchAll(/\bAUTO\s+(\d+)\s+((?:19|20)\d{2}\s+[A-Z0-9 .'\-/]+?)\s+([A-HJ-NPR-Z0-9]{11,17})\b/gi);
+  for (const m of vehMatches) {
+    vehicles.push("Auto " + m[1] + ": " + m[2].replace(/\s+/g, " ").trim() + " (VIN: " + m[3] + ")");
+  }
+
+  const drivers = [];
+  const driverSectionMatch = t.match(/DRIVER\s+INFORMATION\s*:\s*([\s\S]{0,500}?)(?=Check\s+carefully|NOTICE:|DISCOUNTS:|$)/i);
+  if (driverSectionMatch) {
+    const rowMatches = driverSectionMatch[1].matchAll(/\b([1-8])\s+([A-Z][A-Za-z.'-]+(?:\s+[A-Z]\.?)?\s+[A-Z][A-Za-z.'-]+)\s+(\d{2}\/\d{2}\/\d{2,4})\s+([A-Z0-9]{5,20})\s+(MA|NH|CT|RI|VT|ME|NY)\s+(\d{2}\/\d{2}\/\d{2,4})/g);
+    for (const dm of rowMatches) {
+      drivers.push("Op " + dm[1] + ": " + dm[2].trim() + " (DOB: " + dm[3] + ", Lic: " + dm[4] + " " + dm[5] + ", First Lic: " + dm[6] + ")");
+    }
+  }
+  if (!drivers.length) {
+    const simpleDrv = t.match(/(?:Operator\s+Name|Drivers?)\s*[:\-]?\s*([A-Z][A-Za-z.'-]+(?:\s+[A-Z]\.?)?\s+[A-Z][A-Za-z.'-]+(?:\s*,\s*[A-Z][A-Za-z.'-]+(?:\s+[A-Z]\.?)?\s+[A-Z][A-Za-z.'-]+)*)/);
+    if (simpleDrv && simpleDrv[1]) drivers.push(simpleDrv[1].trim());
+  }
+
+  return {
+    limitsSummary: limitParts.join(" · "),
+    vehiclesSummary: vehicles.join(" · "),
+    driversSummary: drivers.join(" · ")
   };
 }
 
@@ -1493,12 +1547,12 @@ function parsePastedText(prefixLabel, shouldClearFirst) {
 
   const insured = extractMatch(normalized, [
     /full\s+named\s+insured\s*[:\-]?\s*([A-Z0-9&.,'() -]{3,80}?)(?=\s+(?:named\s+insured\s+entity|policy\s+number|policy\s+period|location\s+1|issuing\s+company|mailing\s+address)\b|\n|$)/i,
-    /(?:named\s+insured|insured\s+name|applicant\s+name|policyholder'?s?\s+name)\s*[:\-]?\s*([A-Z0-9&.,'() -]{3,80}?)(?=\s+(?:policy\s*(?:no\.?|number|#)|policy\s+period|location\s+1|issuing\s+company|mailing\s+address)\b|\n|$)/i
+    /(?:item\s*1\.?\s*this\s+policy\s+is\s+issued\s+to|named\s+insured|insured\s+name|applicant\s+name|policyholder'?s?\s+name)\s*[:\-]?\s*([A-Z0-9&.,'() -]{3,80}?)(?=\s+(?:policy\s*(?:no\.?|number|#)|policy\s+period|location\s+1|issuing\s+company|mailing\s+address|\d{1,5}\s+[A-Z])\b|\n|$)/i
   ]);
 
   const lob = extractMatch(normalized, [
     /(?:line\s+of\s+business|lob|coverage\s+part|policy\s+type)\s*[:\-]?\s*([A-Za-z0-9 &/(),'-]{3,65}?)(?=\s+(?:policy\s*(?:no\.?|number|#)|policy\s+period|effective\s+date|named\s+insured|issuing\s+company)\b|\n|$)/i,
-    /\b(Businessowners\s+Policy|Commercial\s+Package\s+Policy|Commercial\s+General\s+Liability|Commercial\s+Auto|Workers(?:'|\s)s?\s+Compensation|Commercial\s+Umbrella|Personal\s+Auto|Homeowners(?:\s+Policy)?)\b/i
+    /\b(Massachusetts\s+Personal\s+Automobile|Businessowners\s+Policy|Commercial\s+Package\s+Policy|Commercial\s+General\s+Liability|Commercial\s+Auto|Workers(?:'|\s)s?\s+Compensation|Commercial\s+Umbrella|Personal\s+Auto|Homeowners(?:\s+Policy)?)\b/i
   ]);
 
   const policyNum = extractMatch(normalized, [
@@ -1514,13 +1568,14 @@ function parsePastedText(prefixLabel, shouldClearFirst) {
   ]);
 
   const carrier = extractMatch(normalized, [
-    /(?:issuing\s+company|underwritten\s+by|company\s+name)\s*[:\-]?\s*([A-Za-z0-9 &.,'-]{3,60}?)(?=\s+(?:policy|naic|address|phone|page)\b|\n|$)/i,
-    /(The Andover Companies|Amica(?:\s+Mutual\s+Insurance\s+Company)?|Travelers|Chubb|Liberty\s+Mutual|Safety\s+Insurance|Arbella|Mapfre|Commerce|Hanover|Hartford|Nationwide|Progressive|Allstate|State\s+Farm|USAA|Vermont\s+Mutual|Quincy\s+Mutual|Norfolk\s*&\s*Dedham|Preferred\s+Mutual|Plymouth\s+Rock|Bunker\s+Hill|MPIUA)/i
+    /(?:issuing\s+company|this\s+policy\s+is\s+issued\s+by|underwritten\s+by|company\s+name)\s*[:\-]?\s*([A-Za-z0-9 &.,'-]{3,60}?)(?=\s+(?:total\b|policy|naic|address|phone|page|item\s*1)\b|\n|$)/i,
+    /(Bay\s+State\s+Insurance\s+Company|The Andover Companies|Amica(?:\s+Mutual\s+Insurance\s+Company)?|Travelers|Chubb|Liberty\s+Mutual|Safety\s+Insurance|Arbella|Mapfre|Commerce|Hanover|Hartford|Nationwide|Progressive|Allstate|State\s+Farm|USAA|Vermont\s+Mutual|Quincy\s+Mutual|Norfolk\s*&\s*Dedham|Preferred\s+Mutual|Plymouth\s+Rock|Bunker\s+Hill|MPIUA)/i
   ]);
 
-  const agency = extractMatch(normalized, [
-    /(?:agency|producer|your\s+agent|agent\s*\/\s*broker)\s*[:\-]?\s*([A-Za-z0-9 &.,'()#\-]{4,90}?)(?=\s+(?:agency\s+address|policy|named\s+insured|in\s+witness|page|declarations)\b|\n|$)/i
+  const agencyRaw = extractMatch(normalized, [
+    /(?:agency|producer|your\s+agent|agent\s*\/\s*broker)\s*[:\-]\s*([A-Za-z0-9 &.,'()#\-]{3,90}?)(?=\s+(?:agency\s+address|policy|named\s+insured|in\s+witness|page|declarations)\b|\n|$)/i
   ]);
+  const agency = /^regarding\s+any\s+coverage\s+change/i.test(agencyRaw) ? "" : agencyRaw;
 
   const agencyAddr = extractMatch(normalized, [
     /(?:agency\s+address|producer\s+address|agent\s+address)\s*[:\-]?\s*([A-Za-z0-9 .,#-]{6,90}\d{5}(?:-\d{4})?)/i
@@ -1537,22 +1592,24 @@ function parsePastedText(prefixLabel, shouldClearFirst) {
     /(?:mailing\s*address)\s*[:\-]?\s*(\d+\s+[A-Za-z0-9 .#,-]{6,80}\d{5})/i
   ]);
 
+  const maAuto = extractMAAutoDetails(normalized);
   const vinMatches = Array.from(normalized.matchAll(/\bVIN\s*[:#-]?\s*([A-HJ-NPR-Z0-9]{11,17})\b/gi)).map((m) => m[1]);
-  const driverMatch = extractMatch(normalized, [
+  const driverMatch = maAuto.driversSummary || extractMatch(normalized, [
     /(?:drivers?|listed\s+drivers?|operator[s]?)\s*[:\-]?\s*([A-Za-z0-9 ,.'/-]{4,90}?)(?=\s+(?:vehicles?|garaging|prior\s+carrier|policy|coverage|limits)\b|\n|$)/i
   ]);
 
   const subjParts = [];
   if (address) subjParts.push("Location: " + address);
-  if (vinMatches.length) subjParts.push("VIN(s): " + Array.from(new Set(vinMatches)).join(", "));
+  if (maAuto.vehiclesSummary) subjParts.push(maAuto.vehiclesSummary);
+  else if (vinMatches.length) subjParts.push("VIN(s): " + Array.from(new Set(vinMatches)).join(", "));
   if (driverMatch) subjParts.push("Driver(s): " + driverMatch);
   const subjectInsurance = subjParts.join(" · ");
 
   const bldg = extractMatch(normalized, [
-    /(?:building\s+coverage|building\s+limit|coverage\s+a\s*[-–]?\s*dwelling|dwelling\s+limit)\s*[:\-]?\s*\$?\s*([\d,]{4,12})/i
+    /(?:coverage\s+a\s*[-–]?\s*dwelling|dwelling\s+limit|building\s+coverage|building\s+limit)\s*[:\-]?\s*\$?\s*([\d,]{4,12})/i
   ]);
   const bpp = extractMatch(normalized, [
-    /(?:business\s*personal\s*property|bpp|coverage\s+c\s*[-–]?\s*personal\s*property|personal\s*property\s*(?:limit|coverage)?|contents\s*(?:limit|coverage)?)\s*[:\-]?\s*\$?\s*([\d,]{4,12})/i
+    /(?:coverage\s+c\s*[-–]?\s*personal\s*property|business\s*personal\s*property|bpp|personal\s*property\s*(?:limit|coverage)?|contents\s*(?:limit|coverage)?)\s*[:\-]?\s*\$?\s*([\d,]{4,12})/i
   ]);
   const ded = extractMatch(normalized, [
     /standard\s+deductible\s*[:\-]?\s*\$?\s*([\d,]{3,8})/i,
@@ -1565,7 +1622,7 @@ function parsePastedText(prefixLabel, shouldClearFirst) {
   const bopLimits = extractBOPLiabilityLimits(normalized);
 
   const occLimit = extractMatch(normalized, [
-    /(?:each\s+occurrence|general\s+liability\s+limit|personal\s+liability|coverage\s+e\s*[-–]?\s*personal\s+liability)\s*[:\-]?\s*\$?\s*([\d,]{5,12})/i
+    /(?:coverage\s+e\s*[-–]?\s*personal\s+liability|each\s+occurrence|general\s+liability\s+limit|personal\s+liability)\s*[:\-]?\s*\$?\s*([\d,]{5,12})/i
   ]);
   const aggLimit = extractMatch(normalized, [
     /(?:general\s+aggregate|aggregate\s+limit)\s*[:\-]?\s*\$?\s*([\d,]{5,12})/i
@@ -1606,6 +1663,7 @@ function parsePastedText(prefixLabel, shouldClearFirst) {
   if (setFieldValue("inLoan", loan)) populated++;
 
   const liabParts = [];
+  if (maAuto.limitsSummary) liabParts.push(maAuto.limitsSummary);
   if (bopLimits.eachOccurrence) liabParts.push("Each Occurrence: " + bopLimits.eachOccurrence);
   else if (occLimit) liabParts.push("Each Occurrence / Liability: $" + occLimit);
 
@@ -1616,8 +1674,9 @@ function parsePastedText(prefixLabel, shouldClearFirst) {
   if (bopLimits.personalAdvertisingInjury) liabParts.push("Personal & Adv. Injury: " + bopLimits.personalAdvertisingInjury);
   if (bopLimits.medicalExpenses) liabParts.push("Medical Expenses: " + bopLimits.medicalExpenses);
 
-  if (biLimit) liabParts.push("Bodily Injury: $" + biLimit.trim());
-  if (pdLimit) liabParts.push("Property Damage: $" + pdLimit);
+  if (!maAuto.limitsSummary && biLimit) liabParts.push("Bodily Injury: $" + biLimit.trim());
+  if (!maAuto.limitsSummary && pdLimit) liabParts.push("Property Damage: $" + pdLimit);
+
   if (liabParts.length) {
     const liabText = liabParts.join(" · ");
     if (setFieldValue("inLimitsSummary", liabText)) populated++;
@@ -1625,6 +1684,12 @@ function parsePastedText(prefixLabel, shouldClearFirst) {
     setFieldValue("in90Limits", liabText);
     setFieldValue("in80LiabMed", liabText);
     setFieldValue("inBinderScope", liabText);
+  }
+  if (maAuto.vehiclesSummary) {
+    setFieldValue("in90Vehicles", maAuto.vehiclesSummary);
+  }
+  if (driverMatch) {
+    setFieldValue("in90Drivers", driverMatch);
   }
   if (umbLimit) {
     setFieldValue("inUmbLimits", "Umbrella / Excess Limit: $" + umbLimit);
