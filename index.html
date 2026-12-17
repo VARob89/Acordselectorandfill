@@ -271,7 +271,18 @@ ul.directives li::before { content: ""; position: absolute; left: 0; top: 8px; w
   font-weight: 600;
   cursor: pointer;
 }
-.cb-out-box { background: var(--bg-raised); border: 1px solid var(--line); color: var(--ink); padding: 11px 12px; border-radius: 10px; font-size: 13.5px; line-height: 1.5; }
+.cb-out-box {
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 11px 12px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
 .cb-warn { color: var(--danger); margin-top: 16px; font-size: 13px; line-height: 1.5; }
 .status-msg { font-size: 12px; color: var(--good); margin-top: 8px; min-height: 16px; font-weight: 600; }
 </style>
@@ -802,7 +813,6 @@ ul.directives li::before { content: ""; position: absolute; left: 0; top: 8px; w
     <span style="font-size:0.85em; opacity:0.8;">App built with AI coding assistance. All insurance content and practice notes authored by Robert W. Hebert.</span>
   </footer>
 </div>
-
 <script>
 const state = {
   line: null,
@@ -1407,6 +1417,38 @@ function extractMatch(text, patterns) {
   return "";
 }
 
+function extractBOPLiabilityLimits(rawText) {
+  // Collapse line breaks/extra spaces from table wrapping
+  const t = rawText.replace(/\s+/g, ' ');
+
+  const grab = (patterns) => {
+    for (const re of patterns) {
+      const m = t.match(re);
+      if (m && m[1]) return m[1].trim();
+    }
+    return '';
+  };
+
+  return {
+    generalAggregate: grab([
+      /General\s+Aggregate(?:\s*\([^)]*\))?\s*(\$[\d,]+)/i,
+      /General\s+Aggregate\s*(\$[\d,]+)/i,
+    ]),
+    productsCompletedOps: grab([
+      /Products[\s\-–]+Completed\s+Operations\s*(\$[\d,]+)/i,
+    ]),
+    eachOccurrence: grab([
+      /Each\s+Occurrence\s*(\$[\d,]+)/i,
+    ]),
+    personalAdvertisingInjury: grab([
+      /Personal\s+and\s+Advertising\s+Injury(?:\s+Occurrence)?\s*(\$[\d,]+)/i,
+    ]),
+    medicalExpenses: grab([
+      /Medical\s+Expenses(?:\s*\([^)]*\))?\s*(\$[\d,]+)/i,
+    ]),
+  };
+}
+
 function setFieldValue(id, val) {
   const elNode = document.getElementById(id);
   if (!elNode || !val) return false;
@@ -1485,6 +1527,8 @@ function parsePastedText(prefixLabel, shouldClearFirst) {
     /(?:coinsurance)\s*[:\-]?\s*(\d{1,3})\s*%?/i
   ]);
 
+  const bopLimits = extractBOPLiabilityLimits(normalized);
+
   const occLimit = extractMatch(normalized, [
     /(?:each\s+occurrence|general\s+liability\s+limit|personal\s+liability|coverage\s+e\s*[-–]?\s*personal\s+liability)\s*[:\-]?\s*\$?\s*([\d,]{5,12})/i
   ]);
@@ -1524,8 +1568,16 @@ function parsePastedText(prefixLabel, shouldClearFirst) {
   if (setFieldValue("inLoan", loan)) populated++;
 
   const liabParts = [];
-  if (occLimit) liabParts.push("Each Occurrence / Liability: $" + occLimit);
-  if (aggLimit) liabParts.push("General Aggregate: $" + aggLimit);
+  if (bopLimits.eachOccurrence) liabParts.push("Each Occurrence: " + bopLimits.eachOccurrence);
+  else if (occLimit) liabParts.push("Each Occurrence / Liability: $" + occLimit);
+
+  if (bopLimits.generalAggregate) liabParts.push("General Aggregate: " + bopLimits.generalAggregate);
+  else if (aggLimit) liabParts.push("General Aggregate: $" + aggLimit);
+
+  if (bopLimits.productsCompletedOps) liabParts.push("Products-Completed Ops: " + bopLimits.productsCompletedOps);
+  if (bopLimits.personalAdvertisingInjury) liabParts.push("Personal & Adv. Injury: " + bopLimits.personalAdvertisingInjury);
+  if (bopLimits.medicalExpenses) liabParts.push("Medical Expenses: " + bopLimits.medicalExpenses);
+
   if (biLimit) liabParts.push("Bodily Injury: $" + biLimit.trim());
   if (pdLimit) liabParts.push("Property Damage: $" + pdLimit);
   if (liabParts.length) {
