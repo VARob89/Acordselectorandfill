@@ -42,7 +42,7 @@ body {
   -webkit-font-smoothing: antialiased;
   min-height: 100%;
 }
-.wrap { max-width: 620px; margin: 0 auto; padding: 28px 20px 64px; }
+.wrap { max-width: 660px; margin: 0 auto; padding: 28px 20px 64px; }
 header.page { margin-bottom: 24px; }
 .eyebrow { font-size: 13px; color: var(--accent); font-weight: 600; letter-spacing: 0.02em; margin: 0 0 6px; }
 h1 { font-size: 28px; line-height: 1.15; margin: 0 0 8px; font-weight: 700; letter-spacing: -0.01em; }
@@ -53,7 +53,7 @@ h1 { font-size: 28px; line-height: 1.15; margin: 0 0 8px; font-weight: 700; lett
   cursor: pointer;
   font-size: 12.5px;
   font-weight: 600;
-  padding: 7px 12px;
+  padding: 7px 13px;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--bg-raised);
@@ -258,34 +258,43 @@ ul.directives li::before { content: ""; position: absolute; left: 0; top: 8px; w
   <header class="page">
     <p class="eyebrow">Personal &amp; Commercial Lines AMS-Agnostic Helper</p>
     <h1>ACORD Form Fill &amp; Selector</h1>
-    <p class="sub">Pick the right form, spot E&amp;O traps early, and prepare clean copy-ready blocks for your form or agency system without copying copyrighted ACORD templates.</p>
+    <p class="sub">Pick the right form, spot E&amp;O traps early, and stage clean copy-ready blocks for your form or agency system.</p>
     <div class="mode-bar" role="tablist" aria-label="Workflow mode">
-      <button type="button" id="modeProof" class="mode-btn active" onclick="setWorkflowMode('proof')">Proof of Coverage</button>
-      <button type="button" id="modeNB" class="mode-btn" onclick="setWorkflowMode('new_business')">New Business / Remarketing (125–140)</button>
+      <button type="button" id="modeProof" class="mode-btn active" onclick="setWorkflowMode('proof')">Proof of Insurance</button>
+      <button type="button" id="modeApps" class="mode-btn" onclick="setWorkflowMode('apps')">Applications</button>
+      <button type="button" id="modeServ" class="mode-btn" onclick="setWorkflowMode('servicing')">Servicing &amp; Claims</button>
     </div>
   </header>
 
   <div class="disclaimer">
-    This reference and form-fill helper supports issuing ACORD forms (including proof of coverage) and preparing commercial new business or remarketing submissions (ACORD 125 paired with line sections 126, 127, 130, 131, and 140). It does not reproduce or distribute ACORD forms, is not state-specific, and reflects guidelines in effect as of 09-2026. Always verify carrier form usage, binding/issuing authority, and policy or application details before submitting or issuing. Nothing uploaded is stored or shared by this tool.
+    This reference and data-staging helper supports selecting ACORD forms and preparing copy-ready policy blocks for certificates, binders, applications, remarketing, agency transfers (BOR/LPR), loss notices, and policy servicing—whether or not you use an agency management system. It does not reproduce or distribute ACORD forms, is not state-specific, and reflects guidelines in effect as of 09-2026. Always verify carrier form usage, binding/issuing authority, and policy details before submitting or issuing. Nothing uploaded is stored or shared by this tool.
   </div>
 
   <div class="rule-panel">
     <h2>Practice notes - every form, every line</h2>
     <ul>
-      <li><b>Only what's in the policy.</b> Never write anything onto a binder, certificate, or evidence form - including cancellation notice language, "100% replacement cost," or "guaranteed replacement cost" - that isn't actually granted by the policy or a carrier-issued endorsement. If it's not approved in the policy, it doesn't go on the form.</li>
+      <li><b>Only what's in the policy.</b> Never write anything onto a binder, certificate, or evidence form - including cancellation notice language, "100% replacement cost," or "guaranteed replacement cost" - that isn't actually granted by the policy or a carrier-issued endorsement.</li>
       <li><b>AI / WOS boxes.</b> Only check the Additional Insured or Waiver of Subrogation boxes on a certificate when the holder is individually scheduled on the policy or endorsement. If their status comes only from a blanket AI/WOS endorsement, leave those boxes unchecked.</li>
-      <li><b>Replacement Cost Estimator requests.</b> If a lender asks for the RCE itself, or asks to confirm the property is insured to 100% of replacement cost, don't disclose the estimator. Respond that the building is insured to 100% of replacement cost as calculated by the carrier - the RCE is the carrier's proprietary information.</li>
-      <li><b>Listing endorsements.</b> When a certificate or evidence form calls for endorsements to be listed, list only the exact form name, number, and edition date. Don't paraphrase or add wording that isn't specifically printed on the policy without underwriter approval.</li>
-      <li><b>Multi-line certificates and client privacy.</b> A single ACORD 25 can show GL, Auto, Umbrella/Excess, and Workers' Comp together. If the request doesn't say which lines the client wants shown, confirm with the client before issuing - don't disclose coverage lines they didn't ask to have shared.</li>
+      <li><b>Replacement Cost Estimator requests.</b> If a lender asks for the RCE itself, or asks to confirm the property is insured to 100% of replacement cost, don't disclose the estimator. Respond that the building is insured to 100% of replacement cost as calculated by the carrier - the RCE is proprietary.</li>
+      <li><b>Listing endorsements.</b> When a certificate or evidence form calls for endorsements to be listed, list only the exact form name, number, and edition date. Don't paraphrase without underwriter approval.</li>
+      <li><b>Multi-line certificates and client privacy.</b> A single ACORD 25 can show GL, Auto, Umbrella/Excess, and Workers' Comp together. Confirm with the client before showing lines they didn't ask to have shared.</li>
     </ul>
   </div>
 
-  <div id="nbBanner" class="rule-panel" style="display:none; border-left-color: var(--warn);">
-    <h2>New Business &amp; Remarketing Fill - ACORD 125 + Line Sections (126 / 127 / 130 / 131 / 140)</h2>
+  <div id="appsBanner" class="rule-panel" style="display:none; border-left-color: var(--warn);">
+    <h2>Applications - Commercial (125–140), Personal Umbrella (83) &amp; Flood</h2>
     <ul>
-      <li><b>Upload once, stage across all sections:</b> Upload or paste an expiring policy / dec page below to pre-fill shared insured details and line fields across <b>125, 126, 127, 130, 131, and 140</b> at once, then switch tabs to copy each form's blocks.</li>
-      <li><b>Master + line pairing:</b> Start with <b>ACORD 125</b> for applicant identity, operations, locations, prior carriers, and loss history, then pair line sections - <b>126</b> (GL), <b>127</b> (Business Auto), <b>130</b> (Workers' Comp), <b>131</b> (Umbrella/Excess), and <b>140</b> (Property).</li>
-      <li><b>E&amp;O &amp; completeness check:</b> Make sure operations descriptions are specific (not a vague category word), loss summaries align with loss runs, and background/exposure questions are answered accurately rather than left blank.</li>
+      <li><b>Upload once, stage across all sections:</b> Upload or paste an expiring policy / dec page below to pre-fill shared insured details across matching boards at once.</li>
+      <li><b>Master + line pairing:</b> Pair <b>ACORD 125</b> with line sections <b>126</b> (GL), <b>127</b> (Auto), <b>130</b> (WC), <b>131</b> (Umbrella/Excess), and <b>140</b> (Property). Use <b>ACORD 83</b> for Personal Umbrella/Excess and the unified <b>Flood Application</b> board for NFIP/flood placements.</li>
+      <li><b>E&amp;O &amp; completeness check:</b> Make sure operations descriptions are specific, loss summaries match loss runs, and background/exposure questions are answered accurately rather than left blank.</li>
+    </ul>
+  </div>
+
+  <div id="servBanner" class="rule-panel" style="display:none; border-left-color: var(--good);">
+    <h2>Servicing &amp; Claims - Non-State-Specific Transfers, Changes &amp; FNOL</h2>
+    <ul>
+      <li><b>Servicing &amp; Transfers:</b> Use <b>35</b> (Cancellation / LPR), <b>36</b> (BOR), <b>37</b> (Statement of No Loss), <b>70/71</b> (PL Auto/HO Change Request for E&amp;S or co-brokered risks), <b>175</b> (CL Change Request), <b>Flood Change Request</b>, and <b>101</b> (Additional Remarks).</li>
+      <li><b>Loss Notices (FNOL):</b> Stage verified policy &amp; loss details cleanly for <b>ACORD 1</b> (Property), <b>2</b> (Auto), <b>3</b> (Liability), <b>4</b> (WC First Report of Injury), and <b>5</b> (Aircraft).</li>
     </ul>
   </div>
 
@@ -303,7 +312,7 @@ ul.directives li::before { content: ""; position: absolute; left: 0; top: 8px; w
     </div>
     <p id="boardSubtitle" class="cb-sub">Prepare clean text blocks to copy into your form or agency management system. Never guess coinsurance, valuation, AI/WOS status, or endorsement wording.</p>
 
-    <div id="proofPicker" class="form-picker" aria-label="Choose proof of coverage form board">
+    <div id="proofPicker" class="form-picker" aria-label="Proof of Insurance boards">
       <button type="button" class="fp-btn" data-board="25" onclick="selectBoard('25')">ACORD 25 (Liability)</button>
       <button type="button" class="fp-btn" data-board="27" onclick="selectBoard('27')">ACORD 27 (Personal/Lender Prop.)</button>
       <button type="button" class="fp-btn active" data-board="28" onclick="selectBoard('28')">ACORD 28 (Commercial Prop.)</button>
@@ -311,13 +320,30 @@ ul.directives li::before { content: ""; position: absolute; left: 0; top: 8px; w
       <button type="button" class="fp-btn" data-board="general" onclick="selectBoard('general')">General / Other</button>
     </div>
 
-    <div id="nbPicker" class="form-picker" style="display:none;" aria-label="Choose commercial new business form board">
-      <button type="button" class="fp-btn active" data-board="125" onclick="selectBoard('125')">ACORD 125 (Master App)</button>
+    <div id="appsPicker" class="form-picker" style="display:none;" aria-label="Applications boards">
+      <button type="button" class="fp-btn" data-board="125" onclick="selectBoard('125')">ACORD 125 (Master App)</button>
       <button type="button" class="fp-btn" data-board="126" onclick="selectBoard('126')">ACORD 126 (GL)</button>
       <button type="button" class="fp-btn" data-board="127" onclick="selectBoard('127')">ACORD 127 (Auto)</button>
       <button type="button" class="fp-btn" data-board="130" onclick="selectBoard('130')">ACORD 130 (WC)</button>
-      <button type="button" class="fp-btn" data-board="131" onclick="selectBoard('131')">ACORD 131 (Umbrella)</button>
+      <button type="button" class="fp-btn" data-board="131" onclick="selectBoard('131')">ACORD 131 (CL Umbrella)</button>
       <button type="button" class="fp-btn" data-board="140" onclick="selectBoard('140')">ACORD 140 (Property)</button>
+      <button type="button" class="fp-btn" data-board="83" onclick="selectBoard('83')">ACORD 83 (PL Umbrella)</button>
+      <button type="button" class="fp-btn" data-board="flood_app" onclick="selectBoard('flood_app')">Flood App (NFIP)</button>
+    </div>
+
+    <div id="servPicker" class="form-picker" style="display:none;" aria-label="Servicing and Claims boards">
+      <button type="button" class="fp-btn" data-board="35" onclick="selectBoard('35')">ACORD 35 (LPR / Cancel)</button>
+      <button type="button" class="fp-btn" data-board="36" onclick="selectBoard('36')">ACORD 36 (BOR)</button>
+      <button type="button" class="fp-btn" data-board="37" onclick="selectBoard('37')">ACORD 37 (No Loss / Reinst.)</button>
+      <button type="button" class="fp-btn" data-board="70_71" onclick="selectBoard('70_71')">ACORD 70/71 (PL Change)</button>
+      <button type="button" class="fp-btn" data-board="175" onclick="selectBoard('175')">ACORD 175 (CL Change)</button>
+      <button type="button" class="fp-btn" data-board="flood_chg" onclick="selectBoard('flood_chg')">Flood Change Req.</button>
+      <button type="button" class="fp-btn" data-board="101" onclick="selectBoard('101')">ACORD 101 (Addl. Remarks)</button>
+      <button type="button" class="fp-btn" data-board="fnol_1" onclick="selectBoard('fnol_1')">ACORD 1 (Prop. Loss)</button>
+      <button type="button" class="fp-btn" data-board="fnol_2" onclick="selectBoard('fnol_2')">ACORD 2 (Auto Loss)</button>
+      <button type="button" class="fp-btn" data-board="fnol_3" onclick="selectBoard('fnol_3')">ACORD 3 (Liab. Loss)</button>
+      <button type="button" class="fp-btn" data-board="fnol_4" onclick="selectBoard('fnol_4')">ACORD 4 (WC Injury)</button>
+      <button type="button" class="fp-btn" data-board="fnol_5" onclick="selectBoard('fnol_5')">ACORD 5 (Aircraft Loss)</button>
     </div>
 
     <div class="ingest-box">
@@ -336,6 +362,7 @@ ul.directives li::before { content: ""; position: absolute; left: 0; top: 8px; w
       <div id="ingestStatus" class="status-msg"></div>
     </div>
 
+    <!-- Shared Base Fields -->
     <div class="cb-field">
       <label for="inInsured">Named Insured / Applicant Legal Name</label>
       <input id="inInsured" placeholder="123 Main Street Condominium Trust">
@@ -348,7 +375,12 @@ ul.directives li::before { content: ""; position: absolute; left: 0; top: 8px; w
       <label for="inDates">Effective / Expiration (or Proposed Effective) Dates</label>
       <input id="inDates" placeholder="10/01/2026 to 10/01/2027">
     </div>
+    <div class="cb-field">
+      <label for="inCarrier">Carrier / Issuing Company (optional)</label>
+      <input id="inCarrier" placeholder="Verify exact issuing company name">
+    </div>
 
+    <!-- Property Fields (27 / 28 / 140) -->
     <div id="propFields">
       <div class="cb-field">
         <label for="inUnits">Number of Units (if applicable)</label>
@@ -446,6 +478,7 @@ ul.directives li::before { content: ""; position: absolute; left: 0; top: 8px; w
       </div>
     </div>
 
+    <!-- ACORD 25 -->
     <div id="liabFields" style="display:none;">
       <div class="cb-field">
         <label for="inLinesShown">Lines of Business Client Approved to Show (ACORD 25)</label>
@@ -461,6 +494,7 @@ ul.directives li::before { content: ""; position: absolute; left: 0; top: 8px; w
       </div>
     </div>
 
+    <!-- ACORD 75 -->
     <div id="binderFields" style="display:none;">
       <div class="cb-field">
         <label for="inBinderExp">Binder Expiration / Term Note</label>
@@ -472,6 +506,7 @@ ul.directives li::before { content: ""; position: absolute; left: 0; top: 8px; w
       </div>
     </div>
 
+    <!-- Commercial Apps 125-131 -->
     <div id="nb125Fields" style="display:none;">
       <div class="cb-field">
         <label for="inEntityFein">Entity Type / FEIN / DBA / Website / Contact</label>
@@ -524,7 +559,7 @@ ul.directives li::before { content: ""; position: absolute; left: 0; top: 8px; w
       </div>
       <div class="cb-field">
         <label for="inWcClassPayroll">Governing Class Code(s), Payroll &amp; Owners/Officers Included or Excluded</label>
-        <input id="inWcClassPayroll" placeholder="Class 5537: $450,000 · President: Included/Excluded (verify state election form)">
+        <input id="inWcClassPayroll" placeholder="Class 5537: $450,000 · President: Included/Excluded (verify election form)">
       </div>
     </div>
 
@@ -543,6 +578,55 @@ ul.directives li::before { content: ""; position: absolute; left: 0; top: 8px; w
       </div>
     </div>
 
+    <!-- ACORD 83 (PL Umbrella) -->
+    <div id="pl83Fields" style="display:none;">
+      <div class="cb-field">
+        <label for="in83Limits">Requested Personal Umbrella Limit &amp; Underlying Minimums</label>
+        <input id="in83Limits" placeholder="$1,000,000 / $2,000,000 / $5,000,000 · SIR: $0 / $250">
+      </div>
+      <div class="cb-field">
+        <label for="in83Underlying">Underlying Personal Policies (HO/Condo/Renters, Auto, Watercraft, Rental Properties)</label>
+        <input id="in83Underlying" placeholder="HO-3: $500K Liab · Auto: 250/500/100 (confirm carriers &amp; concurrent limits)">
+      </div>
+      <div class="cb-field">
+        <label for="in83Exposures">Household Risk Factors (Drivers, Youthful Drivers, Pools, Dogs, Trampolines, Properties, Toys)</label>
+        <input id="in83Exposures" placeholder="2 drivers · 1 primary res · No pool/trampoline · 0 losses past 5 yrs">
+      </div>
+    </div>
+
+    <!-- Flood App -->
+    <div id="floodAppFields" style="display:none;">
+      <div class="cb-field">
+        <label for="inFloodZone">Community / Panel / Suffix / Flood Zone &amp; Occupancy</label>
+        <input id="inFloodZone" placeholder="Community # / Panel / Suffix · Zone X / AE · Primary Residence">
+      </div>
+      <div class="cb-field">
+        <label for="inFloodLimits">Building / Contents Limits, Deductibles &amp; Waiting Period</label>
+        <input id="inFloodLimits" placeholder="Bldg: $250,000 · Contents: $100,000 · Ded: $1,250 · 30-day wait / Loan closing">
+      </div>
+      <div class="cb-field">
+        <label for="inFloodStruct">Foundation / Lowest Floor / Replacement Cost / Prior Loss Info</label>
+        <input id="inFloodStruct" placeholder="Basement / Crawlspace / Slab · RC: $... · Elevation Cert (if applicable)">
+      </div>
+    </div>
+
+    <!-- Servicing & Claims Fields -->
+    <div id="servFields" style="display:none;">
+      <div class="cb-field">
+        <label id="lblServDate" for="inServDate">Effective Date of Change / Cancellation / Reinstatement / Loss</label>
+        <input id="inServDate" placeholder="MM/DD/YYYY (and time if applicable)">
+      </div>
+      <div class="cb-field">
+        <label id="lblServPrimary" for="inServPrimary">Reason / Summary / Description of Request or Loss</label>
+        <textarea id="inServPrimary" rows="3" placeholder="Enter exact verified facts from the insured, dec page, or loss notice..."></textarea>
+      </div>
+      <div class="cb-field">
+        <label id="lblServSecondary" for="inServSecondary">Additional Details (e.g., Vehicle/VIN, Location, Claimant, Prior Agency, Injury)</label>
+        <input id="inServSecondary" placeholder="Optional supporting identifiers">
+      </div>
+    </div>
+
+    <!-- Holder / Mortgagee / Remarks -->
     <div class="cb-field">
       <label for="inLender">Holder / Mortgagee / Lienholder / Loss Payee / Contact Name</label>
       <input id="inLender" placeholder="First National Bank">
@@ -570,7 +654,7 @@ ul.directives li::before { content: ""; position: absolute; left: 0; top: 8px; w
     <div id="outProperty" class="cb-out-box" style="white-space:pre-line;"></div>
     <button type="button" class="cb-copy-btn" onclick="copyText('outProperty')">Copy Block 1</button>
 
-    <p style="margin-top:16px;"><strong>Block 2 - Coverage / Limits / Exposure / COPE:</strong></p>
+    <p style="margin-top:16px;"><strong>Block 2 - Coverage / Request / Loss Details:</strong></p>
     <div id="outCoverage" class="cb-out-box" style="white-space:pre-line;"></div>
     <button type="button" class="cb-copy-btn" onclick="copyText('outCoverage')">Copy Block 2</button>
 
@@ -741,9 +825,9 @@ const noAuthorityResults = {
     title: "FAIR Plan / Residual Market - no binding authority",
     confidence: "high",
     board: "general",
-    note: "FAIR Plans and other residual-market property pools typically don't grant the agency binding authority. Coverage isn't in effect until the plan itself confirms it - an ACORD 75 would be promising something the agency can't actually deliver.",
+    note: "FAIR Plans and other residual-market property pools typically don't grant the agency binding authority. Coverage isn't in effect until the plan itself confirms it.",
     directives: [
-      "Confirm your state's specific FAIR Plan process - timelines and procedures vary by state",
+      "Confirm your state's specific FAIR Plan process",
       "Don't tell the requester coverage is in place until the plan confirms it"
     ],
     flag: "Don't issue an ACORD 75 here - it implies the agency can bind coverage on the spot, and for this market it can't."
@@ -753,25 +837,24 @@ const noAuthorityResults = {
     title: "NFIP / Standard Flood - no binding authority",
     confidence: "high",
     board: "general",
-    note: "Most agencies don't hold binding authority for NFIP or standard-market flood policies. Coverage isn't effective until the carrier or NFIP itself confirms it - an ACORD 75 would be promising something the agency can't actually deliver.",
+    note: "Most agencies don't hold binding authority for NFIP or standard-market flood policies.",
     directives: [
-      "Confirm whether your agency specifically holds binding authority with this carrier before doing anything else",
-      "If NFIP, remember the standard 30-day wait for new policies to take effect (exceptions apply - e.g. tied to a loan closing)"
+      "Confirm whether your agency holds binding authority with this carrier",
+      "Remember the standard 30-day wait for new NFIP policies (exceptions apply, e.g., loan closing)"
     ],
-    flag: "Don't issue an ACORD 75 here - it implies the agency can bind coverage on the spot, and for this market it can't."
+    flag: "Don't issue an ACORD 75 here."
   },
   workcomp: {
     form: "Route to the fund / pool directly",
     title: "State Fund / Assigned Risk - no binding or cert-issuing authority",
     confidence: "high",
     board: "general",
-    note: "Workers' comp written through a state fund or assigned risk (residual market) pool is different from the FAIR Plan/NFIP case: the agency typically has neither binding authority NOR certificate-issuing authority here - even once the policy is already in force. The agency usually cannot produce this document itself, regardless of what's being asked for.",
+    note: "Workers' comp written through a state fund or assigned risk pool typically withholds both binding and certificate-issuing authority from the agency.",
     directives: [
-      "Confirm your agency's specific agreement with the fund/pool - a small number of agencies do have delegated authority",
-      "If the agency doesn't have that authority, send the requester to the fund/pool directly rather than attempting a binder or certificate",
-      "Don't assume a bound policy means the agency can issue proof of it - for pool WC, those are separate permissions"
+      "Confirm your agency's agreement with the fund/pool",
+      "Route the requester to the fund/pool directly if authority is absent"
     ],
-    flag: "This applies whether or not the policy has bound. Binding authority and certificate-issuing authority are two different permissions, and pool WC commonly withholds both from the agency."
+    flag: "This applies whether or not the policy has bound."
   }
 };
 
@@ -780,15 +863,14 @@ const binderResult = {
   title: "Insurance Binder",
   confidence: "high",
   board: "75",
-  note: "A binder confirms temporary coverage before the policy has actually issued. It's the right document here - but only because coverage hasn't bound yet, not because it's the form everyone defaults to.",
+  note: "A binder confirms temporary coverage before the policy issues.",
   directives: [
-    "Valid only until the binder's stated expiration - typically 30-60 days",
+    "Valid only until the stated expiration - typically 30-60 days",
     "Set a follow-up to replace it once the policy issues",
-    "Not a substitute for ongoing evidence of insurance",
-    "Language on the binder must be precise - don't use vague or all-encompassing terms (like 'all risk') that could imply coverage the policy doesn't actually have"
+    "Use precise policy wording (no vague 'all risk' terms)"
   ],
-  flagDefault: "This expires. If the requester needs proof for the life of the loan (most mortgagee and lienholder situations), flag this file for follow-up now - don't wait for them to call back asking why coverage 'lapsed.'",
-  flagAuto: "This expires - set a follow-up before it does. <br><br><b>If Massachusetts:</b> coverage is effective upon transfer of title or lease, not upon registration with the RMV. Writing an effective date tied to registration is a real, recurring E&O exposure - don't put registration language on the binder."
+  flagDefault: "This expires. Set a follow-up prior to expiration.",
+  flagAuto: "This expires - set a follow-up before it does."
 };
 
 const otherResult = {
@@ -796,480 +878,84 @@ const otherResult = {
   title: "No standard match",
   confidence: "low",
   board: "general",
-  note: "This request falls outside the common patterns for this line. There isn't a reliable default form here.",
+  note: "This request falls outside the common patterns for this line.",
   directives: [
     "Confirm exactly what the requester needs proof of",
-    "Check agency guidelines or ask a senior agent before issuing anything"
+    "Check agency guidelines before issuing"
   ],
   flag: null
 };
 
 const resultMap = {
-  "ho:mortgagee": {
-    form: "ACORD 27",
-    title: "Evidence of Property Insurance",
-    confidence: "high",
-    board: "27",
-    note: "Use ACORD 27 for first-party property coverage (Homeowners/Condo) requested by lenders or mortgagees. It establishes coverage for the mortgagee's financial interest and grants rights to notice of cancellation.",
-    directives: [
-      "Applies to first-party property only",
-      "Provides mortgagee notification rights",
-      "Not suitable for liability-only requests",
-      "This is a certificate of insurance in substance - 'Evidence' is just the title the lending industry prefers"
-    ],
-    flag: "<b>Not ACORD 24 or 28.</b> Those are the commercial property evidence forms. Same idea, wrong market - using one here is a common mix-up."
-  },
-  "ho:condoassoc": {
-    form: "ACORD 25",
-    title: "Certificate of Liability Insurance",
-    confidence: "high",
-    board: "25",
-    note: "The association's master policy already covers the building itself. What they're actually asking to see is the unit owner's liability coverage - so this is a liability certificate, not property evidence.",
-    directives: [
-      "Confirm the association isn't also asking about betterments/improvements coverage",
-      "Not the same request as a mortgagee - don't default to 27 here"
-    ],
-    flag: null
-  },
-  "ho:attorney": {
-    form: "Declarations page (verify request)",
-    title: "Likely not a certificate at all",
-    confidence: "medium",
-    board: "general",
-    note: "Attorneys handling a closing or dispute often need a certified copy of the declarations page or the policy itself - a certificate of insurance may not satisfy what was actually requested.",
-    directives: [
-      "Ask the attorney directly what document satisfies their request",
-      "A cert states coverage exists; it doesn't substitute for policy language when that's what's needed"
-    ],
-    flag: null
-  },
-  "ho:other": {
-    form: "Manual review",
-    title: "Purpose unclear",
-    confidence: "low",
-    board: "general",
-    note: "Before picking a form, confirm what kind of interest the requester has - financial (like a lender), contractual (like additional insured status), or just informational.",
-    directives: [
-      "Ask what the document will be used for",
-      "Don't default to 27 or 25 without knowing the interest"
-    ],
-    flag: null
-  },
-  "renters:propmanager": {
-    form: "ACORD 24 (+ ACORD 25 if they also need liability)",
-    title: "Evidence of Property Insurance - Certificate Holder Only",
-    confidence: "high",
-    board: "28",
-    note: "Even on an HO4 policy, a property manager or landlord asking for proof of insurance gets the commercial-style evidence form. They're a certificate holder confirming coverage exists on the unit's contents - not a party with the kind of financial interest the mortgagee track (27) is built for. If they also want proof of liability, attach a 25 alongside it.",
-    directives: [
-      "They are a holder only - nothing on the policy names them",
-      "Check AI/WOS boxes only if the holder is individually scheduled on the policy or endorsement - see practice notes above",
-      "If liability is also requested, send the 24 and 25 together"
-    ],
-    flag: null
-  },
-  "renters:other": {
-    form: "Manual review",
-    title: "Purpose unclear",
-    confidence: "low",
-    board: "general",
-    note: "Confirm what the requester's interest actually is before choosing a form - a property manager gets different treatment than, say, a roommate or a landlord's attorney.",
-    directives: ["Ask what the document needs to show and to whom"],
-    flag: null
-  },
-  "flood:mortgagee": {
-    form: "ACORD 29",
-    title: "Evidence of Flood Insurance",
-    confidence: "high",
-    board: "general",
-    note: "ACORD 29 is the standard industry form for evidencing flood coverage, whether it's written through the NFIP or a private flood carrier.",
-    directives: [
-      "Confirm whether the policy is NFIP or private - some lenders have specific requirements about which is acceptable"
-    ],
-    flag: null
-  },
-  "flood:other": {
-    form: "Manual review",
-    title: "Purpose unclear",
-    confidence: "low",
-    board: "general",
-    note: "Confirm who's asking and why before choosing a form - flood evidence requests outside a mortgagee context are uncommon.",
-    directives: ["Ask what the document needs to show and to whom"],
-    flag: null
-  },
-  "watercraft:lienholder": {
-    form: "ACORD 31 (verify) or declarations page",
-    title: "Marine evidence - confirm carrier preference",
-    confidence: "medium",
-    board: "general",
-    note: "ACORD 31 is the standard Certificate of Marine/Energy Insurance, but it's built primarily for commercial marine and energy risk. For a personal boatowners or yacht policy, some carriers accept the 31, others just want the declarations page or a liability cert. Check the specific carrier's preference before issuing.",
-    directives: [
-      "Confirm with the carrier which document they actually want",
-      "Larger yacht policies are more likely to expect the 31 than a small boatowners policy"
-    ],
-    flag: null,
-    handledBy: "Often lives with a High Value / Specialty department - but here's what would need to be issued if it lands on your desk."
-  },
-  "watercraft:other": {
-    form: "Manual review",
-    title: "Purpose unclear",
-    confidence: "low",
-    board: "general",
-    note: "Confirm the requester's interest before choosing what to send.",
-    directives: ["Ask what the document needs to show and to whom"],
-    flag: null
-  },
-  "aircraft:liability": {
-    form: "ACORD 20",
-    title: "Certificate of Aviation Liability Insurance",
-    confidence: "high",
-    board: "25",
-    note: "ACORD 20 provides proof of liability coverage for aircraft or aviation-related operations - the right form when an airport, hangar, or tie-down agreement is asking for liability evidence. Applies the same way for a personal or a commercial aircraft policy.",
-    directives: ["Not the same as proof of hull/physical damage coverage - that's the 21"],
-    flag: null,
-    handledBy: "Often lives with a High Value / Specialty department - but here's what would need to be issued if it lands on your desk."
-  },
-  "aircraft:hull": {
-    form: "ACORD 21",
-    title: "Certificate of Aircraft Insurance",
-    confidence: "high",
-    board: "27",
-    note: "ACORD 21 evidences coverage on the aircraft itself - the right form for a lender or lienholder confirming physical damage/hull coverage exists. Applies the same way for a personal or a commercial aircraft policy.",
-    directives: ["Not the same as proof of liability coverage - that's the 20"],
-    flag: null,
-    handledBy: "Often lives with a High Value / Specialty department - but here's what would need to be issued if it lands on your desk."
-  },
-  "aircraft:other": {
-    form: "Manual review",
-    title: "Purpose unclear",
-    confidence: "low",
-    board: "general",
-    note: "Confirm whether the requester needs proof of liability or proof of hull coverage before choosing between the 20 and the 21.",
-    directives: ["Ask what the document needs to show and to whom"],
-    flag: null
-  },
-  "buildersrisk:mortgagee": {
-    form: "ACORD 28",
-    title: "Evidence of Commercial Property Insurance",
-    confidence: "high",
-    board: "28",
-    note: "A lender financing the construction wants proof the builders risk property coverage exists - that's an ACORD 28, the commercial-property evidence form. ACORD 28 carries more detail than the 27 (business income, ordinance or law, terrorism, coinsurance), which is typically what a construction lender wants to see.",
-    directives: ["If they also want liability evidence, pair it with a 25"],
-    flag: null,
-    handledBy: "Practice on who issues this varies by agency - some route Builders Risk to Commercial Lines, others keep it in Personal. That's a judgment call, not a fixed rule."
-  },
-  "buildersrisk:gc": {
-    form: "ACORD 25 (+ ACORD 28 if property evidence is also needed)",
-    title: "Certificate of Liability Insurance",
-    confidence: "high",
-    board: "25",
-    note: "A general contractor or municipality asking for proof on a construction project is almost always after liability evidence - a 25. If a lender is also involved, add a 28 for the property side.",
-    directives: ["Confirm whether property evidence is also being requested"],
-    flag: null,
-    handledBy: "Practice on who issues this varies by agency - some route Builders Risk to Commercial Lines, others keep it in Personal. That's a judgment call, not a fixed rule."
-  },
-  "buildersrisk:other": {
-    form: "Manual review",
-    title: "Purpose unclear",
-    confidence: "low",
-    board: "general",
-    note: "Confirm what interest the requester has before choosing between property (28) and liability (25) evidence.",
-    directives: ["Ask what the document needs to show and to whom"],
-    flag: null
-  },
-  "auto:lienholder": {
-    form: "ID card + declarations page (single vehicle) - or ACORD 27 + ACORD 101 (multiple vehicles)",
-    title: "Depends on whether it's one vehicle or several",
-    confidence: "medium",
-    board: "27",
-    note: "For a single financed vehicle, there's no dedicated ACORD evidence form - the insurance ID card plus a declarations page showing comp/collision deductibles typically satisfies the lienholder. But if the household policy covers multiple vehicles and the lienholder needs all of them evidenced on one document, that's a different form entirely: use ACORD 27 as the primary evidence form, with an ACORD 101 (Additional Remarks Schedule) attached listing each vehicle individually.",
-    directives: [
-      "Single vehicle: make sure comp/collision deductibles are visible on what you send",
-      "Multiple vehicles: on the ACORD 27, in the property description area, state 'See attached ACORD 101 for a complete schedule of covered vehicles including years, makes, models, VINs, and physical damage deductibles,' then list each vehicle's full details on the 101",
-      "If the lienholder needs both liability and physical damage on the same document, that may call for an ACORD 25 with the physical damage details written into the Description section, or individual ACORD 23 forms per vehicle - confirm what they actually need before choosing",
-      "Confirm this is a lienholder request, not a liability-proof request"
-    ],
-    flag: null
-  },
-  "auto:other": {
-    form: "Manual review",
-    title: "Confirm the request first",
-    confidence: "low",
-    board: "general",
-    note: "Personal auto requests from parties other than a lienholder vary widely - confirm what's actually being asked for before sending anything.",
-    directives: ["Ask what the document needs to show and to whom"],
-    flag: null
-  },
-  "umbrella:attorney": {
-    form: "Declarations page",
-    title: "No dedicated evidence form",
-    confidence: "medium",
-    board: "general",
-    note: "There's no ACORD evidence-of-insurance form specific to personal umbrella policies. A copy of the declarations page is typically what satisfies this kind of request.",
-    directives: ["Confirm underlying policy limits are also being asked for"],
-    flag: null
-  },
-  "umbrella:other": {
-    form: "Manual review",
-    title: "Confirm the request first",
-    confidence: "low",
-    board: "general",
-    note: "Confirm the requester's interest before choosing what to send - umbrella requests are uncommon enough that there's no reliable default.",
-    directives: ["Ask what the document needs to show and to whom"],
-    flag: null
-  },
-  "gl:certholder": {
-    form: "ACORD 25",
-    title: "Certificate of Liability Insurance",
-    confidence: "high",
-    board: "25",
-    note: "The standard certificate for satisfying a vendor or contract requirement that General Liability coverage exists.",
-    directives: [
-      "Check Additional Insured / Waiver of Subrogation boxes only if the holder is individually scheduled - see practice notes above",
-      "List any endorsement by exact form number and edition date only",
-      "Confirm which lines the client wants shown if the request doesn't say - see practice notes above"
-    ],
-    flag: null
-  },
-  "gl:landlord": {
-    form: "ACORD 25",
-    title: "Certificate of Liability Insurance",
-    confidence: "high",
-    board: "25",
-    note: "Commercial landlords typically want to see Additional Insured status, primary and noncontributory wording, and sometimes a Waiver of Subrogation. All three depend entirely on what the policy is actually endorsed to provide.",
-    directives: [
-      "Confirm the lease's specific insurance requirements before issuing",
-      "Only reflect AI/WOS/primary-noncontributory status the policy actually has - see practice notes above"
-    ],
-    flag: null
-  },
-  "gl:gc": {
-    form: "ACORD 25",
-    title: "Certificate of Liability Insurance",
-    confidence: "high",
-    board: "25",
-    note: "A general contractor's subcontractor agreement commonly asks for Additional Insured status and a Waiver of Subrogation, sometimes split between ongoing and completed operations.",
-    directives: [
-      "Confirm exactly what the subcontract requires before issuing",
-      "Only reflect AI/WOS status the policy actually has - see practice notes above"
-    ],
-    flag: null
-  },
-  "gl:other": {
-    form: "Manual review",
-    title: "Purpose unclear",
-    confidence: "low",
-    board: "general",
-    note: "Confirm what interest the requester has before choosing what to include.",
-    directives: ["Ask what the document needs to show and to whom"],
-    flag: null
-  },
-  "cproperty:mortgagee": {
-    form: "ACORD 24, or ACORD 28 for larger/more complex risk",
-    title: "Evidence of Property Insurance (Commercial)",
-    confidence: "high",
-    board: "28",
-    note: "ACORD 24 covers standard commercial property evidence. ACORD 28 carries the same information plus additional detail a lender may want on a larger or more complex risk - business income, ordinance or law, terrorism, coinsurance. Ask which one the lender's checklist actually calls for.",
-    directives: [
-      "When unsure which the lender wants, ask - it's a five-minute question that avoids a second round trip",
-      "Neither form is a substitute for reading the loan documents' actual insurance requirements"
-    ],
-    flag: "<b>Not ACORD 27.</b> The 27 is the personal-lines/small-commercial evidence form. This is standard commercial property."
-  },
-  "cproperty:landlord": {
-    form: "Likely ACORD 25, verify first",
-    title: "Probably a liability request, not property evidence",
-    confidence: "medium",
-    board: "25",
-    note: "A commercial landlord usually wants proof of the tenant's liability coverage (naming them as certificate holder or additional insured), not evidence of the tenant's own property coverage - unless the landlord specifically holds an insurable interest in the space (a net lease arrangement, for instance).",
-    directives: [
-      "Confirm exactly what the landlord is asking to see before choosing a form",
-      "If it turns out to be a liability request, this is really a gl:landlord situation - see that entry"
-    ],
-    flag: null
-  },
-  "cproperty:other": {
-    form: "Manual review",
-    title: "Purpose unclear",
-    confidence: "low",
-    board: "general",
-    note: "Confirm what interest the requester has before choosing between the 24 and 28.",
-    directives: ["Ask what the document needs to show and to whom"],
-    flag: null
-  },
-  "comauto:lienholder": {
-    form: "ACORD 23 (single unit) - or ACORD 28 + ACORD 101 (fleet / multiple units)",
-    title: "Depends on whether it's one unit or several",
-    confidence: "high",
-    board: "28",
-    note: "ACORD 23 is the standard certificate for a single financed or leased vehicle or piece of equipment - it isn't built for blanket coverage or multiple units at once. For a fleet or multiple vehicles/equipment on one policy, use ACORD 28 (Evidence of Commercial Property Insurance) as the primary certificate instead, with an ACORD 101 (Additional Remarks Schedule) attached to list every unit individually. The same approach applies to multiple properties under one policy.",
-    directives: [
-      "Single unit: confirm the exact vehicle/equipment description matches the loan or lease documents",
-      "Fleet/multiple units: on the ACORD 28, check the appropriate physical damage boxes (Collision / Other Than Collision), then in the property description area state 'See attached ACORD 101 for a complete schedule of covered vehicles including years, makes, models, VINs, and physical damage deductibles,' and list each vehicle's full details on the 101",
-      "If the lender or loss payee needs both liability and physical damage on the same document, that may call for an ACORD 25 with the physical damage details written into the Description section, or individual ACORD 23 forms per vehicle - confirm what they actually need before choosing"
-    ],
-    flag: null
-  },
-  "comauto:certholder": {
-    form: "ACORD 25",
-    title: "Certificate of Liability Insurance",
-    confidence: "medium",
-    board: "25",
-    note: "When a contract (rather than a lender) is asking for proof of commercial auto liability, that's typically shown on the standard ACORD 25 alongside General Liability, not a separate auto-specific certificate.",
-    directives: [
-      "Confirm which specific coverage the contract requires before issuing",
-      "Confirm which lines the client wants shown if the request doesn't say - see practice notes above"
-    ],
-    flag: null
-  },
-  "comauto:other": {
-    form: "Manual review",
-    title: "Confirm the request first",
-    confidence: "low",
-    board: "general",
-    note: "Confirm what's actually being asked for before sending anything.",
-    directives: ["Ask what the document needs to show and to whom"],
-    flag: null
-  },
-  "garage:certholder": {
-    form: "ACORD 30",
-    title: "Certificate of Garage Insurance",
-    confidence: "high",
-    board: "general",
-    note: "ACORD 30 is the standard certificate for garage operations - auto dealers, repair shops, and similar garage risks.",
-    directives: ["Confirm which garage coverages (garagekeepers, liability, etc.) the requester actually needs shown"],
-    flag: null
-  },
-  "garage:other": {
-    form: "Manual review",
-    title: "Purpose unclear",
-    confidence: "low",
-    board: "general",
-    note: "Confirm the requester's interest before choosing what to send.",
-    directives: ["Ask what the document needs to show and to whom"],
-    flag: null
-  },
-  "workcomp:gc": {
-    form: "ACORD 25 (Workers' Compensation section)",
-    title: "Shown alongside GL/Auto, not a standalone WC certificate",
-    confidence: "medium",
-    board: "25",
-    note: "There's no dedicated ACORD certificate exclusively for workers' compensation the way there is for property or liability - WC is typically shown as a coverage line on the standard ACORD 25, alongside GL and auto.",
-    directives: [
-      "Confirm this policy is standard market before issuing - see the binding/cert-authority check above if it's a pool or fund policy",
-      "Verify the policy carries statutory limits before marking that box",
-      "Check whether any owner or officer is excluded from coverage, and mark the exclusion box accordingly if so",
-      "Confirm which lines the client wants shown if the request doesn't say - see practice notes above"
-    ],
-    flag: null
-  },
-  "workcomp:other": {
-    form: "Manual review",
-    title: "Confirm the request first",
-    confidence: "low",
-    board: "general",
-    note: "Confirm what's actually being asked for before sending anything.",
-    directives: ["Ask what the document needs to show and to whom"],
-    flag: null
-  },
-  "cumbrella:certholder": {
-    form: "ACORD 25 (Excess/Umbrella section)",
-    title: "Shown alongside underlying coverage, not a standalone form",
-    confidence: "medium",
-    board: "25",
-    note: "Commercial umbrella or excess liability is typically shown as its own line on the standard ACORD 25, alongside the underlying GL, auto, or WC it sits above.",
-    directives: [
-      "Confirm which underlying policy the contract wants the excess layer verified against",
-      "Confirm which lines the client wants shown if the request doesn't say - see practice notes above"
-    ],
-    flag: null
-  },
-  "cumbrella:other": {
-    form: "Manual review",
-    title: "Confirm the request first",
-    confidence: "low",
-    board: "general",
-    note: "Confirm what's actually being asked for before sending anything.",
-    directives: ["Ask what the document needs to show and to whom"],
-    flag: null
-  },
-  "marine:lienholder": {
-    form: "ACORD 31",
-    title: "Certificate of Marine / Energy Insurance",
-    confidence: "high",
-    board: "general",
-    note: "ACORD 31 is built specifically for commercial marine and energy risk, so it's a clean fit here - unlike the personal watercraft case, where carrier practice varies more.",
-    directives: ["Confirm whether hull, liability, or both need to be shown"],
-    flag: null
-  },
-  "marine:other": {
-    form: "Manual review",
-    title: "Purpose unclear",
-    confidence: "low",
-    board: "general",
-    note: "Confirm the requester's interest before choosing what to send.",
-    directives: ["Ask what the document needs to show and to whom"],
-    flag: null
-  }
+  "ho:mortgagee": { form: "ACORD 27", title: "Evidence of Property Insurance", confidence: "high", board: "27", note: "Use ACORD 27 for first-party property coverage (Homeowners/Condo) requested by lenders or mortgagees.", directives: ["First-party property only", "Provides mortgagee notification rights"], flag: "<b>Not ACORD 24 or 28.</b>" },
+  "ho:condoassoc": { form: "ACORD 25", title: "Certificate of Liability Insurance", confidence: "high", board: "25", note: "The association's master policy covers the building; they typically need the unit owner's liability coverage.", directives: ["Confirm whether betterments/improvements are also requested"], flag: null },
+  "ho:attorney": { form: "Declarations page (verify request)", title: "Likely not a certificate at all", confidence: "medium", board: "general", note: "Attorneys often need a certified copy of the dec page or policy itself.", directives: ["Ask directly what document satisfies the request"], flag: null },
+  "ho:other": { form: "Manual review", title: "Purpose unclear", confidence: "low", board: "general", note: "Confirm the requester's interest first.", directives: ["Ask what the document will be used for"], flag: null },
+  "renters:propmanager": { form: "ACORD 24 (+ ACORD 25 if liability needed)", title: "Evidence of Property Insurance - Certificate Holder Only", confidence: "high", board: "28", note: "Property manager/landlord confirming contents coverage as a certificate holder.", directives: ["Check AI/WOS boxes only if individually scheduled"], flag: null },
+  "renters:other": { form: "Manual review", title: "Purpose unclear", confidence: "low", board: "general", note: "Confirm interest before choosing a form.", directives: ["Ask what the document needs to show"], flag: null },
+  "flood:mortgagee": { form: "ACORD 29", title: "Evidence of Flood Insurance", confidence: "high", board: "general", note: "Standard form for evidencing NFIP or private flood coverage.", directives: ["Confirm NFIP vs. private flood"], flag: null },
+  "flood:other": { form: "Manual review", title: "Purpose unclear", confidence: "low", board: "general", note: "Confirm interest first.", directives: ["Ask what the document needs to show"], flag: null },
+  "watercraft:lienholder": { form: "ACORD 31 (verify) or declarations page", title: "Marine evidence - confirm carrier preference", confidence: "medium", board: "general", note: "ACORD 31 is built primarily for commercial marine; check personal carrier preference.", directives: ["Confirm carrier preference"], flag: null },
+  "watercraft:other": { form: "Manual review", title: "Purpose unclear", confidence: "low", board: "general", note: "Confirm interest first.", directives: ["Ask what the document needs to show"], flag: null },
+  "aircraft:liability": { form: "ACORD 20", title: "Certificate of Aviation Liability Insurance", confidence: "high", board: "25", note: "Proof of liability for aircraft/aviation operations.", directives: ["Not hull coverage (that's ACORD 21)"], flag: null },
+  "aircraft:hull": { form: "ACORD 21", title: "Certificate of Aircraft Insurance", confidence: "high", board: "27", note: "Evidence of physical damage/hull coverage on the aircraft.", directives: ["Not liability coverage (that's ACORD 20)"], flag: null },
+  "aircraft:other": { form: "Manual review", title: "Purpose unclear", confidence: "low", board: "general", note: "Confirm liability vs. hull.", directives: ["Ask what the document needs to show"], flag: null },
+  "buildersrisk:mortgagee": { form: "ACORD 28", title: "Evidence of Commercial Property Insurance", confidence: "high", board: "28", note: "Lenders financing construction typically expect ACORD 28.", directives: ["Pair with ACORD 25 if liability is needed"], flag: null },
+  "buildersrisk:gc": { form: "ACORD 25 (+ ACORD 28 if property needed)", title: "Certificate of Liability Insurance", confidence: "high", board: "25", note: "GCs/municipalities generally want liability proof.", directives: ["Confirm if property evidence is also required"], flag: null },
+  "buildersrisk:other": { form: "Manual review", title: "Purpose unclear", confidence: "low", board: "general", note: "Confirm property vs. liability interest.", directives: ["Ask what the document needs to show"], flag: null },
+  "auto:lienholder": { form: "ID card + dec page (single) or ACORD 27 + 101 (multi)", title: "Depends on one vehicle vs. multiple", confidence: "medium", board: "27", note: "Single vehicle: ID card + dec page. Multiple vehicles on one doc: ACORD 27 + ACORD 101.", directives: ["Show comp/collision deductibles"], flag: null },
+  "auto:other": { form: "Manual review", title: "Confirm the request first", confidence: "low", board: "general", note: "Confirm what's being asked for.", directives: ["Ask what the document needs to show"], flag: null },
+  "umbrella:attorney": { form: "Declarations page", title: "No dedicated evidence form", confidence: "medium", board: "general", note: "No ACORD evidence form specific to personal umbrella.", directives: ["Confirm if underlying limits are also requested"], flag: null },
+  "umbrella:other": { form: "Manual review", title: "Confirm the request first", confidence: "low", board: "general", note: "Confirm interest first.", directives: ["Ask what the document needs to show"], flag: null },
+  "gl:certholder": { form: "ACORD 25", title: "Certificate of Liability Insurance", confidence: "high", board: "25", note: "Standard certificate for vendor/contract GL requirements.", directives: ["Check AI/WOS only if individually scheduled"], flag: null },
+  "gl:landlord": { form: "ACORD 25", title: "Certificate of Liability Insurance", confidence: "high", board: "25", note: "Verify lease requirements against actual endorsements.", directives: ["List exact form # & edition date only"], flag: null },
+  "gl:gc": { form: "ACORD 25", title: "Certificate of Liability Insurance", confidence: "high", board: "25", note: "Verify subcontract requirements against actual endorsements.", directives: ["Check AI/WOS only if individually scheduled"], flag: null },
+  "gl:other": { form: "Manual review", title: "Purpose unclear", confidence: "low", board: "general", note: "Confirm interest first.", directives: ["Ask what the document needs to show"], flag: null },
+  "cproperty:mortgagee": { form: "ACORD 24 or ACORD 28", title: "Evidence of Property Insurance (Commercial)", confidence: "high", board: "28", note: "ACORD 28 adds detail lenders want on larger/complex risks.", directives: ["Confirm whether lender checklist calls for 24 or 28"], flag: "<b>Not ACORD 27.</b>" },
+  "cproperty:landlord": { form: "Likely ACORD 25, verify first", title: "Probably a liability request", confidence: "medium", board: "25", note: "Landlords usually want proof of tenant liability unless net lease applies.", directives: ["Confirm exact landlord request"], flag: null },
+  "cproperty:other": { form: "Manual review", title: "Purpose unclear", confidence: "low", board: "general", note: "Confirm interest first.", directives: ["Ask what the document needs to show"], flag: null },
+  "comauto:lienholder": { form: "ACORD 23 (single) or ACORD 28 + 101 (fleet)", title: "Depends on one unit vs. multiple", confidence: "high", board: "28", note: "Single financed/leased unit uses ACORD 23; fleets use ACORD 28 + ACORD 101.", directives: ["Verify VINs & physical damage deductibles"], flag: null },
+  "comauto:certholder": { form: "ACORD 25", title: "Certificate of Liability Insurance", confidence: "medium", board: "25", note: "Contract auto liability proof goes on ACORD 25.", directives: ["Confirm client-approved lines"], flag: null },
+  "comauto:other": { form: "Manual review", title: "Confirm the request first", confidence: "low", board: "general", note: "Confirm what's being asked for.", directives: ["Ask what the document needs to show"], flag: null },
+  "garage:certholder": { form: "ACORD 30", title: "Certificate of Garage Insurance", confidence: "high", board: "general", note: "Standard certificate for garage/dealer operations.", directives: ["Confirm garage coverages requested"], flag: null },
+  "garage:other": { form: "Manual review", title: "Purpose unclear", confidence: "low", board: "general", note: "Confirm interest first.", directives: ["Ask what the document needs to show"], flag: null },
+  "workcomp:gc": { form: "ACORD 25 (Workers' Compensation section)", title: "Shown on ACORD 25", confidence: "medium", board: "25", note: "WC is shown as a coverage line on ACORD 25.", directives: ["Verify statutory limits and owner/officer exclusions"], flag: null },
+  "workcomp:other": { form: "Manual review", title: "Confirm the request first", confidence: "low", board: "general", note: "Confirm what's being asked for.", directives: ["Ask what the document needs to show"], flag: null },
+  "cumbrella:certholder": { form: "ACORD 25 (Excess/Umbrella section)", title: "Shown alongside underlying coverage", confidence: "medium", board: "25", note: "Umbrella/Excess is shown on ACORD 25 alongside underlying policies.", directives: ["Confirm client-approved lines"], flag: null },
+  "cumbrella:other": { form: "Manual review", title: "Confirm the request first", confidence: "low", board: "general", note: "Confirm interest first.", directives: ["Ask what the document needs to show"], flag: null },
+  "marine:lienholder": { form: "ACORD 31", title: "Certificate of Marine / Energy Insurance", confidence: "high", board: "general", note: "Standard form for commercial marine/energy risk.", directives: ["Confirm hull vs. liability"], flag: null },
+  "marine:other": { form: "Manual review", title: "Purpose unclear", confidence: "low", board: "general", note: "Confirm interest first.", directives: ["Ask what the document needs to show"], flag: null }
 };
 
 const boardMeta = {
-  "25": {
-    heading: "Copy Board - ACORD 25 (Liability)",
-    sub: "Prepare liability lines, limits, and scheduled endorsements. Only check AI/WOS boxes for individually scheduled parties, and confirm client privacy on multi-line policies.",
-    warn: "DO NOT PASTE: Do NOT check AI/WOS boxes for blanket-only endorsements. Do NOT paraphrase endorsement wording - list exact form # and edition date if scheduled. Do NOT show unrequested lines without client approval."
-  },
-  "27": {
-    heading: "Copy Board - ACORD 27 (Personal / Lender Property)",
-    sub: "Prepare first-party property evidence details for a mortgagee/lender or eligible property interest. Verify exact policy limits, deductibles, and mortgagee wording.",
-    warn: "DO NOT PASTE: Do NOT use ACORD 27 for liability-only requests or commercial property where ACORD 24/28 applies. Do NOT add coverage terms or notice wording not granted by the policy."
-  },
-  "28": {
-    heading: "Copy Board - ACORD 28 (Commercial Property)",
-    sub: "Fill from Dec Page & verified endorsements. Do not guess Coinsurance, Valuation, Terrorism, or Fungi/Mold sublimits.",
-    warn: "DO NOT PASTE: Do NOT paste the RCE - RCE is carrier proprietary. Do NOT paste 'All Risk' - use exact policy wording (e.g., Special Form). Do NOT state Terrorism or Fungi limits unless verified on endorsement."
-  },
-  "75": {
-    heading: "Copy Board - ACORD 75 (Binder)",
-    sub: "Prepare temporary coverage details only when coverage is pending and binding authority is confirmed. Set a follow-up before expiration.",
-    warn: "DO NOT PASTE: Do NOT issue a binder if binding authority is absent (e.g., FAIR Plan, NFIP, or pool WC). Avoid vague 'all risk' wording or RMV registration effective-date traps."
-  },
-  "general": {
-    heading: "Copy Board - General / Other Form",
-    sub: "Prepare clean, verified facts from the policy or dec page for non-standard forms, declarations requests, or manual review.",
-    warn: "DO NOT PASTE: Never guess missing numbers, form numbers, or policy rights. Confirm exact requester needs and carrier/agency authority first."
-  },
-  "125": {
-    heading: "New Business Board - ACORD 125 (Commercial Application)",
-    sub: "Prepare master commercial submission details: applicant legal identity, specific operations description, paired line sections, and loss/prior carrier notes.",
-    warn: "DO NOT PASTE: Do NOT write a vague one-word operations label without describing actual work. Do NOT leave background/disclosure questions blank or guess loss numbers against loss runs."
-  },
-  "126": {
-    heading: "New Business Board - ACORD 126 (General Liability Section)",
-    sub: "Prepare GL underwriting details to pair behind ACORD 125: requested limits, deductibles, class codes, and exposure basis.",
-    warn: "DO NOT PASTE: Do NOT submit ACORD 126 without matching ACORD 125 applicant details or without confirming exposure basis and subcontract/AI requirements."
-  },
-  "127": {
-    heading: "New Business Board - ACORD 127 (Business Auto Section)",
-    sub: "Prepare Business Auto details to pair behind ACORD 125: liability/physical damage limits, hired & non-owned auto, fleet/driver counts, and radius.",
-    warn: "DO NOT PASTE: Do NOT guess vehicle garaging, VINs, driver records, or physical damage deductibles - verify exact schedule and carrier eligibility."
-  },
-  "130": {
-    heading: "New Business Board - ACORD 130 (Workers' Compensation)",
-    sub: "Prepare Workers' Compensation details to pair behind ACORD 125: states, statutory limits, E-Mod, class codes/payroll, and officer inclusions/exclusions.",
-    warn: "DO NOT PASTE: Do NOT guess E-Mod, class payroll splits, or owner/officer inclusion/exclusion elections - confirm state bureau/NCCI data and applicant elections."
-  },
-  "131": {
-    heading: "New Business Board - ACORD 131 (Umbrella / Excess Section)",
-    sub: "Prepare Umbrella/Excess details to pair behind ACORD 125: requested limit, SIR, concurrent underlying policy schedule (GL/Auto/WC EL), and key exclusions.",
-    warn: "DO NOT PASTE: Do NOT leave gaps between underlying policy limits/dates and umbrella attachment requirements. Verify retro date (if claims-made) and any follow-form restrictions."
-  },
-  "140": {
-    heading: "New Business Board - ACORD 140 (Property Section)",
-    sub: "Prepare Commercial Property submission details to pair behind ACORD 125: COPE underwriting info, Building/BPP/BI limits, valuation, coinsurance, causes of loss, deductible, and mortgagees.",
-    warn: "DO NOT PASTE: Do NOT guess construction type, year built, roof/wiring/plumbing updates, coinsurance %, or valuation. Verify exact limits and mortgagee/loss payee wording against expiring dec or loan docs."
-  }
+  "25": { heading: "Copy Board - ACORD 25 (Liability)", sub: "Prepare liability lines, limits, and scheduled endorsements.", warn: "DO NOT PASTE: Do NOT check AI/WOS boxes for blanket-only endorsements. Do NOT show unrequested lines without client approval." },
+  "27": { heading: "Copy Board - ACORD 27 (Personal / Lender Property)", sub: "Prepare first-party property evidence details for a mortgagee/lender.", warn: "DO NOT PASTE: Do NOT use ACORD 27 for liability-only requests or commercial property where ACORD 24/28 applies." },
+  "28": { heading: "Copy Board - ACORD 28 (Commercial Property)", sub: "Fill from Dec Page & verified endorsements.", warn: "DO NOT PASTE: Do NOT paste the RCE or 'All Risk' wording. Verify Terrorism and Fungi sublimits on endorsement." },
+  "75": { heading: "Copy Board - ACORD 75 (Binder)", sub: "Prepare temporary coverage details when binding authority is confirmed.", warn: "DO NOT PASTE: Do NOT issue a binder if binding authority is absent (FAIR Plan, NFIP, pool WC)." },
+  "general": { heading: "Copy Board - General / Other Form", sub: "Prepare verified facts for non-standard forms or manual review.", warn: "DO NOT PASTE: Never guess missing numbers or policy rights." },
+  "125": { heading: "Application - ACORD 125 (Commercial Master)", sub: "Applicant legal identity, specific operations description, paired lines, and loss history.", warn: "DO NOT PASTE: Avoid vague single-word operations descriptions or blank disclosure questions." },
+  "126": { heading: "Application - ACORD 126 (General Liability)", sub: "GL limits, deductibles, class codes, and exposure basis.", warn: "DO NOT PASTE: Ensure exposure basis and subcontract/AI requirements match ACORD 125." },
+  "127": { heading: "Application - ACORD 127 (Business Auto)", sub: "Auto liability/PD limits, hired & non-owned, fleet/driver summary.", warn: "DO NOT PASTE: Verify VINs, garaging, MVRs, and deductibles." },
+  "130": { heading: "Application - ACORD 130 (Workers' Compensation)", sub: "States, EL limits, E-Mod, class payroll, and officer elections.", warn: "DO NOT PASTE: Verify E-Mod and officer inclusion/exclusion elections." },
+  "131": { heading: "Application - ACORD 131 (Commercial Umbrella / Excess)", sub: "Requested limit, SIR, underlying policy schedule, and key exclusions.", warn: "DO NOT PASTE: Verify concurrent underlying policy dates and limits." },
+  "140": { heading: "Application - ACORD 140 (Commercial Property)", sub: "COPE details, Building/BPP/BI limits, valuation, coinsurance, and updates.", warn: "DO NOT PASTE: Never guess construction, year built, updates, or coinsurance %." },
+  "83": { heading: "Application - ACORD 83 (Personal Umbrella / Excess)", sub: "Personal umbrella limit, underlying HO/Auto/watercraft limits, and household exposures.", warn: "DO NOT PASTE: Confirm all underlying policies meet carrier minimum liability limits." },
+  "flood_app": { heading: "Application - Flood (NFIP / Risk Rating 2.0)", sub: "Community/panel/suffix, zone, limits, waiting period, and structure details. (PRPs were discontinued under Risk Rating 2.0.)", warn: "DO NOT PASTE: Confirm waiting period (30-day vs. loan closing) and exact replacement cost." },
+  "35": { heading: "Servicing - ACORD 35 (Cancellation / LPR)", sub: "Lost Policy Release / Cancellation Request for Personal & Commercial Lines.", warn: "DO NOT PASTE: Verify exact policy #, cancellation effective date, and required insured signature." },
+  "36": { heading: "Servicing - ACORD 36 (Agent / Broker of Record)", sub: "Change-of-producer request staging.", warn: "DO NOT PASTE: Verify carrier BOR waiting period, rescission window, and exact named insured." },
+  "37": { heading: "Servicing - ACORD 37 (Statement of No Loss)", sub: "Reinstatement / late-renewal warranty confirming no known losses during gap.", warn: "DO NOT PASTE: Insured must confirm and sign exact gap dates with zero known/reported incidents." },
+  "70_71": { heading: "Servicing - ACORD 70 / 71 (Personal Lines Change Request)", sub: "Mid-term Auto (70) or Homeowners/Dwelling (71) change staging—ideal for E&S or co-brokered risks without portal access.", warn: "DO NOT PASTE: Verify effective date of change and whether carrier accepts request without signed form." },
+  "175": { heading: "Servicing - ACORD 175 (Commercial Policy Change Request)", sub: "Commercial mid-term endorsement request staging.", warn: "DO NOT PASTE: Verify effective date, exact vehicle/location/limit changes, and mortgagee/loss payee wording." },
+  "flood_chg": { heading: "Servicing - Flood Policy Change Request", sub: "Mid-term NFIP / flood policy update (limits, deductibles, mortgagee, assignment).", warn: "DO NOT PASTE: Verify any waiting period rules on coverage increases." },
+  "101": { heading: "Servicing - ACORD 101 (Additional Remarks Schedule)", sub: "Overflow schedule for vehicles, locations, endorsements, or remarks.", warn: "DO NOT PASTE: Reference the primary form number & policy number on every continuation sheet." },
+  "fnol_1": { heading: "Claims - ACORD 1 (Property Loss Notice)", sub: "FNOL for Personal or Commercial Property losses.", warn: "DO NOT PASTE: Do not speculate on coverage—report exact date, location, and known facts." },
+  "fnol_2": { heading: "Claims - ACORD 2 (Automobile Loss Notice)", sub: "FNOL for Personal or Business Auto losses.", warn: "DO NOT PASTE: Record vehicle/VIN, driver, police report #, and claimant info accurately." },
+  "fnol_3": { heading: "Claims - ACORD 3 (Liability Notice of Occurrence / Claim)", sub: "FNOL for GL, Umbrella/Excess, or Personal Liability.", warn: "DO NOT PASTE: Do not admit liability—report facts, injured party, and occurrence date/time." },
+  "fnol_4": { heading: "Claims - ACORD 4 (WC First Report of Injury or Illness)", sub: "National WC FNOL staging (verify state bureau / carrier portal filing).", warn: "DO NOT PASTE: Report timely—WC statutory deadlines vary by state." },
+  "fnol_5": { heading: "Claims - ACORD 5 (Aircraft Loss Notice)", sub: "FNOL for personal or commercial aviation hull/liability losses.", warn: "DO NOT PASTE: Include tail/registration #, pilot info, and exact incident location/facts." }
 };
+
+const servBoardKeys = ["35", "36", "37", "70_71", "175", "flood_chg", "101", "fnol_1", "fnol_2", "fnol_3", "fnol_4", "fnol_5"];
 
 function getMarketOptions(coverage) { return marketOptions[coverage] || null; }
 function getRequesterOptions(coverage) { return requesterOptions[coverage] || []; }
@@ -1279,31 +965,10 @@ function getResult() {
   const mc = needsMarketCheck(state.coverage, state.bound);
   if (mc) {
     if (!state.marketType) return null;
-    const isNoAuthority = state.marketType === noAuthorityKey[state.coverage];
-    if (isNoAuthority) return noAuthorityResults[state.coverage];
-    if (state.bound === "no") {
-      const isAuto = state.coverage === "auto";
-      return {
-        form: binderResult.form,
-        title: binderResult.title,
-        confidence: binderResult.confidence,
-        board: binderResult.board,
-        note: binderResult.note,
-        directives: binderResult.directives,
-        flag: isAuto ? binderResult.flagAuto : binderResult.flagDefault
-      };
-    }
+    if (state.marketType === noAuthorityKey[state.coverage]) return noAuthorityResults[state.coverage];
+    if (state.bound === "no") return Object.assign({}, binderResult, { flag: state.coverage === "auto" ? binderResult.flagAuto : binderResult.flagDefault });
   } else if (state.bound === "no") {
-    const isAuto = state.coverage === "auto";
-    return {
-      form: binderResult.form,
-      title: binderResult.title,
-      confidence: binderResult.confidence,
-      board: binderResult.board,
-      note: binderResult.note,
-      directives: binderResult.directives,
-      flag: isAuto ? binderResult.flagAuto : binderResult.flagDefault
-    };
+    return Object.assign({}, binderResult, { flag: state.coverage === "auto" ? binderResult.flagAuto : binderResult.flagDefault });
   }
   if (state.coverage === "other") return otherResult;
   if (!state.requester) return null;
@@ -1363,16 +1028,12 @@ function render() {
 
   const mc = needsMarketCheck(state.coverage, state.bound);
   if (mc) {
-    const label = state.coverage === "workcomp"
-      ? "Standard market, or a state fund / assigned risk pool?"
-      : "Does the agency have binding authority here?";
+    const label = state.coverage === "workcomp" ? "Standard market, or a state fund / assigned risk pool?" : "Does the agency have binding authority here?";
     addStep(stepsEl, stepNum++, label, getMarketOptions(state.coverage), state.marketType, null, (k) => {
       state.marketType = k; render();
     });
     if (!state.marketType) { renderResult(); return; }
-    const isNoAuthority = state.marketType === noAuthorityKey[state.coverage];
-    if (isNoAuthority) { renderResult(); return; }
-    if (state.bound === "no") { renderResult(); return; }
+    if (state.marketType === noAuthorityKey[state.coverage] || state.bound === "no") { renderResult(); return; }
   } else if (state.bound === "no" || state.coverage === "other") {
     renderResult(); return;
   }
@@ -1402,15 +1063,10 @@ function renderResult() {
   left.appendChild(el("p", "form-label", "Recommended"));
   left.appendChild(el("p", "form-name", r.form));
   left.appendChild(el("p", "form-title", r.title));
-  if (r.handledBy) { left.appendChild(el("p", "handled-by", r.handledBy)); }
   head.appendChild(left);
   head.appendChild(el("span", "badge " + r.confidence, r.confidence.charAt(0).toUpperCase() + r.confidence.slice(1) + " confidence"));
   card.appendChild(head);
-
-  if (r.flag) {
-    card.appendChild(el("div", "flag", r.flag));
-  }
-
+  if (r.flag) card.appendChild(el("div", "flag", r.flag));
   const note = el("div", "note");
   note.appendChild(el("h3", null, "Why"));
   note.appendChild(el("p", null, r.note));
@@ -1433,27 +1089,31 @@ function renderResult() {
 }
 
 function resetSelector() {
-  state.line = null;
-  state.bound = null;
-  state.coverage = null;
-  state.requester = null;
-  state.marketType = null;
+  state.line = null; state.bound = null; state.coverage = null; state.requester = null; state.marketType = null;
   render();
 }
 
 function setWorkflowMode(mode) {
   state.workflowMode = mode;
   document.getElementById("modeProof").classList.toggle("active", mode === "proof");
-  document.getElementById("modeNB").classList.toggle("active", mode === "new_business");
+  document.getElementById("modeApps").classList.toggle("active", mode === "apps");
+  document.getElementById("modeServ").classList.toggle("active", mode === "servicing");
+
   document.getElementById("selectorBlock").style.display = mode === "proof" ? "block" : "none";
-  document.getElementById("nbBanner").style.display = mode === "new_business" ? "block" : "none";
+  document.getElementById("appsBanner").style.display = mode === "apps" ? "block" : "none";
+  document.getElementById("servBanner").style.display = mode === "servicing" ? "block" : "none";
+
   document.getElementById("proofPicker").style.display = mode === "proof" ? "flex" : "none";
-  document.getElementById("nbPicker").style.display = mode === "new_business" ? "flex" : "none";
-  if (mode === "new_business") {
-    selectBoard(["125", "126", "127", "130", "131", "140"].includes(state.activeBoard) ? state.activeBoard : "125", false);
-  } else {
+  document.getElementById("appsPicker").style.display = mode === "apps" ? "flex" : "none";
+  document.getElementById("servPicker").style.display = mode === "servicing" ? "flex" : "none";
+
+  if (mode === "proof") {
     render();
     selectBoard(["25", "27", "28", "75", "general"].includes(state.activeBoard) ? state.activeBoard : "28", false);
+  } else if (mode === "apps") {
+    selectBoard(["125", "126", "127", "130", "131", "140", "83", "flood_app"].includes(state.activeBoard) ? state.activeBoard : "125", false);
+  } else {
+    selectBoard(servBoardKeys.includes(state.activeBoard) ? state.activeBoard : "35", false);
   }
 }
 
@@ -1465,6 +1125,7 @@ function selectBoard(boardKey, shouldScroll) {
   document.querySelectorAll(".fp-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.getAttribute("data-board") === boardKey);
   });
+
   const isPropBoard = (boardKey === "28" || boardKey === "27" || boardKey === "140");
   document.getElementById("propFields").style.display = isPropBoard ? "block" : "none";
   document.getElementById("prop28OnlyFields").style.display = (boardKey === "28") ? "block" : "none";
@@ -1476,6 +1137,12 @@ function selectBoard(boardKey, shouldScroll) {
   document.getElementById("nb127Fields").style.display = (boardKey === "127") ? "block" : "none";
   document.getElementById("nb130Fields").style.display = (boardKey === "130") ? "block" : "none";
   document.getElementById("nb131Fields").style.display = (boardKey === "131") ? "block" : "none";
+  document.getElementById("pl83Fields").style.display = (boardKey === "83") ? "block" : "none";
+  document.getElementById("floodAppFields").style.display = (boardKey === "flood_app") ? "block" : "none";
+
+  const isServ = servBoardKeys.includes(boardKey);
+  document.getElementById("servFields").style.display = isServ ? "block" : "none";
+
   if (shouldScroll) {
     document.getElementById("stagingBoard").scrollIntoView({ behavior: "smooth" });
   }
@@ -1503,8 +1170,7 @@ async function extractPdfText(file) {
   for (let p = 1; p <= pdf.numPages; p++) {
     const page = await pdf.getPage(p);
     const content = await page.getTextContent();
-    const strings = content.items.map((item) => item.str || "");
-    fullText += strings.join(" ") + "\n";
+    fullText += content.items.map((item) => item.str || "").join(" ") + "\n";
   }
   return fullText.trim();
 }
@@ -1520,22 +1186,21 @@ async function handleFileUpload(event) {
     try {
       const pdfText = await extractPdfText(file);
       if (!pdfText) {
-        if (status) status.textContent = "No information pre-filled from '" + file.name + "' (encrypted/locked or scanned carrier PDF). See the note above to export a readable copy or paste text directly.";
+        if (status) status.textContent = "No information pre-filled from '" + file.name + "' (encrypted/locked or scanned carrier PDF). See note above.";
         inputEl.value = "";
         return;
       }
       document.getElementById("decPaste").value = pdfText;
       parsePastedText("Loaded PDF '" + file.name + "'");
     } catch (err) {
-      if (status) status.textContent = "No information pre-filled from '" + file.name + "' (encrypted/locked PDF). Export a readable copy or paste text directly above.";
+      if (status) status.textContent = "No information pre-filled from '" + file.name + "' (encrypted/locked PDF). Export a readable copy or paste text directly.";
     }
     inputEl.value = "";
     return;
   }
   const reader = new FileReader();
   reader.onload = function(e) {
-    const content = String(e.target.result || "");
-    document.getElementById("decPaste").value = content;
+    document.getElementById("decPaste").value = String(e.target.result || "");
     parsePastedText("Loaded '" + file.name + "'");
     inputEl.value = "";
   };
@@ -1556,14 +1221,9 @@ function setFieldValue(id, val) {
   if (elNode.tagName === "SELECT") {
     const clean = String(val).toLowerCase();
     const match = Array.from(elNode.options).find((opt) =>
-      opt.value.toLowerCase() === clean ||
-      opt.text.toLowerCase().includes(clean) ||
-      clean.includes(opt.text.toLowerCase())
+      opt.value.toLowerCase() === clean || opt.text.toLowerCase().includes(clean) || clean.includes(opt.text.toLowerCase())
     );
-    if (match) {
-      elNode.value = match.value;
-      return true;
-    }
+    if (match) { elNode.value = match.value; return true; }
     return false;
   }
   elNode.value = String(val).trim();
@@ -1577,161 +1237,44 @@ function parsePastedText(prefixLabel) {
     if (status) status.textContent = "Paste policy/submission text or upload a .PDF / .TXT file first.";
     return;
   }
-
   const normalized = raw.replace(/\r\n/g, "\n").replace(/[ \t]+/g, " ");
 
   const insured = extractMatch(normalized, [
     /full\s+named\s+insured\s*[:\-]?\s*([A-Z0-9&.,'() -]{3,80}?)(?=\s+(?:named\s+insured\s+entity|policy\s+number|policy\s+period|location\s+1|issuing\s+company)\b|\n|$)/i,
     /(?:named\s+insured|insured\s+name|applicant\s+name|policyholder'?s?\s+name)\s*[:\-]?\s*([A-Z0-9&.,'() -]{3,80}?)(?=\s+(?:policy\s*(?:no\.?|number|#)|policy\s+period|location\s+1|issuing\s+company)\b|\n|$)/i
   ]);
-
   const policyNum = extractMatch(normalized, [
     /policy\s*(?:no\.?|number|#)\s*[:\-]?\s*([A-Z]{2,5}[0-9]{4,12}(?:-[0-9A-Z]+)?)/i,
     /(?:quote\s*#|submission\s*#)\s*[:\-]?\s*([A-Z0-9-]{4,24})/i
   ]);
-
   const dates = extractMatch(normalized, [
     /(?:policy\s*period|effective\s*date[s]?|proposed\s*effective)\s*[:\-]?\s*(\d{1,2}\/\d{1,2}\/\d{2,4}\s*(?:to|-)\s*\d{1,2}\/\d{1,2}\/\d{2,4})/i,
     /(?:policy\s*period|effective\s*date[s]?|proposed\s*effective)\s*[:\-]?\s*([^\n\r]{6,40})/i
   ]);
-
-  const units = extractMatch(normalized, [
-    /#\s*units?\s*=?\s*(\d+)/i,
-    /(?:number\s+of\s+units|total\s+units)\s*[:\-]?\s*(\d+)/i
+  const carrier = extractMatch(normalized, [
+    /(?:issuing\s+company|carrier|insurer|underwritten\s+by)\s*[:\-]?\s*([A-Za-z0-9 &.,'-]{3,60}?)(?=\n|$)/i
   ]);
-
-  const useRaw = extractMatch(normalized, [
-    /business\s+of\s+named\s+insured\s+to\s+which\s+this\s+insurance\s+applies\s*[:\-]?\s*([A-Za-z &/()-]{3,60}?)(?=\s+(?:coverage:|location\s+\d+|policy\s+number)\b|\n|$)/i,
-    /(?:occupancy\s*\/\s*use\s*\/\s*type|occupancy)\s*[:\-]?\s*([A-Za-z &/()-]{3,60}?)(?=\n|$)/i
-  ]);
-
-  let mappedUse = "";
-  if (useRaw) {
-    const lowerUse = useRaw.toLowerCase();
-    if (lowerUse.includes("condo")) mappedUse = "Residential Condominium Building";
-    else if (lowerUse.includes("apartment")) mappedUse = "Apartment Building";
-    else if (lowerUse.includes("single family")) mappedUse = "Single Family Residential Home";
-    else if (lowerUse.includes("dwelling") || lowerUse.includes("rental")) mappedUse = "Dwelling / Rental Property";
-    else if (lowerUse.includes("mixed")) mappedUse = "Mixed Use Building";
-    else if (lowerUse.includes("retail")) mappedUse = "Retail Building";
-    else if (lowerUse.includes("office")) mappedUse = "Office Building";
-    else if (lowerUse.includes("industrial")) mappedUse = "Industrial Building";
-  }
-
+  const units = extractMatch(normalized, [/#\s*units?\s*=?\s*(\d+)/i, /(?:number\s+of\s+units|total\s+units)\s*[:\-]?\s*(\d+)/i]);
   const address = extractMatch(normalized, [
     /location\s*1\s*[:\-]?\s*(\d+\s+[A-Za-z0-9 .#-]+?\s+(?:MA|CT|NH|NY|PA|RI)\s+\d{5}(?:-\d{4})?)/i,
     /(?:property\s*\/\s*risk\s*address|premises\s*address|risk\s*address|mailing\s*address)\s*[:\-]?\s*([^\n\r]{8,90})/i
   ]);
-
-  const bldg = extractMatch(normalized, [
-    /building\s+coverage\s*[:\-]?\s*\$?\s*([\d,]+)/i,
-    /(?:building\s*(?:limit|coverage)|dwelling\s*(?:limit|coverage))\s*[:\-]?\s*\$?\s*([\d,]+)/i
-  ]);
-
-  const bpp = extractMatch(normalized, [
-    /(?:business\s*personal\s*property|bpp|personal\s*property|contents)\s*(?:limit|coverage)?\s*[:\-]?\s*\$?\s*([\d,]+)/i
-  ]);
-
-  const ded = extractMatch(normalized, [
-    /standard\s+deductible\s*[:\-]?\s*\$?\s*([\d,]+)/i,
-    /deductible\s*[:\-]?\s*\$?\s*([\d,]+)/i
-  ]);
-
-  const coins = extractMatch(normalized, [
-    /(?:coinsurance)\s*[:\-]?\s*(\d{1,3})\s*%?/i
-  ]);
-
-  const valuationRaw = extractMatch(normalized, [
-    /\b(replacement\s+cost|actual\s+cash\s+value)\b/i
-  ]);
-
-  const causesRaw = extractMatch(normalized, [
-    /\b(special\s+form|broad\s+form|basic\s+form)\b/i
-  ]);
-
-  const fein = extractMatch(normalized, [
-    /(?:fein|ein|federal\s*id)\s*[:\-]?\s*([0-9-]{9,12})/i
-  ]);
-
-  const glOcc = extractMatch(normalized, [
-    /(?:each\s+occurrence|occurrence\s+limit)\s*[:\-]?\s*\$?\s*([\d,]+)/i
-  ]);
-  const glAgg = extractMatch(normalized, [
-    /(?:general\s+aggregate)\s*[:\-]?\s*\$?\s*([\d,]+)/i
-  ]);
-
-  const autoCsl = extractMatch(normalized, [
-    /(?:combined\s+single\s+limit|auto\s+liability|csl)\s*[:\-]?\s*\$?\s*([\d,]+)/i
-  ]);
-
-  const wcMod = extractMatch(normalized, [
-    /(?:experience\s*mod(?:ification)?|e-?mod)\s*[:\-]?\s*(\d+\.\d{2})/i
-  ]);
-
-  const umbOcc = extractMatch(normalized, [
-    /(?:umbrella|excess)\s*(?:each\s+occurrence|limit)\s*[:\-]?\s*\$?\s*([\d,]+)/i
-  ]);
-  const umbSir = extractMatch(normalized, [
-    /(?:self[- ]insured\s+retention|sir|retained\s+limit)\s*[:\-]?\s*\$?\s*([\d,]+)/i
-  ]);
-
-  const loc2 = extractMatch(normalized, [
-    /location\s*2\s*[:\-]?\s*(\d+\s+[A-Za-z0-9 .#-]+?\s+(?:MA|CT|NH|NY|PA|RI)\s+\d{5}(?:-\d{4})?)/i
-  ]);
+  const bldg = extractMatch(normalized, [/building\s+coverage\s*[:\-]?\s*\$?\s*([\d,]+)/i, /(?:building\s*(?:limit|coverage)|dwelling\s*(?:limit|coverage))\s*[:\-]?\s*\$?\s*([\d,]+)/i]);
+  const bpp = extractMatch(normalized, [/(?:business\s*personal\s*property|bpp|personal\s*property|contents)\s*(?:limit|coverage)?\s*[:\-]?\s*\$?\s*([\d,]+)/i]);
+  const ded = extractMatch(normalized, [/standard\s+deductible\s*[:\-]?\s*\$?\s*([\d,]+)/i, /deductible\s*[:\-]?\s*\$?\s*([\d,]+)/i]);
+  const coins = extractMatch(normalized, [/(?:coinsurance)\s*[:\-]?\s*(\d{1,3})\s*%?/i]);
 
   let populated = 0;
   if (setFieldValue("inInsured", insured)) populated++;
   if (setFieldValue("inPolicyNum", policyNum)) populated++;
   if (setFieldValue("inDates", dates)) populated++;
+  if (setFieldValue("inCarrier", carrier)) populated++;
   if (setFieldValue("inUnits", units)) populated++;
-  if (setFieldValue("inUse", mappedUse)) populated++;
   if (setFieldValue("inAddress", address)) populated++;
   if (setFieldValue("inBldg", bldg ? bldg.replace(/,/g, "") : "")) populated++;
   if (setFieldValue("inBPP", bpp ? bpp.replace(/,/g, "") : "")) populated++;
   if (setFieldValue("inDed", ded ? ded.replace(/,/g, "") : "")) populated++;
   if (setFieldValue("inCoins", coins)) populated++;
-  if (setFieldValue("inVal", valuationRaw)) populated++;
-  if (setFieldValue("inCauses", causesRaw)) populated++;
-
-  if (useRaw && !getVal("inOpsDesc")) {
-    if (setFieldValue("inOpsDesc", useRaw)) populated++;
-  }
-
-  if (glOcc || glAgg) {
-    const glParts = [];
-    if (glOcc) glParts.push("Each Occurrence: $" + glOcc);
-    if (glAgg) glParts.push("General Aggregate: $" + glAgg);
-    if (setFieldValue("inGlLimits", glParts.join(" / "))) populated++;
-    if (!getVal("inLimitsSummary")) setFieldValue("inLimitsSummary", glParts.join(" / "));
-  }
-
-  if (autoCsl) {
-    if (setFieldValue("inAutoLimits", "Auto Liability CSL: $" + autoCsl)) populated++;
-  }
-
-  if (wcMod) {
-    if (setFieldValue("inWcStatesMod", "E-Mod: " + wcMod + " (confirm state & statutory EL limits)")) populated++;
-  }
-
-  if (umbOcc || umbSir) {
-    const umbParts = [];
-    if (umbOcc) umbParts.push("Umbrella Limit: $" + umbOcc);
-    if (umbSir) umbParts.push("SIR: $" + umbSir);
-    if (setFieldValue("inUmbLimits", umbParts.join(" · "))) populated++;
-  }
-
-  if (loc2 && document.getElementById("inUnitOwner")) {
-    const unitEl = document.getElementById("inUnitOwner");
-    const note = "Additional location on dec: " + loc2;
-    unitEl.value = unitEl.value.trim() ? unitEl.value.trim() + " | " + note : note;
-  }
-
-  if (fein && document.getElementById("inEntityFein")) {
-    const feinEl = document.getElementById("inEntityFein");
-    const cur = feinEl.value.trim();
-    feinEl.value = cur ? cur + " · FEIN: " + fein : "FEIN: " + fein;
-    populated++;
-  }
 
   const lead = (typeof prefixLabel === "string" && prefixLabel) ? prefixLabel + " — " : "";
   if (status) {
@@ -1746,11 +1289,8 @@ function copyText(id) {
   if (!node) return;
   const text = node.innerText;
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(function() {
-      alert("Copied - now paste into your form or agency system");
-    }).catch(function() {
-      fallbackCopy(text);
-    });
+    navigator.clipboard.writeText(text).then(() => alert("Copied - now paste into your form or agency system"))
+      .catch(() => fallbackCopy(text));
   } else {
     fallbackCopy(text);
   }
@@ -1768,8 +1308,7 @@ function fallbackCopy(text) {
 
 function getVal(id) {
   const node = document.getElementById(id);
-  if (!node) return "";
-  return node.value.trim();
+  return node ? node.value.trim() : "";
 }
 
 function buildCopyBoard() {
@@ -1779,6 +1318,7 @@ function buildCopyBoard() {
   const insured = getVal("inInsured");
   const polNum = getVal("inPolicyNum");
   const dates = getVal("inDates");
+  const carrier = getVal("inCarrier");
   const units = getVal("inUnits");
   const useType = getVal("inUse");
   const address = getVal("inAddress");
@@ -1791,153 +1331,123 @@ function buildCopyBoard() {
   const causes = getVal("inCauses");
   const terr = getVal("inTerr");
   const fungi = getVal("inFungi");
-  const cope140 = getVal("in140Cope");
-  const updates140 = getVal("in140Updates");
-  const opt140 = getVal("in140Optional");
-  const linesShown = getVal("inLinesShown");
-  const limitsSummary = getVal("inLimitsSummary");
-  const schedStatus = getVal("inSchedStatus");
-  const binderExp = getVal("inBinderExp");
-  const binderScope = getVal("inBinderScope");
-  const entityFein = getVal("inEntityFein");
-  const opsDesc = getVal("inOpsDesc");
-  const linesReq = getVal("inLinesReq");
-  const lossPrior = getVal("inLossPrior");
-  const glLimits = getVal("inGlLimits");
-  const glExposure = getVal("inGlExposure");
-  const glEndorsements = getVal("inGlEndorsements");
-  const autoLimits = getVal("inAutoLimits");
-  const autoFleet = getVal("inAutoFleet");
-  const wcStatesMod = getVal("inWcStatesMod");
-  const wcClassPayroll = getVal("inWcClassPayroll");
-  const umbLimits = getVal("inUmbLimits");
-  const umbUnderlying = getVal("inUmbUnderlying");
-  const umbExposures = getVal("inUmbExposures");
   const lender = getVal("inLender");
   const lenderAddr = getVal("inLenderAddr");
   const loan = getVal("inLoan");
   const unitOwner = getVal("inUnitOwner");
   const unitNum = getVal("inUnitNum");
 
-  let propDesc = "";
-  if (useType === "Single Family Residential Home") {
-    propDesc = "Single Family Residential Home located at " + (address || "[Verify Address]") + ".";
-  } else if (units && useType) {
-    propDesc = "Building is a " + units + " Unit " + useType + " located at " + (address || "[Verify Address]") + ".";
-  } else {
-    propDesc = (useType ? useType + " at " : "Property located at ") + (address || "[Verify Address]") + ".";
-  }
-
   const block1Parts = [];
   if (insured) block1Parts.push("Named Insured / Applicant: " + insured);
-  if (entityFein && board === "125") block1Parts.push("Entity / FEIN: " + entityFein);
+  if (carrier) block1Parts.push("Carrier / Issuing Company: " + carrier);
   if (polNum) block1Parts.push("Policy / Quote / Ref #: " + polNum);
-  if (dates) block1Parts.push("Dates: " + dates);
-  if (address && ["125", "126", "127", "130", "131"].includes(board)) {
-    block1Parts.push("Primary Address: " + address);
-  } else if (board === "27" || board === "28" || board === "140") {
-    block1Parts.push("Premises / Description: " + propDesc);
-  }
-  const block1 = block1Parts.join("\n") || "Enter Named Insured and policy/submission details above.";
+  if (dates) block1Parts.push("Policy Dates: " + dates);
+  if (address) block1Parts.push("Location / Address: " + address);
+  const block1 = block1Parts.join("\n") || "Enter Named Insured and policy details above.";
 
   let coverage = "";
-  if (board === "125") {
+  if (servBoardKeys.includes(board)) {
     coverage = [
-      "Operations Description: " + (opsDesc || "[Describe actual business operations clearly]"),
-      "Line Sections Paired: " + (linesReq || "[Specify 126 GL / 127 Auto / 130 WC / 131 Umbrella / 140 Property]")
+      "Effective / Loss Date: " + (getVal("inServDate") || "[Enter date]"),
+      "Request / Loss Summary: " + (getVal("inServPrimary") || "[Enter verified details]"),
+      getVal("inServSecondary") ? "Additional Identifiers: " + getVal("inServSecondary") : ""
+    ].filter(Boolean).join("\n");
+  } else if (board === "83") {
+    coverage = [
+      "Requested Limit: " + (getVal("in83Limits") || "[Enter Personal Umbrella limit]"),
+      "Underlying Policies: " + (getVal("in83Underlying") || "[HO/Auto/Watercraft limits & carriers]"),
+      "Household Exposures: " + (getVal("in83Exposures") || "[Drivers, properties, pools, dogs, losses]")
+    ].join("\n");
+  } else if (board === "flood_app") {
+    coverage = [
+      "Community / Panel / Zone: " + (getVal("inFloodZone") || "[Enter flood zone & occupancy]"),
+      "Limits / Deductibles / Wait: " + (getVal("inFloodLimits") || "[Building/Contents/Deductible/Wait]"),
+      "Structure / RC: " + (getVal("inFloodStruct") || "[Foundation, lowest floor, RC]")
+    ].join("\n");
+  } else if (board === "125") {
+    coverage = [
+      "Entity / FEIN: " + (getVal("inEntityFein") || "[Verify]"),
+      "Operations: " + (getVal("inOpsDesc") || "[Describe actual business operations]"),
+      "Paired Line Sections: " + (getVal("inLinesReq") || "[126/127/130/131/140]")
     ].join("\n");
   } else if (board === "126") {
     coverage = [
-      "GL Limits / Deductible: " + (glLimits || "[Enter requested GL limits/deductible]"),
-      "Class / Exposure Basis: " + (glExposure || "[Enter class code & exposure basis]"),
-      "Contract / AI / WOS Requirements: " + (glEndorsements || "[Confirm contract endorsement needs]")
+      "GL Limits / Deductible: " + (getVal("inGlLimits") || "[Verify]"),
+      "Class / Exposure: " + (getVal("inGlExposure") || "[Verify]"),
+      "Contract / AI / WOS: " + (getVal("inGlEndorsements") || "[Verify]")
     ].join("\n");
   } else if (board === "127") {
     coverage = [
-      "Business Auto Limits / Terms: " + (autoLimits || "[Enter auto liability, PD & HNO terms]"),
-      "Vehicles / Drivers / Radius: " + (autoFleet || "[Enter vehicle/driver count & radius]")
+      "Auto Limits / Terms: " + (getVal("inAutoLimits") || "[Verify]"),
+      "Fleet / Drivers / Radius: " + (getVal("inAutoFleet") || "[Verify]")
     ].join("\n");
   } else if (board === "130") {
     coverage = [
-      "States / Employers' Liability / E-Mod: " + (wcStatesMod || "[Enter states, EL limits & E-Mod]"),
-      "Class Codes / Payroll / Officers: " + (wcClassPayroll || "[Enter class payroll & officer status]")
+      "States / EL / E-Mod: " + (getVal("inWcStatesMod") || "[Verify]"),
+      "Class Payroll / Officers: " + (getVal("inWcClassPayroll") || "[Verify]")
     ].join("\n");
   } else if (board === "131") {
     coverage = [
-      "Umbrella / Excess Limit & SIR: " + (umbLimits || "[Enter requested umbrella limit & SIR]"),
-      "Underlying Policies Schedule: " + (umbUnderlying || "[Enter underlying GL/Auto/WC limits & carriers]"),
-      "Underwriting / Retro / Exclusions: " + (umbExposures || "[Verify retro date & follow-form scope]")
+      "Umbrella Limit & SIR: " + (getVal("inUmbLimits") || "[Verify]"),
+      "Underlying Schedule: " + (getVal("inUmbUnderlying") || "[Verify]"),
+      "Retro / Exclusions: " + (getVal("inUmbExposures") || "[Verify]")
     ].join("\n");
   } else if (board === "140") {
     const coinsText140 = coins ? " - " + coins + "% Coinsurance" : " - Coinsurance: [Verify on Dec]";
     coverage = [
-      "COPE Details: " + (cope140 || "[Enter Construction, Year Built, Stories, Sq Ft, Protection Class & Sprinkler status]"),
-      "Building Updates: " + (updates140 || "[Enter Roof, Wiring, Plumbing & Heating update years]"),
+      "COPE Details: " + (getVal("in140Cope") || "[Verify]"),
+      "Updates: " + (getVal("in140Updates") || "[Verify]"),
       "Building Limit: " + (bldg ? "$" + bldg + " - " + val + coinsText140 : "[Verify]"),
-      "Business Personal Property (BPP): " + (bpp ? "$" + bpp + " - " + val + coinsText140 : "[None / Verify on Dec]"),
+      "BPP: " + (bpp ? "$" + bpp + " - " + val + coinsText140 : "[None / Verify]"),
       "Business Income: " + bi,
-      "Deductible: " + (ded ? "$" + ded : "[Verify]") + " - Causes of Loss: " + causes,
-      "Optional Coverages: " + (opt140 || "[Verify Ordinance or Law / Equipment Breakdown / Spoilage]")
+      "Deductible: " + (ded ? "$" + ded : "[Verify]") + " - " + causes,
+      "Optional Coverages: " + (getVal("in140Optional") || "[Verify]")
     ].join("\n");
   } else if (board === "25") {
     coverage = [
-      "Lines Shown: " + (linesShown || "[Confirm client-approved lines]"),
-      "Limits / Deductibles: " + (limitsSummary || "[Enter policy limits/deductibles]"),
-      "Scheduled AI / WOS / Endorsements: " + (schedStatus || "[Verify scheduled endorsements only]")
+      "Lines Shown: " + (getVal("inLinesShown") || "[Confirm client-approved lines]"),
+      "Limits / Deductibles: " + (getVal("inLimitsSummary") || "[Verify]"),
+      "Scheduled AI / WOS / Endorsements: " + (getVal("inSchedStatus") || "[Verify scheduled only]")
     ].join("\n");
   } else if (board === "75") {
     coverage = [
-      "Binder Term / Expiration: " + (binderExp || "[Set expiration follow-up]"),
-      "Bound Scope: " + (binderScope || "[Enter exact bound terms per policy/quote]")
-    ].join("\n");
-  } else if (board === "27") {
-    const coinsLine = coins ? " - " + coins + "% Coinsurance" : "";
-    coverage = [
-      "Dwelling / Building Limit: " + (bldg ? "$" + bldg + " - " + val + coinsLine : "[Verify]"),
-      bpp ? "Personal Property / Contents: $" + bpp + " - " + val + coinsLine : "Personal Property / Contents: [Confirm if applicable]",
-      "Deductible: " + (ded ? "$" + ded : "[Verify]") + " - " + causes
+      "Binder Term / Expiration: " + (getVal("inBinderExp") || "[Set expiration follow-up]"),
+      "Bound Scope: " + (getVal("inBinderScope") || "[Exact policy/quote terms only]")
     ].join("\n");
   } else if (board === "28") {
     const coinsText = coins ? " - " + coins + "% Coinsurance" : " - Coinsurance: Verify on Dec";
-    let terrText = "Terrorism: Verify with carrier - not stated on Dec Page - See endorsement schedule";
-    if (terr === "included") terrText = "Terrorism: Included - See Terrorism Endorsement";
-    if (terr === "excluded") terrText = "Terrorism: Excluded - See Terrorism Endorsement";
-
-    let fungiText = "Fungi / Mold / Bacteria: Limited coverage - verify endorsement for limit";
-    if (fungi !== "verify") {
-      fungiText = "Fungi / Mold / Bacteria: Limited Coverage - " + fungi + " Sublimit - See Fungi Endorsement";
-    }
-
+    let terrText = "Terrorism: Verify with carrier - not stated on Dec Page";
+    if (terr === "included") terrText = "Terrorism: Included - See Endorsement";
+    if (terr === "excluded") terrText = "Terrorism: Excluded - See Endorsement";
+    let fungiText = "Fungi / Mold: Limited coverage - verify endorsement";
+    if (fungi !== "verify") fungiText = "Fungi / Mold: Limited Coverage - " + fungi + " Sublimit";
     coverage = [
       "Building - " + (bldg ? "$" + bldg : "[Verify]") + " - " + val + coinsText,
-      bpp ? "Business Personal Property - $" + bpp + " - " + val + coinsText : "Business Personal Property - [None / Verify on Dec]",
-      "Business Income - " + bi + (bi !== "Not Covered" && bi !== "N/A" ? " - Extra Expense Included" : ""),
-      "Deductible: " + (ded ? "$" + ded : "[Verify]") + " - Causes of Loss: " + causes,
-      "Ordinance or Law - Included - Coverage A, B, C (verify policy wording)",
+      bpp ? "BPP - $" + bpp + " - " + val + coinsText : "BPP - [None / Verify on Dec]",
+      "Business Income - " + bi,
+      "Deductible: " + (ded ? "$" + ded : "[Verify]") + " - " + causes,
       terrText,
       fungiText
     ].join("\n");
   } else {
+    const coinsLine = coins ? " - " + coins + "% Coinsurance" : "";
     coverage = [
-      limitsSummary || (bldg ? "Limit: $" + bldg : "[Enter verified policy limits/terms]"),
-      ded ? "Deductible: $" + ded : ""
+      bldg ? "Limit: $" + bldg + " - " + val + coinsLine : "[Verify limit]",
+      bpp ? "Personal Property / Contents: $" + bpp : "",
+      ded ? "Deductible: $" + ded + " - " + causes : ""
     ].filter(Boolean).join("\n");
   }
 
   const lenderLines = [];
-  if (board === "125" && lossPrior) lenderLines.push("Prior Carrier / Loss History: " + lossPrior);
-  if (lender) lenderLines.push(lender + ((board === "28" || board === "27" || board === "140") ? ", ISAOA" : ""));
+  if (board === "125" && getVal("inLossPrior")) lenderLines.push("Prior Carrier / Loss History: " + getVal("inLossPrior"));
+  if (lender) lenderLines.push(lender + (["28", "27", "140", "flood_app"].includes(board) ? ", ISAOA" : ""));
   if (lenderAddr) lenderLines.push(lenderAddr);
   if (loan) lenderLines.push("Loan / Ref #: " + loan);
-  if (board === "28" || board === "27" || board === "140") lenderLines.push("Interest: Mortgagee / Lender Loss Payable (confirm exact interest)");
-  const lenderBlock = lenderLines.join("\n") || "No holder/mortgagee/lienholder/loss note entered.";
+  const lenderBlock = lenderLines.join("\n") || "No holder/mortgagee/lienholder entered.";
 
   let remarks = "No additional remarks entered.";
-  if (unitOwner && unitNum) {
-    remarks = "Note: " + unitOwner + " - #" + unitNum + (address ? " (" + address + ")" : "");
-  } else if (unitOwner) {
-    remarks = "Note: " + unitOwner;
-  }
+  if (unitOwner && unitNum) remarks = "Note: " + unitOwner + " - #" + unitNum + (address ? " (" + address + ")" : "");
+  else if (unitOwner) remarks = "Note: " + unitOwner;
 
   document.getElementById("outTitle").textContent = meta.heading;
   document.getElementById("outProperty").innerText = block1;
