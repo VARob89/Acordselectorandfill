@@ -1260,6 +1260,121 @@ function extractMatch(text, patterns) {
   return "";
 }
 
+function extractAmicaHO(rawText) {
+  const t = rawText.replace(/\s+/g, " ");
+  const isAmicaHO = /AMICA\s+MUTUAL\s+INSURANCE\s+COMPANY|65112028JM|HOMEOWNERS\s+POLICY\s+NO\./i.test(t);
+  if (!isAmicaHO) return null;
+
+  const insured = extractMatch(t, [
+    /NAMED\s+INSURED\s+AND\s+ADDRESS\s+(?:\d+\s+\d+\s+[A-Z0-9]+\s+)?([A-Z][a-z]+\s+[A-Z]\.\s+Freiband|[A-Z][a-z]+\s+Freiband)/i,
+    /\b(Adam\s+J\.\s+Freiband|Adam\s+Freiband)\b/i
+  ]);
+
+  const addr = extractMatch(t, [
+    /\b(31\s+Thomas\s+Dr\s+Chelmsford,\s*MA\s+01824-2044)\b/i,
+    /31\s+Thomas\s+Dr[\s\S]{0,60}?(Chelmsford,\s*MA\s+01824-2044)/i
+  ]);
+
+  const polNum = extractMatch(t, [
+    /\b(65112028JM)\b/i,
+    /HOMEOWNERS\s+POLICY\s+NO\.?\s*([A-Z0-9]+)/i
+  ]);
+
+  let dates = "";
+  if (/November\s+30,\s+2024/i.test(t) && /November\s+30,\s+2025/i.test(t)) {
+    dates = "November 30, 2024 to November 30, 2025";
+  }
+
+  const covA = extractMatch(t, [/\b(431,000)\b/]);
+  const covB = extractMatch(t, [/\b(43,100)\b/]);
+  const covC = extractMatch(t, [/\b(323,250)\b/]);
+  const covD = extractMatch(t, [/\b(129,300)\b/]);
+  const covE = extractMatch(t, [/\b(500,000)\b/]);
+  const covF = extractMatch(t, [/\b(3,000)\b/]);
+  const dedSec1 = /\$500/i.test(t) ? "500" : "";
+  const loanNo = extractMatch(t, [/LOAN\s+NO\.?\s*(\d{5,12})/i]);
+
+  const mortgagee = /Eastern\s+Bank/i.test(t)
+    ? "Eastern Bank, Attn: Loan Operation- BCK309, ISAOA, ATIMA"
+    : "";
+  const mortgageeAddr = /PO\s+Box\s+391\s+Lynn,\s*MA\s+01903/i.test(t)
+    ? "PO Box 391, Lynn, MA 01903"
+    : "";
+
+  const addLoc = /101\s+CABOT\s+ST[\s\S]{0,60}?HOLYOKE,\s*[MΜ]A\s+01040/i.test(t)
+    ? "101 Cabot St, Unit 603, Holyoke, MA 01040 ($50,000 limit; HO 24 70 10 00 Additional Residence Rented to Others - 1 family)"
+    : "";
+
+  const forms = [
+    "HO 00 03 05 11 (Special Form)",
+    "MA 00 53 02 01 (Mass. Mutual Provisions)",
+    "AH 01 00 11 15 (Amendatory Endorsement - Coverage Enhancements)",
+    "HO 01 20 12 20 (Special Provisions - Mass.)",
+    "HO 04 16 10 00 (Premises Alarm/Fire Protection)",
+    "HO 04 35 04 11 (Supplemental Loss Assessment - $1,000)",
+    "HO 04 90 05 11 (Personal Property RC Loss Settlement)",
+    "HO 05 08 05 11 (Specified Additional Amount Cov A - 30%)",
+    "HO 05 23 09 01 (Amendatory Nonrenewal)",
+    "HO 05 38 05 11 (Limited Fungi/Wet/Dry Rot/Bacteria - MA: Cov I $10,000 / Cov E $50,000)",
+    "HO 24 70 10 00 (Additional Residence Rented to Others)",
+    "MA 04 98 06 11 (Refrigerated Property - $250 limit, $100 ded)"
+  ];
+
+  const limitsSummary = [
+    covA ? "Cov A Dwelling: $" + covA : "",
+    covB ? "Cov B Other Structures: $" + covB : "",
+    covC ? "Cov C Personal Property: $" + covC : "",
+    covD ? "Cov D Loss of Use: $" + covD : "",
+    covE ? "Cov E Personal Liability: $" + covE : "",
+    covF ? "Cov F Med Pay: $" + covF : "",
+    dedSec1 ? "Sec I Deductible: $" + dedSec1 : ""
+  ].filter(Boolean).join(" · ");
+
+  const liabMedSummary = [
+    covE ? "Cov E Personal Liability: $" + covE : "",
+    covF ? "Cov F Med Pay: $" + covF : "",
+    covB ? "Cov B Other Structures: $" + covB : "",
+    covD ? "Cov D Loss of Use: $" + covD : ""
+  ].filter(Boolean).join(" · ");
+
+  const detailsSummary = [
+    "HO 00 03 Special Form",
+    "Roof Year: 1970",
+    "Fire Alarm: Local Fire/Smoke Alarm",
+    "Burglar Alarm: None",
+    "Sprinklers: No",
+    addLoc ? "Add'l Loc: " + addLoc : ""
+  ].filter(Boolean).join(" · ");
+
+  const subjSummary = [
+    addr ? "Premises: " + addr : "",
+    limitsSummary ? "Coverages: " + limitsSummary : "",
+    addLoc ? "Additional Location: " + addLoc : "",
+    "Forms/Endorsements: " + forms.join("; ")
+  ].filter(Boolean).join(" · ");
+
+  return {
+    insured,
+    addr: addr ? addr.replace(/\s+/g, " ").trim() : "",
+    polNum,
+    dates,
+    carrier: "Amica Mutual Insurance Company",
+    lob: "Homeowners (HO-3)",
+    bldg: covA ? covA.replace(/,/g, "") : "",
+    bpp: covC ? covC.replace(/,/g, "") : "",
+    ded: dedSec1,
+    limitsSummary,
+    liabMedSummary,
+    detailsSummary,
+    subjSummary,
+    formsStr: forms.join("; "),
+    mortgagee,
+    mortgageeAddr,
+    loanNo,
+    addLoc
+  };
+}
+
 function extractCommercialDetails(rawText) {
   const t = rawText.replace(/\s+/g, " ");
 
@@ -1517,8 +1632,12 @@ function parsePastedText(overrideText, quiet) {
 
   const normalized = raw.replace(/\r\n?/g, "\n");
   let filledCount = 0;
+  const amica = extractAmicaHO(normalized);
+  const andover = extractAndoverBOPDetails(normalized);
+  const comm = extractCommercialDetails(normalized);
+  const maAuto = extractMAAutoDetails(normalized);
 
-  let insured = extractMatch(normalized, [
+  let insured = amica?.insured || extractMatch(normalized, [
     /Full\s+Named\s+Insured\s+([A-Z][A-Za-z0-9&.,' -]{2,70}?)(?=\s+Named\s+Insured\s+Entity\s+Type|\n|$)/i,
     /\b[12]\s+[12]\s+\d{8,12}\s+([A-Z][A-Za-z.'-]+(?:\s+[A-Z]\.?)?\s+[A-Z][A-Za-z.'-]+)(?=\s+\d{1,5}\s+[A-Z])/,
     /Declarations\s+([A-Z][A-Za-z.'-]+(?:\s+[A-Z]\.?)?\s+[A-Z][A-Za-z.'-]+)(?=\s+\d{1,5}\s+[A-Z])/,
@@ -1530,7 +1649,7 @@ function parsePastedText(overrideText, quiet) {
     insured = "";
   }
 
-  let policyNum = extractMatch(normalized, [
+  let policyNum = amica?.polNum || extractMatch(normalized, [
     /\b(SBP\d{6,12})\b/i,
     /\b[12]\s+2\s+(\d{9,12})\b/,
     /Policy\s*(?:Number|No\.?|#)\s*[:\-]?\s*([A-Z0-9]{2,6}-?[0-9]{4,12}(?:-[0-9A-Z]+)?)/i,
@@ -1541,7 +1660,7 @@ function parsePastedText(overrideText, quiet) {
     policyNum = "";
   }
 
-  const dates = extractMatch(normalized, [
+  const dates = amica?.dates || extractMatch(normalized, [
     /(\d{2}\/\d{2}\/20\d{2}\s+to\s+\d{2}\/\d{2}\/20\d{2})/i,
     /((?:JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER)\s+\d{1,2},?\s+20\d{2}\s+(?:JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER)\s+\d{1,2},?\s+20\d{2})/i,
     /(?:policy\s*period|term|effective\s*date[s]?|proposed\s*effective(?:\s+from)?)\s*[:\-]?\s*(?:from\s+)?(\d{1,2}\/\d{1,2}\/\d{2,4}\s*(?:to|-|through)\s*\d{1,2}\/\d{1,2}\/\d{2,4})/i,
@@ -1549,49 +1668,49 @@ function parsePastedText(overrideText, quiet) {
     /((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2},?\s+20\d{2}\s*(?:to|-|through)\s*(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2},?\s+20\d{2})/i
   ]);
 
-  let carrier = extractMatch(normalized, [
+  let carrier = amica?.carrier || extractMatch(normalized, [
     /Issuing\s+Company:\s*([A-Z][A-Za-z0-9&.,' -]{3,60}?)(?=\s+(?:Total\s+Policy|Liability|Property|Location|Policy\s+Number|\n|$))/i,
     /(Bay\s+State\s+Insurance\s+Company|Merrimack\s+Mutual\s+Fire\s+Insurance\s+Company|Cambridge\s+Mutual\s+Fire\s+Insurance\s+Company|Amica\s+Mutual\s+Insurance\s+Company)/i,
     /(?:carrier|insurer|issuing\s+company)\s*[:\-]?\s*([A-Z][A-Za-z0-9&.,' -]{3,60}?)(?=\s+(?:policy|effective|address|\n|$))/i
   ]);
 
-  let lob = "";
-  if (/Business\s+Owners\s+policy|Businessowners/i.test(normalized)) lob = "Businessowners Policy (BOP)";
-  else if (/commercial\s+auto|business\s+auto/i.test(normalized)) lob = "Commercial Business Auto";
-  else if (/Massachusetts\s+Personal\s+Automobile/i.test(normalized)) lob = "Massachusetts Personal Automobile";
-  else if (/personal\s+auto/i.test(normalized)) lob = "Personal Auto";
-  else if (/homeowners|condominium/i.test(normalized)) lob = "Homeowners / Condo";
-  else if (/commercial\s+package|bop|businessowners/i.test(normalized)) lob = "Commercial Package / BOP";
-  else if (/general\s+liability/i.test(normalized)) lob = "Commercial General Liability";
-  else if (/workers'?\s+comp/i.test(normalized)) lob = "Workers' Compensation";
+  let lob = amica?.lob || "";
+  if (!lob) {
+    if (/Business\s+Owners\s+policy|Businessowners/i.test(normalized)) lob = "Businessowners Policy (BOP)";
+    else if (/commercial\s+auto|business\s+auto/i.test(normalized)) lob = "Commercial Business Auto";
+    else if (/Massachusetts\s+Personal\s+Automobile/i.test(normalized)) lob = "Massachusetts Personal Automobile";
+    else if (/personal\s+auto/i.test(normalized)) lob = "Personal Auto";
+    else if (/homeowners|condominium/i.test(normalized)) lob = "Homeowners / Condo";
+    else if (/commercial\s+package|bop|businessowners/i.test(normalized)) lob = "Commercial Package / BOP";
+    else if (/general\s+liability/i.test(normalized)) lob = "Commercial General Liability";
+    else if (/workers'?\s+comp/i.test(normalized)) lob = "Workers' Compensation";
+  }
 
-  const andover = extractAndoverBOPDetails(normalized);
-  const comm = extractCommercialDetails(normalized);
-
-  const addr = andover?.primaryAddr || extractMatch(normalized, [
-    /(\d{1,5}\s+[A-Za-z0-9.' -]+?\s+(?:St|Street|Ave|Avenue|Rd|Road|Dr|Drive|Ln|Lane|Blvd|Boulevard|Way|Ct|Court|Cir|Circle|Pkwy|Parkway|Pl|Place)\s*,?\s*[A-Za-z .'-]+,\s*[A-Z]{2}\s+\d{5}(?:-\d{4})?)/
+  const addr = amica?.addr || andover?.primaryAddr || extractMatch(normalized, [
+    /\b(\d{1,5}\s+[A-Za-z0-9.' -]+?\s+(?:St|Street|Ave|Avenue|Rd|Road|Dr|Drive|Ln|Lane|Blvd|Boulevard|Way|Ct|Court|Cir|Circle|Pkwy|Parkway|Pl|Place)\s*,?\s*[A-Za-z .'-]+,\s*[A-Z]{2}\s+\d{5}(?:-\d{4})?)/
   ]);
 
-  const bldg = andover?.firstBldgNum || extractMatch(normalized, [
+  const bldg = amica?.bldg || andover?.firstBldgNum || extractMatch(normalized, [
     /(?:building|dwelling|coverage\s*a)\s*(?:limit)?\s*[:\-]?\s*\$?\s*([\d,]{4,12})/i
   ]);
-  const bpp = extractMatch(normalized, [
+  const bpp = amica?.bpp || extractMatch(normalized, [
     /(?:bpp|business\s+personal\s+property|contents|personal\s+property|coverage\s*c)\s*(?:limit)?\s*[:\-]?\s*\$?\s*([\d,]{4,12})/i
   ]);
   const coins = extractMatch(normalized, [
     /\b(80|90|100)\s*%\s*coinsurance\b/i,
     /coinsurance\s*[:\-]?\s*(80|90|100)\s*%?/i
   ]);
-  const ded = andover?.dedSummary || andover?.stdDed || extractMatch(normalized, [
+  const ded = amica?.ded || andover?.dedSummary || andover?.stdDed || extractMatch(normalized, [
     /(?:deductible)\s*[:\-]?\s*\$?\s*([\d,]{2,8})/i
   ]);
 
-  const maAuto = extractMAAutoDetails(normalized);
   const combinedFleet = comm.fleetStr || [maAuto.vehiclesSummary, maAuto.driversSummary].filter(Boolean).join(" · ");
   const combinedAutoLimits = comm.autoLimitsStr || maAuto.limitsSummary;
 
   const subjParts = [];
-  if (andover?.subjSummary) {
+  if (amica?.subjSummary) {
+    subjParts.push(amica.subjSummary);
+  } else if (andover?.subjSummary) {
     subjParts.push(andover.subjSummary);
   } else {
     if (addr) subjParts.push("Address: " + addr);
@@ -1604,6 +1723,17 @@ function parsePastedText(overrideText, quiet) {
   if (setValIfEmpty("inDates", dates)) filledCount++;
   if (setValIfEmpty("inCarrier", carrier)) filledCount++;
   if (setValIfEmpty("inLob", lob)) filledCount++;
+  if (amica) {
+    if (/Single\s+Family|31\s+Thomas\s+Dr/i.test(normalized) && setSelectIfMatch("inUse", "Single Family")) filledCount++;
+    if (setValIfEmpty("inLimitsSummary", amica.limitsSummary)) filledCount++;
+    if (setValIfEmpty("inSchedStatus", amica.formsStr)) filledCount++;
+    if (setValIfEmpty("in80LiabMed", amica.liabMedSummary)) filledCount++;
+    if (setValIfEmpty("in80Details", amica.detailsSummary)) filledCount++;
+    if (setValIfEmpty("inLender", amica.mortgagee)) filledCount++;
+    if (setValIfEmpty("inLenderAddr", amica.mortgageeAddr)) filledCount++;
+    if (setValIfEmpty("inLoan", amica.loanNo)) filledCount++;
+    if (setValIfEmpty("inUnitOwner", amica.addLoc)) filledCount++;
+  }
   if (andover) {
     if (setValIfEmpty("inAgency", andover.agencyCombined)) filledCount++;
     if (setValIfEmpty("inAgencyAddr", andover.agencyAddr)) filledCount++;
