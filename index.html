@@ -1221,6 +1221,13 @@ function selectBoard(boardKey, shouldScroll) {
   const isServ = servBoardKeys.includes(boardKey) && boardKey !== "611";
   document.getElementById("servFields").style.display = isServ ? "block" : "none";
 
+  const servSecondaryEl = document.getElementById("inServSecondary");
+  if (servSecondaryEl) {
+    servSecondaryEl.placeholder = (boardKey === "fnol_3")
+      ? "Injured party / claimant, occurrence time, police/incident #"
+      : "Optional supporting identifiers";
+  }
+
   if (shouldScroll) {
     document.getElementById("stagingBoard").scrollIntoView({ behavior: "smooth" });
   }
@@ -1490,10 +1497,13 @@ function buildCopyBoard() {
       "Optional Coverages: " + (getVal("in140Optional") || "[Verify]")
     ].join("\n");
   } else if (board === "25") {
+    const linesShownVal = getVal("inLinesShown");
+    const limitsVal = getVal("inLimitsSummary");
+    const schedVal = getVal("inSchedStatus");
     coverage = [
-      "Lines Shown: " + (getVal("inLinesShown") || "[Confirm client-approved lines]"),
-      "Limits / Deductibles: " + (getVal("inLimitsSummary") || "[Verify]"),
-      "Scheduled AI / WOS / Endorsements: " + (getVal("inSchedStatus") || "[Verify scheduled only]")
+      linesShownVal ? "Lines Shown: " + linesShownVal : "Lines Shown: [Confirm client-approved lines]",
+      limitsVal ? "Limits / Deductibles: " + limitsVal : "Limits / Deductibles: [Enter verified policy limits/deductibles]",
+      schedVal ? "Scheduled AI / WOS / Endorsements: " + schedVal : "Scheduled AI / WOS / Endorsements: [Verify scheduled endorsements only]"
     ].join("\n");
   } else if (board === "75") {
     coverage = [
