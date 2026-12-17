@@ -429,10 +429,14 @@ ul.directives li::before { content: ""; position: absolute; left: 0; top: 8px; w
       <div id="ingestStatus" class="status-msg"></div>
     </div>
 
-    <!-- Shared Base Fields -->
+    <!-- Shared Base Fields (All Forms) -->
     <div class="cb-field">
       <label for="inInsured">Named Insured / Applicant Legal Name</label>
       <input id="inInsured" placeholder="123 Main Street Condominium Trust">
+    </div>
+    <div class="cb-field">
+      <label for="inLob">Line of Business</label>
+      <input id="inLob" placeholder="Commercial Package / BOP / General Liability / Commercial Auto / Personal Auto">
     </div>
     <div class="cb-field">
       <label for="inPolicyNum">Policy / Quote / Submission Reference # (optional)</label>
@@ -448,7 +452,17 @@ ul.directives li::before { content: ""; position: absolute; left: 0; top: 8px; w
     </div>
     <div class="cb-field">
       <label for="inAgency">Agency / Producer Name &amp; Contact (optional)</label>
-      <input id="inAgency" placeholder="Agency name, phone, or email">
+      <input id="inAgency" placeholder="Agency name, producer, phone, or email">
+    </div>
+    <div class="cb-field">
+      <label for="inAgencyAddr">Agency / Producer Address (optional)</label>
+      <input id="inAgencyAddr" placeholder="100 Main St, Suite 200, Chelmsford, MA 01824">
+    </div>
+
+    <!-- Subject of Insurance (All Forms) -->
+    <div class="cb-field">
+      <label for="inSubjectInsurance">Subject of Insurance - Locations, Vehicles &amp; VINs, Drivers (as applicable)</label>
+      <textarea id="inSubjectInsurance" rows="2" placeholder="Loc #1: 123 Main St, Boston MA · Veh #1: 2023 Ford F-150 (VIN: 1FTFW1E8... ) · Drivers: John Doe, Jane Smith"></textarea>
     </div>
 
     <!-- Property Fields (27 / 28 / 140 / 80 / 84) -->
@@ -789,7 +803,7 @@ ul.directives li::before { content: ""; position: absolute; left: 0; top: 8px; w
 
   <div id="copyBoardOutput" class="cb-card" style="display:none;">
     <h3 id="outTitle">Evidence of Commercial Property (ACORD 28)</h3>
-    <p><strong>Block 1 - Insured &amp; Identity / Location:</strong></p>
+    <p><strong>Block 1 - Insured, Agency / Producer, Line of Business &amp; Subject of Insurance:</strong></p>
     <div id="outProperty" class="cb-out-box" style="white-space:pre-line;"></div>
     <button type="button" class="cb-copy-btn" onclick="copyText('outProperty')">Copy Block 1</button>
 
@@ -1316,7 +1330,8 @@ function selectBoard(boardKey, shouldScroll) {
 
 function clearAllFields(clearPaste) {
   const inputIds = [
-    "inInsured", "inPolicyNum", "inDates", "inCarrier", "inAgency",
+    "inInsured", "inLob", "inPolicyNum", "inDates", "inCarrier", "inAgency", "inAgencyAddr",
+    "inSubjectInsurance",
     "inUnits", "inAddress", "inBldg", "inCoins", "inBPP", "inDed",
     "in140Cope", "in140Updates", "in140Optional",
     "inLinesShown", "inLimitsSummary", "inSchedStatus",
@@ -1481,6 +1496,11 @@ function parsePastedText(prefixLabel, shouldClearFirst) {
     /(?:named\s+insured|insured\s+name|applicant\s+name|policyholder'?s?\s+name)\s*[:\-]?\s*([A-Z0-9&.,'() -]{3,80}?)(?=\s+(?:policy\s*(?:no\.?|number|#)|policy\s+period|location\s+1|issuing\s+company|mailing\s+address)\b|\n|$)/i
   ]);
 
+  const lob = extractMatch(normalized, [
+    /(?:line\s+of\s+business|lob|coverage\s+part|policy\s+type)\s*[:\-]?\s*([A-Za-z0-9 &/(),'-]{3,65}?)(?=\s+(?:policy\s*(?:no\.?|number|#)|policy\s+period|effective\s+date|named\s+insured|issuing\s+company)\b|\n|$)/i,
+    /\b(Businessowners\s+Policy|Commercial\s+Package\s+Policy|Commercial\s+General\s+Liability|Commercial\s+Auto|Workers(?:'|\s)s?\s+Compensation|Commercial\s+Umbrella|Personal\s+Auto|Homeowners(?:\s+Policy)?)\b/i
+  ]);
+
   const policyNum = extractMatch(normalized, [
     /policy\s*(?:no\.?|number|#)\s*[:\-]?\s*([A-Z]{2,5}[0-9]{4,12}(?:-[0-9A-Z]+)?)/i,
     /policy\s*(?:no\.?|number|#)\s*[:\-]?\s*([A-Z0-9-]{6,22})/i,
@@ -1499,7 +1519,11 @@ function parsePastedText(prefixLabel, shouldClearFirst) {
   ]);
 
   const agency = extractMatch(normalized, [
-    /(?:agency|producer|your\s+agent|agent\s*\/\s*broker)\s*[:\-]?\s*([A-Za-z0-9 &.,'()#\-]{4,90}?)(?=\s+(?:policy|named\s+insured|in\s+witness|page|declarations)\b|\n|$)/i
+    /(?:agency|producer|your\s+agent|agent\s*\/\s*broker)\s*[:\-]?\s*([A-Za-z0-9 &.,'()#\-]{4,90}?)(?=\s+(?:agency\s+address|policy|named\s+insured|in\s+witness|page|declarations)\b|\n|$)/i
+  ]);
+
+  const agencyAddr = extractMatch(normalized, [
+    /(?:agency\s+address|producer\s+address|agent\s+address)\s*[:\-]?\s*([A-Za-z0-9 .,#-]{6,90}\d{5}(?:-\d{4})?)/i
   ]);
 
   const units = extractMatch(normalized, [
@@ -1512,6 +1536,17 @@ function parsePastedText(prefixLabel, shouldClearFirst) {
     /(?:property\s*\/\s*risk\s*address|premises\s*address|risk\s*address|residence\s*premises|insured\s*location)\s*[:\-]?\s*(\d+\s+[A-Za-z0-9 .#,-]{6,80}\d{5})/i,
     /(?:mailing\s*address)\s*[:\-]?\s*(\d+\s+[A-Za-z0-9 .#,-]{6,80}\d{5})/i
   ]);
+
+  const vinMatches = Array.from(normalized.matchAll(/\bVIN\s*[:#-]?\s*([A-HJ-NPR-Z0-9]{11,17})\b/gi)).map((m) => m[1]);
+  const driverMatch = extractMatch(normalized, [
+    /(?:drivers?|listed\s+drivers?|operator[s]?)\s*[:\-]?\s*([A-Za-z0-9 ,.'/-]{4,90}?)(?=\s+(?:vehicles?|garaging|prior\s+carrier|policy|coverage|limits)\b|\n|$)/i
+  ]);
+
+  const subjParts = [];
+  if (address) subjParts.push("Location: " + address);
+  if (vinMatches.length) subjParts.push("VIN(s): " + Array.from(new Set(vinMatches)).join(", "));
+  if (driverMatch) subjParts.push("Driver(s): " + driverMatch);
+  const subjectInsurance = subjParts.join(" · ");
 
   const bldg = extractMatch(normalized, [
     /(?:building\s+coverage|building\s+limit|coverage\s+a\s*[-–]?\s*dwelling|dwelling\s+limit)\s*[:\-]?\s*\$?\s*([\d,]{4,12})/i
@@ -1554,10 +1589,13 @@ function parsePastedText(prefixLabel, shouldClearFirst) {
 
   let populated = 0;
   if (setFieldValue("inInsured", insured)) populated++;
+  if (setFieldValue("inLob", lob)) populated++;
   if (setFieldValue("inPolicyNum", policyNum)) populated++;
   if (setFieldValue("inDates", dates)) populated++;
   if (setFieldValue("inCarrier", carrier)) populated++;
   if (setFieldValue("inAgency", agency)) populated++;
+  if (setFieldValue("inAgencyAddr", agencyAddr)) populated++;
+  if (setFieldValue("inSubjectInsurance", subjectInsurance)) populated++;
   if (setFieldValue("inUnits", units)) populated++;
   if (setFieldValue("inAddress", address)) populated++;
   if (setFieldValue("inBldg", bldg ? bldg.replace(/,/g, "") : "")) populated++;
@@ -1592,11 +1630,17 @@ function parsePastedText(prefixLabel, shouldClearFirst) {
     setFieldValue("inUmbLimits", "Umbrella / Excess Limit: $" + umbLimit);
     setFieldValue("in83Limits", "Personal Umbrella Limit: $" + umbLimit);
   }
-  if (agency) {
-    setFieldValue("inLrDelivery", "Send loss runs to: " + agency);
+  const agencyDeliveryParts = [agency, agencyAddr].filter(Boolean).join(" · ");
+  if (agencyDeliveryParts) {
+    setFieldValue("inLrDelivery", "Send loss runs to: " + agencyDeliveryParts);
   }
-  if (policyNum || dates) {
-    setFieldValue("inLrLines", (policyNum ? "Policy #: " + policyNum : "") + (dates ? " (" + dates + ")" : ""));
+  const lrLineParts = [
+    lob ? "LOB: " + lob : "",
+    policyNum ? "Policy #: " + policyNum : "",
+    dates ? "(" + dates + ")" : ""
+  ].filter(Boolean).join(" · ");
+  if (lrLineParts) {
+    setFieldValue("inLrLines", lrLineParts);
   }
 
   const lead = (typeof prefixLabel === "string" && prefixLabel) ? prefixLabel + " — " : "";
@@ -1639,10 +1683,13 @@ function buildCopyBoard() {
   const meta = boardMeta[board] || boardMeta["general"];
 
   const insured = getVal("inInsured");
+  const lob = getVal("inLob");
   const polNum = getVal("inPolicyNum");
   const dates = getVal("inDates");
   const carrier = getVal("inCarrier");
   const agency = getVal("inAgency");
+  const agencyAddr = getVal("inAgencyAddr");
+  const subjectInsurance = getVal("inSubjectInsurance");
   const address = getVal("inAddress");
   const bldg = getVal("inBldg");
   const val = getVal("inVal");
@@ -1661,22 +1708,28 @@ function buildCopyBoard() {
 
   const block1Parts = [];
   if (insured) block1Parts.push("Named Insured / Applicant: " + insured);
+  if (lob) block1Parts.push("Line of Business: " + lob);
   if (carrier) block1Parts.push("Carrier / Issuing Company: " + carrier);
   if (polNum) block1Parts.push("Policy / Quote / Ref #: " + polNum);
   if (dates) block1Parts.push("Policy Dates: " + dates);
-  if (agency) block1Parts.push("Agency / Producer: " + agency);
-  if (address) block1Parts.push("Location / Address: " + address);
+  if (agency) block1Parts.push("Agency / Producer Name & Contact: " + agency);
+  if (agencyAddr) block1Parts.push("Agency / Producer Address: " + agencyAddr);
+  if (subjectInsurance) block1Parts.push("Subject of Insurance (Locations / Vehicles & VINs / Drivers): " + subjectInsurance);
+  else if (address) block1Parts.push("Subject of Insurance / Location: " + address);
   const block1 = block1Parts.join("\n") || "Enter Named Insured and policy details above.";
 
   let coverage = "";
   if (board === "611") {
+    const defaultAgencyDelivery = [agency, agencyAddr].filter(Boolean).join(" · ");
     coverage = [
+      lob ? "Line of Business: " + lob : "",
       "Requested Period / Valuation: " + (getVal("inLrYears") || "[Enter years requested, e.g., 5 yrs]"),
       "Lines & Policy Numbers: " + (getVal("inLrLines") || (polNum ? "Policy #: " + polNum : "[Enter lines & policy #s]")),
-      "Agency / Delivery & Authorization: " + (getVal("inLrDelivery") || (agency ? "Send to: " + agency : "[Enter agency/delivery contact & insured authorization]"))
-    ].join("\n");
+      "Agency / Delivery & Authorization: " + (getVal("inLrDelivery") || (defaultAgencyDelivery ? "Send to: " + defaultAgencyDelivery : "[Enter agency/delivery contact & insured authorization]"))
+    ].filter(Boolean).join("\n");
   } else if (servBoardKeys.includes(board)) {
     coverage = [
+      lob ? "Line of Business: " + lob : "",
       "Effective / Loss Date: " + (getVal("inServDate") || "[Enter date]"),
       "Request / Loss Summary: " + (getVal("inServPrimary") || "[Enter verified details]"),
       getVal("inServSecondary") ? "Additional Identifiers: " + getVal("inServSecondary") : ""
@@ -1757,7 +1810,7 @@ function buildCopyBoard() {
       "Optional Coverages: " + (getVal("in140Optional") || "[Verify]")
     ].join("\n");
   } else if (board === "25") {
-    const linesShownVal = getVal("inLinesShown");
+    const linesShownVal = getVal("inLinesShown") || lob;
     const limitsVal = getVal("inLimitsSummary");
     const schedVal = getVal("inSchedStatus");
     coverage = [
@@ -1767,9 +1820,10 @@ function buildCopyBoard() {
     ].join("\n");
   } else if (board === "75") {
     coverage = [
+      lob ? "Line of Business: " + lob : "",
       "Binder Term / Expiration: " + (getVal("inBinderExp") || "[Set expiration follow-up]"),
       "Bound Scope: " + (getVal("inBinderScope") || "[Exact policy/quote terms only]")
-    ].join("\n");
+    ].filter(Boolean).join("\n");
   } else if (board === "28") {
     const coinsText = coins ? " - " + coins + "% Coinsurance" : " - Coinsurance: Verify on Dec";
     let terrText = "Terrorism: Verify with carrier - not stated on Dec Page";
@@ -1788,6 +1842,7 @@ function buildCopyBoard() {
   } else {
     const coinsLine = coins ? " - " + coins + "% Coinsurance" : "";
     coverage = [
+      lob ? "Line of Business: " + lob : "",
       bldg ? "Limit: $" + bldg + " - " + val + coinsLine : "[Verify limit]",
       bpp ? "Personal Property / Contents: $" + bpp : "",
       ded ? "Deductible: $" + ded + " - " + causes : ""
